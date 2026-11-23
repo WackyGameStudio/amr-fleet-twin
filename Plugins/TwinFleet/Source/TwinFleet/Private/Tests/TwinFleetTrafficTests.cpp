@@ -1,3 +1,4 @@
+#include "Algo/Count.h"
 #include "Misc/AutomationTest.h"
 #include "TwinFleetGraph.h"
 #include "TwinFleetSim.h"
@@ -170,11 +171,39 @@ bool FTwinFleetTransportTest::RunTest(const FString& Parameters)
 	TestTrue(FString::Printf(TEXT("cycle covers pick 4 s + transfer 6 s + driving (%.1f s)"), Done.DoneTime - Done.AssignedTime),
 		Done.DoneTime - Done.AssignedTime > 4.0 + 6.0 + 20.0);
 
+	// Event log: queued -> assigned -> done, in sequence, at the order's times.
+	const TArray<FTwinFleetEvent>& Events = Sim.GetEvents();
+	if (TestEqual(TEXT("three order events"), Events.Num(), 3))
+	{
+		const ETwinFleetEventKind Expected[] = {ETwinFleetEventKind::OrderQueued, ETwinFleetEventKind::OrderAssigned, ETwinFleetEventKind::OrderDone};
+		for (int32 Index = 0; Index < 3; ++Index)
+		{
+			TestEqual(FString::Printf(TEXT("event %d kind"), Index), Events[Index].Kind, Expected[Index]);
+			TestEqual(FString::Printf(TEXT("event %d seq"), Index), Events[Index].Seq, static_cast<int64>(Index));
+			TestEqual(FString::Printf(TEXT("event %d order"), Index), Events[Index].Order, Order);
+		}
+		TestEqual(TEXT("assigned to the robot"), Events[1].Robot, Robot);
+		TestEqual(TEXT("done at the order's done time"), Events[2].Time, Done.DoneTime);
+		TestEqual(TEXT("order events are info"), SeverityOf(Events[2].Kind), ETwinFleetSeverity::Info);
+	}
+	TestEqual(TEXT("next seq"), Sim.GetNextEventSeq(), static_cast<int64>(3));
+
 	// Idle: drives back to its dock.
 	Sim.StepN(120 * 50);
 	TestEqual(TEXT("back home"), Sim.GetRobots()[Robot].Node, Dock);
 	TestEqual(TEXT("idle"), Sim.GetRobots()[Robot].Activity, ETwinRobotActivity::Idle);
 	TestEqual(TEXT("no traffic wait alone"), Sim.GetKpi().TrafficWaitSeconds, 0.0);
+
+	// The log is bounded; Seq keeps counting.
+	const int32 Extra = FTwinFleetSim::MaxEvents + 500;
+	for (int32 Index = 0; Index < Extra; ++Index)
+	{
+		Sim.SubmitTransport(Layout.FindNode(TEXT("A1_3")), Layout.FindNode(TEXT("S1")));
+	}
+	TestTrue(TEXT("log trimmed"), Sim.GetEvents().Num() <= FTwinFleetSim::MaxEvents);
+	TestTrue(TEXT("log keeps at least half"), Sim.GetEvents().Num() >= FTwinFleetSim::MaxEvents / 2);
+	TestEqual(TEXT("last seq"), Sim.GetEvents().Last().Seq, static_cast<int64>(3 + Extra - 1));
+	TestEqual(TEXT("seq contiguous"), Sim.GetEvents().Last().Seq - Sim.GetEvents()[0].Seq, static_cast<int64>(Sim.GetEvents().Num() - 1));
 	return true;
 }
 
@@ -198,10 +227,16 @@ bool FTwinFleetSaturatedTest::RunTest(const FString& Parameters)
 	const FTwinFleetSim Second = RunSaturated(*this, TEXT("w1_base"), 6, true, 600.0, 7);
 	TestEqual(TEXT("trajectory hash repeats"), First.TrajectoryHash(), Second.TrajectoryHash());
 	TestEqual(TEXT("KPI report repeats"), First.KpiJson(), Second.KpiJson());
+	TestEqual(TEXT("event count repeats"), First.GetNextEventSeq(), Second.GetNextEventSeq());
+	TestTrue(TEXT("events recorded"), First.GetNextEventSeq() > 0);
 
 	// Without traffic control and without scanners robots drive through each other: the overlap counter must see it.
 	const FTwinFleetSim Off = RunSaturated(*this, TEXT("w1_base"), 8, false, 600.0, 1, ETwinSafetyMode::Off);
 	TestTrue(TEXT("overlaps counted without traffic control"), Off.GetKpi().Collisions > 0);
+	const int32 CollisionEvents = Algo::CountIf(Off.GetEvents(), [](const FTwinFleetEvent& E) { return E.Kind == ETwinFleetEventKind::Collision; });
+	TestTrue(FString::Printf(TEXT("collision events (%d) cover the measured overlaps (%d)"), CollisionEvents, Off.GetKpi().Collisions),
+		CollisionEvents >= Off.GetKpi().Collisions);
+	TestEqual(TEXT("collisions are alarms"), SeverityOf(ETwinFleetEventKind::Collision), ETwinFleetSeverity::Alarm);
 	return true;
 }
 

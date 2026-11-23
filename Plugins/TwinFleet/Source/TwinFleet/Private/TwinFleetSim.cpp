@@ -3,6 +3,7 @@
 #include "Algo/StableSort.h"
 #include "Dom/JsonObject.h"
 #include "Policies/PrettyJsonPrintPolicy.h"
+#include "ProfilingDebugging/CpuProfilerTrace.h"
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
 #include "TwinFleetModule.h"
@@ -135,6 +136,8 @@ void FTwinFleetSim::Setup(const FTwinLayout& InLayout, const FTwinRobotSpec& InS
 			StaticObstacles.Add(FTwinScanObstacle::MakeBox(Box.Center, Box.Size * 0.5, 0.0));
 		}
 	}
+	Events.Reset();
+	NextEventSeq = 0;
 	PoseHash = 14695981039346656037ull;
 	StepCount = 0;
 	bReady = true;
@@ -156,20 +159,26 @@ TArray<int32> FTwinFleetSim::StartNodes(int32 Count) const
 			}
 		}
 	}
-	for (const int32 Node : Layout.NodesOfKind(TEXT("waypoint")))
+	// Then lane nodes spread over the floor; aisle pick points only when the ring is full (large fleets), so the
+	// start positions of smaller fleets do not change.
+	const TPair<const TCHAR*, double> Passes[] = {{TEXT("waypoint"), 3.0}, {TEXT("pickup"), 2.5}};
+	for (const TPair<const TCHAR*, double>& Pass : Passes)
 	{
-		if (Result.Num() >= Count)
+		for (const int32 Node : Layout.NodesOfKind(Pass.Key))
 		{
-			break;
-		}
-		bool bFar = true;
-		for (const int32 Taken : Result)
-		{
-			bFar &= FVector2D::Distance(Graph.GetPositions()[Node], Graph.GetPositions()[Taken]) > 3.0;
-		}
-		if (bFar)
-		{
-			Result.Add(Node);
+			if (Result.Num() >= Count)
+			{
+				return Result;
+			}
+			bool bFar = true;
+			for (const int32 Taken : Result)
+			{
+				bFar &= FVector2D::Distance(Graph.GetPositions()[Node], Graph.GetPositions()[Taken]) > Pass.Value;
+			}
+			if (bFar)
+			{
+				Result.Add(Node);
+			}
 		}
 	}
 	return Result;
@@ -214,6 +223,9 @@ int32 FTwinFleetSim::SubmitOrder(const FString& Id, TArray<FTwinTask> Tasks, int
 	Order.CreatedTime = GetSimTime();
 	Queue.Add(Orders.Num() - 1);
 	++Kpi.OrdersCreated;
+	Emit(ETwinFleetEventKind::OrderQueued, RequiredRobot, Orders.Num() - 1, FString::Printf(TEXT("%s queued (%s, priority %d%s)"), *Order.Id,
+		Macro.IsEmpty() ? TEXT("tasks") : *Macro, Priority,
+		Robots.IsValidIndex(RequiredRobot) ? *FString::Printf(TEXT(", for %s"), *Robots[RequiredRobot].Name) : TEXT("")));
 	return Orders.Num() - 1;
 }
 
@@ -257,12 +269,17 @@ void FTwinFleetSim::Step()
 	{
 		return;
 	}
+	TRACE_CPUPROFILER_EVENT_SCOPE(TwinFleet_Step);
 	const bool bMeasure = GetSimTime() >= Config.WarmupSeconds;
-	FeedDemand();
-	Dispatch();
+	{
+		TRACE_CPUPROFILER_EVENT_SCOPE(TwinFleet_DemandDispatch);
+		FeedDemand();
+		Dispatch();
+	}
 	const int32 Num = Robots.Num();
 	if (Crowd.Num() > 0)
 	{
+		TRACE_CPUPROFILER_EVENT_SCOPE(TwinFleet_Workers);
 		// Workers keep walking (also squeezing past a robot) unless the step takes them into a robot body; a step that
 		// moves away from a robot they already touch is always allowed.
 		Crowd.Step(StepSeconds, [this](const FVector2D& From, const FVector2D& To)
@@ -284,6 +301,7 @@ void FTwinFleetSim::Step()
 	}
 	if (IsSafetyOn())
 	{
+		TRACE_CPUPROFILER_EVENT_SCOPE(TwinFleet_Obstacles);
 		// Scanners see the robots and workers where they stand at the start of the step.
 		Obstacles = StaticObstacles;
 		for (const FTwinFleetRobot& Robot : Robots)
@@ -297,20 +315,31 @@ void FTwinFleetSim::Step()
 		}
 	}
 	const int32 First = Num > 0 ? static_cast<int32>(StepCount % Num) : 0;
-	for (int32 Offset = 0; Offset < Num; ++Offset)
 	{
-		StepRobot(Robots[(First + Offset) % Num], bMeasure);
+		TRACE_CPUPROFILER_EVENT_SCOPE(TwinFleet_Robots);
+		for (int32 Offset = 0; Offset < Num; ++Offset)
+		{
+			StepRobot(Robots[(First + Offset) % Num], bMeasure);
+		}
 	}
 	if (Traffic.IsEnabled())
 	{
+		TRACE_CPUPROFILER_EVENT_SCOPE(TwinFleet_Deadlocks);
 		ResolveDeadlocks(bMeasure);
 	}
 	if (IsSafetyOn())
 	{
+		TRACE_CPUPROFILER_EVENT_SCOPE(TwinFleet_Interventions);
 		CheckInterventions(bMeasure);
 	}
-	CountCollisions(bMeasure);
-	MeasureWorkers(bMeasure);
+	{
+		TRACE_CPUPROFILER_EVENT_SCOPE(TwinFleet_Collisions);
+		CountCollisions(bMeasure);
+	}
+	{
+		TRACE_CPUPROFILER_EVENT_SCOPE(TwinFleet_MeasureWorkers);
+		MeasureWorkers(bMeasure);
+	}
 	if (bMeasure)
 	{
 		Kpi.MeasuredSeconds += StepSeconds;
@@ -411,6 +440,8 @@ void FTwinFleetSim::Dispatch()
 		Robot.IdleSeconds = 0.0;
 		Queue.Remove(OrderIndex);
 		Idle.Remove(Best);
+		Emit(ETwinFleetEventKind::OrderAssigned, Best, OrderIndex, FString::Printf(TEXT("%s -> %s (waited %.0f s)"), *Order.Id, *Robot.Name,
+			Order.AssignedTime - Order.CreatedTime));
 		StartTask(Robot);
 	}
 }
@@ -467,6 +498,7 @@ void FTwinFleetSim::StepRobot(FTwinFleetRobot& Robot, bool bMeasure)
 	{
 		if (Traffic.IsEnabled())
 		{
+			TRACE_CPUPROFILER_EVENT_SCOPE(TwinFleet_TrafficAdvance);
 			const int32 Hold = Traffic.Advance(Robot.Id, Robot.PathNodes, Robot.Follower.GetSegment(), FMath::Max(Robot.Follower.GetHold(), 0));
 			Robot.Follower.SetHold(Hold);
 		}
@@ -654,6 +686,8 @@ void FTwinFleetSim::FinishTask(FTwinFleetRobot& Robot)
 		Kpi.CycleSecondsSum += Order.DoneTime - Order.AssignedTime;
 		Kpi.QueueSecondsSum += Order.AssignedTime - Order.CreatedTime;
 	}
+	Emit(ETwinFleetEventKind::OrderDone, Robot.Id, Robot.Order, FString::Printf(TEXT("%s done by %s (cycle %.0f s)"), *Order.Id, *Robot.Name,
+		Order.DoneTime - Order.AssignedTime));
 	Robot.Order = INDEX_NONE;
 	Robot.TaskIndex = 0;
 	Robot.Activity = ETwinRobotActivity::Idle;
@@ -668,6 +702,7 @@ void FTwinFleetSim::FailOrder(FTwinFleetRobot& Robot, const FString& Reason)
 	Order.FailReason = Reason;
 	++Kpi.OrdersFailed;
 	UE_LOG(LogTwinFleet, Warning, TEXT("%s: order %s failed: %s"), *Robot.Name, *Order.Id, *Reason);
+	Emit(ETwinFleetEventKind::OrderFailed, Robot.Id, Robot.Order, FString::Printf(TEXT("%s failed on %s: %s"), *Order.Id, *Robot.Name, *Reason));
 	Robot.Order = INDEX_NONE;
 	Robot.TaskIndex = 0;
 	Robot.Activity = ETwinRobotActivity::Idle;
@@ -863,6 +898,7 @@ void FTwinFleetSim::ResolveDeadlocks(bool bMeasure)
 			++Robots[Id].Deadlocks;
 		}
 		int32 Result = 0;
+		int32 Victim = INDEX_NONE;
 		for (const int32 VictimId : Candidates)
 		{
 			TArray<int32> Others = Cycle;
@@ -871,16 +907,22 @@ void FTwinFleetSim::ResolveDeadlocks(bool bMeasure)
 			if (Result != 0)
 			{
 				Robots[VictimId].LastGaveWay = Now;
-				FString Members;
-				for (const int32 Id : Cycle)
-				{
-					Members += FString::Printf(TEXT(" %s@%s"), *Robots[Id].Name, *Layout.Nodes[Robots[Id].Node].Id);
-				}
-				UE_LOG(LogTwinFleet, Log, TEXT("t=%.1f deadlock:%s -> %s %s"), GetSimTime(), *Members, *Robots[VictimId].Name,
-					Result == 1 ? TEXT("replanned") : TEXT("evacuates"));
+				Victim = VictimId;
 				break;
 			}
 		}
+		FString Members;
+		for (const int32 Id : Cycle)
+		{
+			Members += FString::Printf(TEXT(" %s@%s"), *Robots[Id].Name, *Layout.Nodes[Robots[Id].Node].Id);
+		}
+		const FString Outcome = Victim == INDEX_NONE ? FString(TEXT("unresolved"))
+			: FString::Printf(TEXT("%s %s"), *Robots[Victim].Name, Result == 1 ? TEXT("replanned") : TEXT("evacuates"));
+		if (Victim != INDEX_NONE)
+		{
+			UE_LOG(LogTwinFleet, Log, TEXT("t=%.1f deadlock:%s -> %s"), GetSimTime(), *Members, *Outcome);
+		}
+		Emit(ETwinFleetEventKind::Deadlock, Victim, INDEX_NONE, FString::Printf(TEXT("deadlock:%s -> %s"), *Members, *Outcome));
 		if (bMeasure)
 		{
 			Kpi.DeadlockReplans += Result == 1 ? 1 : 0;
@@ -938,6 +980,8 @@ void FTwinFleetSim::ResolveDeadlocks(bool bMeasure)
 			const int32 Result = TryUnblock(Robot, Blockers);
 			UE_LOG(LogTwinFleet, Log, TEXT("t=%.1f stall: %s at %s waited %.0f s for %d robot(s): %s"), GetSimTime(), *Robot.Name,
 				*Layout.Nodes[Robot.Node].Id, State.WaitSeconds, Blockers.Num(), Result == 1 ? TEXT("replanned") : Result == 2 ? TEXT("evacuates") : TEXT("no way out"));
+			Emit(ETwinFleetEventKind::Stall, Robot.Id, Robot.Order, FString::Printf(TEXT("%s stalled at %s for %.0f s: %s"), *Robot.Name,
+				*Layout.Nodes[Robot.Node].Id, State.WaitSeconds, Result == 1 ? TEXT("replanned") : Result == 2 ? TEXT("evacuates") : TEXT("no way out")));
 			Traffic.ResetWait(Robot.Id);
 		}
 	}
@@ -951,6 +995,7 @@ void FTwinFleetSim::ApplySafety(FTwinFleetRobot& Robot, bool bMeasure)
 	Monitor.TimeToScan -= StepSeconds;
 	if (Monitor.TimeToScan <= 1e-9)
 	{
+		TRACE_CPUPROFILER_EVENT_SCOPE(TwinFleet_Scan);
 		Monitor.TimeToScan += 1.0 / Params.Scanner.RateHz;
 		Monitor.Band = SafetyFields.SelectBand(Robot.State.Speed, Robot.LastCommand.YawRate, Config.SafetyMode);
 		TwinScan2D::Scan(Params.Scanner, Position, Robot.State.Yaw, Obstacles, SafetyFields.EvalRange(Monitor.Band), Robot.Id, Monitor.LastScan);
@@ -971,6 +1016,8 @@ void FTwinFleetSim::ApplySafety(FTwinFleetRobot& Robot, bool bMeasure)
 					++Kpi.ProtectiveStopsByWorkers;
 				}
 			}
+			Emit(ETwinFleetEventKind::ProtectiveStop, Robot.Id, Robot.Order, FString::Printf(TEXT("%s protective stop at %s (%s)"), *Robot.Name,
+				*Layout.Nodes[Robot.Node].Id, Monitor.Intruders.Num() > 0 ? *DescribeHit(Monitor.Intruders.Last()) : TEXT("unknown")));
 		}
 		Robot.ProtectiveSeconds += StepSeconds;
 		if (bMeasure)
@@ -1076,6 +1123,8 @@ void FTwinFleetSim::Intervene(FTwinFleetRobot& Robot, bool bMeasure)
 	}
 	UE_LOG(LogTwinFleet, Log, TEXT("t=%.1f intervention: %s stuck near %s for %.0f s, moved to %s"), GetSimTime(), *Robot.Name,
 		*Layout.Nodes[Robot.Node].Id, Robot.Safety.ProtectiveSeconds, *Layout.Nodes[Best].Id);
+	Emit(ETwinFleetEventKind::Intervention, Robot.Id, Robot.Order, FString::Printf(TEXT("%s stuck near %s for %.0f s, operator moved it to %s"),
+		*Robot.Name, *Layout.Nodes[Robot.Node].Id, Robot.Safety.ProtectiveSeconds, *Layout.Nodes[Best].Id));
 	Robot.State.X = Graph.GetPositions()[Best].X;
 	Robot.State.Y = Graph.GetPositions()[Best].Y;
 	Robot.State.Speed = 0.0;
@@ -1120,6 +1169,10 @@ void FTwinFleetSim::CountCollisions(bool bMeasure)
 				if (!bAlready && bMeasure)
 				{
 					++Kpi.Collisions;
+				}
+				if (!bAlready)
+				{
+					Emit(ETwinFleetEventKind::Collision, A, Robots[A].Order, FString::Printf(TEXT("footprints of %s and %s overlap"), *Robots[A].Name, *Robots[B].Name));
 				}
 			}
 			else
@@ -1184,7 +1237,13 @@ void FTwinFleetSim::MeasureWorkers(bool bMeasure)
 				}
 			};
 			const int32 ContactsBefore = Kpi.WorkerContacts;
+			const bool bWasTouching = WorkerContactPairs.Contains(Key);
 			Track(WorkerContactPairs, Gap <= 0.0, Kpi.WorkerContacts);
+			if (!bWasTouching && Gap <= 0.0)
+			{
+				Emit(ETwinFleetEventKind::WorkerContact, Robot.Id, Robot.Order, FString::Printf(TEXT("worker %d touched %s (%s, %.2f m/s) near %s"),
+					Worker.Id, *Robot.Name, LexToString(Robot.Activity), Robot.State.Speed, *Layout.Nodes[Robot.Node].Id));
+			}
 			if (Kpi.WorkerContacts != ContactsBefore)
 			{
 				UE_LOG(LogTwinFleet, Log, TEXT("t=%.1f worker contact: worker %d (%s) and %s (%s, v %.2f, w %.2f, safety %s, band %d) at node %s"),
@@ -1199,6 +1258,81 @@ void FTwinFleetSim::MeasureWorkers(bool bMeasure)
 FString FTwinFleetSim::TrajectoryHash() const
 {
 	return FString::Printf(TEXT("%016llx"), PoseHash);
+}
+
+void FTwinFleetSim::Emit(ETwinFleetEventKind Kind, int32 RobotId, int32 OrderIndex, FString Text)
+{
+	if (Events.Num() >= MaxEvents)
+	{
+		Events.RemoveAt(0, MaxEvents / 2, EAllowShrinking::No);
+	}
+	FTwinFleetEvent& Event = Events.AddDefaulted_GetRef();
+	Event.Seq = NextEventSeq++;
+	Event.Time = GetSimTime();
+	Event.Kind = Kind;
+	Event.Robot = RobotId;
+	Event.Order = OrderIndex;
+	Event.Text = MoveTemp(Text);
+}
+
+FString FTwinFleetSim::DescribeHit(int32 HitId) const
+{
+	if (HitId >= WorkerIdBase)
+	{
+		return FString::Printf(TEXT("worker %d"), HitId - WorkerIdBase);
+	}
+	if (Robots.IsValidIndex(HitId))
+	{
+		return Robots[HitId].Name;
+	}
+	return TEXT("wall/rack");
+}
+
+const TCHAR* LexToString(ETwinFleetEventKind Kind)
+{
+	switch (Kind)
+	{
+	case ETwinFleetEventKind::OrderQueued: return TEXT("order_queued");
+	case ETwinFleetEventKind::OrderAssigned: return TEXT("order_assigned");
+	case ETwinFleetEventKind::OrderDone: return TEXT("order_done");
+	case ETwinFleetEventKind::OrderFailed: return TEXT("order_failed");
+	case ETwinFleetEventKind::ProtectiveStop: return TEXT("protective_stop");
+	case ETwinFleetEventKind::Intervention: return TEXT("intervention");
+	case ETwinFleetEventKind::Deadlock: return TEXT("deadlock");
+	case ETwinFleetEventKind::Stall: return TEXT("stall");
+	case ETwinFleetEventKind::Collision: return TEXT("collision");
+	case ETwinFleetEventKind::WorkerContact: return TEXT("worker_contact");
+	}
+	return TEXT("unknown");
+}
+
+const TCHAR* LexToString(ETwinFleetSeverity Severity)
+{
+	switch (Severity)
+	{
+	case ETwinFleetSeverity::Info: return TEXT("info");
+	case ETwinFleetSeverity::Warning: return TEXT("warning");
+	case ETwinFleetSeverity::Alarm: return TEXT("alarm");
+	}
+	return TEXT("unknown");
+}
+
+ETwinFleetSeverity SeverityOf(ETwinFleetEventKind Kind)
+{
+	switch (Kind)
+	{
+	case ETwinFleetEventKind::OrderFailed:
+	case ETwinFleetEventKind::Intervention:
+	case ETwinFleetEventKind::Collision:
+	case ETwinFleetEventKind::WorkerContact:
+		return ETwinFleetSeverity::Alarm;
+	case ETwinFleetEventKind::ProtectiveStop:
+	case ETwinFleetEventKind::Deadlock:
+	case ETwinFleetEventKind::Stall:
+		return ETwinFleetSeverity::Warning;
+	default:
+		return ETwinFleetSeverity::Info;
+	}
 }
 
 FString FTwinFleetSim::KpiJson() const

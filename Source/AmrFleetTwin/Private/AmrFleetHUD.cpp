@@ -1,5 +1,6 @@
 #include "AmrFleetHUD.h"
 
+#include "AmrControlPanel.h"
 #include "AmrFleetGameMode.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
@@ -11,7 +12,24 @@
 void AAmrFleetHUD::BeginPlay()
 {
 	Super::BeginPlay();
-	bShowOverlay = !FParse::Param(FCommandLine::Get(), TEXT("AmrNoHUD"));
+	if (FParse::Param(FCommandLine::Get(), TEXT("AmrNoHUD")))
+	{
+		return;
+	}
+	bShowOverlay = FParse::Param(FCommandLine::Get(), TEXT("AmrTextHUD"));
+	if (!bShowOverlay && GetOwningPlayerController())
+	{
+		Panel = CreateWidget<UAmrControlPanel>(GetOwningPlayerController(), UAmrControlPanel::StaticClass());
+		Panel->AddToViewport();
+	}
+}
+
+void AAmrFleetHUD::TogglePanel()
+{
+	if (Panel)
+	{
+		Panel->SetVisibility(Panel->GetVisibility() == ESlateVisibility::Collapsed ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Collapsed);
+	}
 }
 
 void AAmrFleetHUD::DrawHUD()

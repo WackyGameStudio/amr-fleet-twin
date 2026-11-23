@@ -1,6 +1,7 @@
 #include "TwinFleetSubsystem.h"
 
 #include "DrawDebugHelpers.h"
+#include "ProfilingDebugging/CpuProfilerTrace.h"
 #include "Engine/World.h"
 #include "GameFramework/Actor.h"
 #include "Misc/CommandLine.h"
@@ -9,12 +10,16 @@
 #include "TwinWorkerActor.h"
 #include "TwinFleetModule.h"
 #include "TwinFrames.h"
+#include "Engine/GameInstance.h"
+#include "TwinBridgeSubsystem.h"
+#include "TwinRelayHub.h"
 
 void UTwinFleetSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
 	FParse::Value(FCommandLine::Get(), TEXT("AmrTimeScale="), TimeScale);
 	TimeScale = FMath::Max(TimeScale, 0.0);
+	bLinkEnabled = !FParse::Param(FCommandLine::Get(), TEXT("AmrNoLink"));
 }
 
 TStatId UTwinFleetSubsystem::GetStatId() const
@@ -33,6 +38,7 @@ bool UTwinFleetSubsystem::Setup(const FString& LayoutPath, const FString& RobotS
 {
 	Visuals.Reset();
 	TimeAccumulator = 0.0;
+	Link.Reset();
 	return Sim.Setup(LayoutPath, RobotSpecPath, Config, OutError);
 }
 
@@ -40,6 +46,7 @@ bool UTwinFleetSubsystem::SetupScenario(const FTwinScenario& Scenario, TSubclass
 {
 	Visuals.Reset();
 	TimeAccumulator = 0.0;
+	Link.Reset();
 	if (!Scenario.Instantiate(Sim, OutError))
 	{
 		return false;
@@ -94,18 +101,91 @@ void UTwinFleetSubsystem::SpawnVisual(int32 RobotId, TSubclassOf<AActor> VisualC
 void UTwinFleetSubsystem::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	const double T0 = FPlatformTime::Seconds();
+	PumpLinkInbound();
 	const double StepSeconds = Sim.GetStepSeconds();
 	TimeAccumulator += DeltaTime * TimeScale;
 	const int32 Steps = FMath::Min(FMath::FloorToInt(TimeAccumulator / StepSeconds), MaxStepsPerTick);
+	const double T1 = FPlatformTime::Seconds();
+	double T2 = T1;
 	if (Steps > 0)
 	{
-		StepFixed(Steps);
+		Sim.StepN(Steps);
+		T2 = FPlatformTime::Seconds();
+		ApplyVisuals();
 		TimeAccumulator -= Steps * StepSeconds;
 		TimeAccumulator = FMath::Min(TimeAccumulator, StepSeconds); // drop backlog beyond one step
 	}
+	const double T3 = FPlatformTime::Seconds();
+	PumpLinkOutbound();
+	const double T4 = FPlatformTime::Seconds();
 	if (bDrawPaths)
 	{
 		DrawDebug();
+	}
+	const double T5 = FPlatformTime::Seconds();
+	LastTiming.LinkMs = (T1 - T0 + T4 - T3) * 1000.0;
+	LastTiming.SimMs = (T2 - T1) * 1000.0;
+	LastTiming.VisualsMs = (T3 - T2) * 1000.0;
+	LastTiming.DebugMs = (T5 - T4) * 1000.0;
+	LastTiming.Steps = Steps;
+}
+
+FTwinRelayHub* UTwinFleetSubsystem::GetRelay() const
+{
+	const UWorld* World = GetWorld();
+	const UGameInstance* GameInstance = World ? World->GetGameInstance() : nullptr;
+	const UTwinBridgeSubsystem* Bridge = GameInstance ? GameInstance->GetSubsystem<UTwinBridgeSubsystem>() : nullptr;
+	return Bridge ? Bridge->GetRelay() : nullptr;
+}
+
+int32 UTwinFleetSubsystem::GetGatewayCount() const
+{
+	const FTwinRelayHub* Relay = GetRelay();
+	return Relay ? Relay->GetGatewayCount() : 0;
+}
+
+void UTwinFleetSubsystem::PumpLinkInbound()
+{
+	FTwinRelayHub* Relay = bLinkEnabled && Sim.IsReady() ? GetRelay() : nullptr;
+	if (!Relay)
+	{
+		return;
+	}
+	if (!bLinkSubscribed)
+	{
+		Relay->Subscribe(Link.SubscriptionFilters(), 1);
+		bLinkSubscribed = true;
+		UE_LOG(LogTwinFleet, Log, TEXT("link: subscribed to %s"), *FString::Join(Link.SubscriptionFilters(), TEXT(", ")));
+	}
+	TArray<FTwinRelayMessage> Inbound;
+	if (Relay->Drain(Inbound) == 0)
+	{
+		return;
+	}
+	TArray<FTwinLinkMessage> Replies;
+	for (const FTwinRelayMessage& Message : Inbound)
+	{
+		Link.HandleInbound(Sim, Message.Topic, Message.PayloadAsString(), Replies);
+	}
+	for (const FTwinLinkMessage& Reply : Replies)
+	{
+		Relay->Publish(Reply.Topic, Reply.Payload, Reply.QoS);
+	}
+}
+
+void UTwinFleetSubsystem::PumpLinkOutbound()
+{
+	FTwinRelayHub* Relay = bLinkEnabled && Sim.IsReady() ? GetRelay() : nullptr;
+	if (!Relay)
+	{
+		return;
+	}
+	TArray<FTwinLinkMessage> Out;
+	Link.Collect(Sim, Out);
+	for (const FTwinLinkMessage& Message : Out)
+	{
+		Relay->Publish(Message.Topic, Message.Payload, Message.QoS);
 	}
 }
 
@@ -127,6 +207,7 @@ FVector UTwinFleetSubsystem::LayoutToWorld(const FVector2D& Position, double ZMe
 
 void UTwinFleetSubsystem::ApplyVisuals() const
 {
+	TRACE_CPUPROFILER_EVENT_SCOPE(TwinFleet_ApplyVisuals);
 	const TArray<FTwinFleetRobot>& Robots = Sim.GetRobots();
 	for (int32 Index = 0; Index < Robots.Num() && Index < Visuals.Num(); ++Index)
 	{
@@ -149,6 +230,7 @@ void UTwinFleetSubsystem::ApplyVisuals() const
 
 void UTwinFleetSubsystem::DrawDebug() const
 {
+	TRACE_CPUPROFILER_EVENT_SCOPE(TwinFleet_DrawDebug);
 	const UWorld* World = GetWorld();
 	if (!World)
 	{

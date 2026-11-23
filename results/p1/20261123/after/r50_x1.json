@@ -1,0 +1,96 @@
+{
+  "format": "amrtwin-perf",
+  "format_version": 1,
+  "created_utc": "2026-11-23T06:21:52.103Z",
+  "command_line": "-RenderOffscreen -ResX=1600 -ResY=900 -nosound -unattended -AmrScenario=scenarios/p1_w2.json -AmrRobots=50 -AmrTimeScale=1 -AmrNoLink -AmrPerf=20 -AmrPerfWarmup=8 -AmrPerfOut=results\\p1\\20261123\\after\\r50_x1.json -game",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "rhi": "D3D12",
+  "width": 1280,
+  "height": 720,
+  "record_s": 20.001,
+  "layout": "w2_large",
+  "robots": 50,
+  "workers": 0,
+  "traffic": true,
+  "safety": "speed_linked",
+  "time_scale": 1,
+  "draw_paths": true,
+  "sim_s": 20,
+  "orders_done": 0,
+  "frames": {
+    "frame_ms": {
+      "n": 3548,
+      "mean": 5.637,
+      "p50": 5.613,
+      "p95": 7.134,
+      "p99": 8.011,
+      "max": 9.666
+    },
+    "game_ms": {
+      "n": 3548,
+      "mean": 2.385,
+      "p50": 2.304,
+      "p95": 3.18,
+      "p99": 3.786,
+      "max": 4.915
+    },
+    "render_ms": {
+      "n": 3548,
+      "mean": 5.636,
+      "p50": 5.592,
+      "p95": 7.124,
+      "p99": 7.99,
+      "max": 9.747
+    },
+    "gpu_ms": {
+      "n": 3548,
+      "mean": 4.718,
+      "p50": 4.615,
+      "p95": 5.923,
+      "p99": 6.668,
+      "max": 8.019
+    }
+  },
+  "fleet_tick": {
+    "link_ms": {
+      "n": 3548,
+      "mean": 0.001,
+      "p50": 0,
+      "p95": 0.001,
+      "p99": 0.001,
+      "max": 0.051
+    },
+    "sim_ms": {
+      "n": 3548,
+      "mean": 0.073,
+      "p50": 0,
+      "p95": 0.469,
+      "p99": 0.625,
+      "max": 1.589
+    },
+    "visuals_ms": {
+      "n": 3548,
+      "mean": 0.044,
+      "p50": 0,
+      "p95": 0.182,
+      "p99": 0.223,
+      "max": 0.679
+    },
+    "debug_draw_ms": {
+      "n": 3548,
+      "mean": 0.19,
+      "p50": 0.183,
+      "p95": 0.255,
+      "p99": 0.42,
+      "max": 1.37
+    },
+    "steps": {
+      "n": 3548,
+      "mean": 0.282,
+      "p50": 0,
+      "p95": 1,
+      "p99": 1,
+      "max": 1
+    }
+  }
+}

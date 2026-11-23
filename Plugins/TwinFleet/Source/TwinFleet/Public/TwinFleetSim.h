@@ -80,6 +80,51 @@ struct TWINFLEET_API FTwinFleetKpi
 	TArray<double> NodeWaitSeconds;
 };
 
+/** Something that happened in the fleet (control UI alarm list, external status messages). */
+enum class ETwinFleetEventKind : uint8
+{
+	OrderQueued,
+	OrderAssigned,
+	OrderDone,
+	OrderFailed,
+	/** A robot entered a protective stop. */
+	ProtectiveStop,
+	/** An operator moved a robot stuck in a protective stop. */
+	Intervention,
+	/** Wait-for cycle found by traffic control. */
+	Deadlock,
+	/** A robot waited for others longer than the stall time outside a cycle. */
+	Stall,
+	/** Two robot footprints started touching. */
+	Collision,
+	/** A worker body and a robot footprint started touching. */
+	WorkerContact
+};
+
+enum class ETwinFleetSeverity : uint8
+{
+	Info,
+	Warning,
+	Alarm
+};
+
+TWINFLEET_API const TCHAR* LexToString(ETwinFleetEventKind Kind);
+TWINFLEET_API const TCHAR* LexToString(ETwinFleetSeverity Severity);
+TWINFLEET_API ETwinFleetSeverity SeverityOf(ETwinFleetEventKind Kind);
+
+struct TWINFLEET_API FTwinFleetEvent
+{
+	/** Increases by one per event over the whole run (kept when old events are trimmed). */
+	int64 Seq = 0;
+	/** Simulated time (s). */
+	double Time = 0.0;
+	ETwinFleetEventKind Kind = ETwinFleetEventKind::OrderQueued;
+	int32 Robot = INDEX_NONE;
+	/** Index into FTwinFleetSim::GetOrders(), INDEX_NONE if not about an order. */
+	int32 Order = INDEX_NONE;
+	FString Text;
+};
+
 /**
  * Fleet simulation without engine objects: layout, travel graph, robots, orders, dispatcher, traffic control,
  * deadlock handling and KPIs on a fixed-step clock. Deterministic for a given setup, seed and call sequence.
@@ -149,7 +194,20 @@ public:
 	/** KPI report, format "amrtwin-kpi" v1. */
 	FString KpiJson() const;
 
+	/**
+	 * Recent events, oldest first (the log keeps at least the last MaxEvents / 2). Consumers remember the Seq of the
+	 * last event they handled and read the ones after it. Recording events does not change the simulation.
+	 */
+	const TArray<FTwinFleetEvent>& GetEvents() const { return Events; }
+	/** Seq the next event will get (= number of events so far). */
+	int64 GetNextEventSeq() const { return NextEventSeq; }
+	static constexpr int32 MaxEvents = 2048;
+
 private:
+	void Emit(ETwinFleetEventKind Kind, int32 RobotId, int32 OrderIndex, FString Text);
+	/** "robot AMR-02", "worker 3" or "wall/rack" for a scanner hit id. */
+	FString DescribeHit(int32 HitId) const;
+
 	void FeedDemand();
 	void Dispatch();
 	void StepRobot(FTwinFleetRobot& Robot, bool bMeasure);
@@ -209,6 +267,8 @@ private:
 	/** Walls, racks, conveyors; robot footprints are appended each step. */
 	TArray<FTwinScanObstacle> StaticObstacles;
 	TArray<FTwinScanObstacle> Obstacles;
+	TArray<FTwinFleetEvent> Events;
+	int64 NextEventSeq = 0;
 	uint64 PoseHash = 14695981039346656037ull;
 	double StepSeconds = 0.02;
 	int64 StepCount = 0;

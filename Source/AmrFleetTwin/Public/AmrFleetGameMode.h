@@ -6,6 +6,7 @@
 #include "AmrFleetGameMode.generated.h"
 
 class ACameraActor;
+class FAmrPerfRecorder;
 class ATwinWarehouseActor;
 class UTwinFleetSubsystem;
 
@@ -35,6 +36,8 @@ enum class EAmrView : uint8
  *   -AmrShots=top,chase         unattended screenshots in order, then exit
  *   -AmrShotDelay=<seconds>     game time before the first capture (default 3)
  *   -AmrShotDir=<dir>           output folder (default Saved/Screenshots/Amr)
+ *   -AmrShotUI                  include the control panel in the screenshots
+ *   -AmrPerf=<seconds>          performance run (frame and tick times), see AmrPerfRecorder.h
  */
 UCLASS()
 class AMRFLEETTWIN_API AAmrFleetGameMode : public AGameModeBase
@@ -51,6 +54,9 @@ public:
 	void CycleView();
 	void SetView(EAmrView NewView);
 	EAmrView GetView() const { return View; }
+	/** Chase camera on this robot. */
+	void FollowRobot(int32 RobotId);
+	int32 GetChaseRobot() const { return ChaseRobot; }
 	const FString& GetSetupError() const { return SetupError; }
 
 private:
@@ -78,5 +84,7 @@ private:
 	int32 ShotIndex = 0;
 	int32 FramesInView = 0;
 	bool bShotPending = false;
+	bool bShotUI = false;
 	FDelegateHandle ScreenshotHandle;
+	TSharedPtr<FAmrPerfRecorder> Perf;
 };

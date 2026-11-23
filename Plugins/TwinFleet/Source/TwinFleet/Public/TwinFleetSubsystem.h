@@ -2,10 +2,21 @@
 
 #include "CoreMinimal.h"
 #include "Subsystems/WorldSubsystem.h"
+#include "TwinFleetLink.h"
 #include "TwinFleetScenario.h"
 #include "TwinFleetSim.h"
 
 #include "TwinFleetSubsystem.generated.h"
+
+/** Wall time of the parts of one subsystem tick (ms) and the fixed steps it ran (performance measurements). */
+struct TWINFLEET_API FTwinFleetTickTiming
+{
+	double LinkMs = 0.0;
+	double SimMs = 0.0;
+	double VisualsMs = 0.0;
+	double DebugMs = 0.0;
+	int32 Steps = 0;
+};
 
 /**
  * Runs the fleet simulation (FTwinFleetSim) of one world and keeps the robot visuals in sync.
@@ -14,7 +25,11 @@
  * DeltaTime * TimeScale of simulated time, so the same scenario gives the same trajectories at any frame rate
  * or speed-up. Robot actors are only visuals; their transforms are written after stepping.
  *
- * Command line: -AmrTimeScale=<x> (default 1).
+ * External link: orders, status, fleet state and events go through FTwinFleetLink over the Twin Bridge relay
+ * (twin-core TwinBridge), so an MQTT broker reaches the fleet through the twin_common.relay gateway. Inbound
+ * messages are handled before stepping, outbound ones are published after stepping, both on the game thread.
+ *
+ * Command line: -AmrTimeScale=<x> (default 1), -AmrNoLink (no external link).
  */
 UCLASS()
 class TWINFLEET_API UTwinFleetSubsystem : public UTickableWorldSubsystem
@@ -57,6 +72,13 @@ public:
 	/** Display colour of a robot (paths, reservations, deck). */
 	static FLinearColor RobotColor(int32 RobotId);
 
+	const FTwinFleetTickTiming& GetLastTickTiming() const { return LastTiming; }
+
+	const FTwinFleetLink& GetLink() const { return Link; }
+	bool IsLinkEnabled() const { return bLinkEnabled; }
+	/** Gateways connected to the relay (0 without a bridge). */
+	int32 GetGatewayCount() const;
+
 	UPROPERTY(EditAnywhere, Category = "Twin|Fleet")
 	double TimeScale = 1.0;
 
@@ -76,8 +98,15 @@ private:
 	void SpawnVisual(int32 RobotId, TSubclassOf<AActor> VisualClass);
 	void ApplyVisuals() const;
 	void DrawDebug() const;
+	class FTwinRelayHub* GetRelay() const;
+	void PumpLinkInbound();
+	void PumpLinkOutbound();
 
 	FTwinFleetSim Sim;
+	FTwinFleetLink Link;
+	FTwinFleetTickTiming LastTiming;
+	bool bLinkEnabled = true;
+	bool bLinkSubscribed = false;
 	TArray<TWeakObjectPtr<AActor>> Visuals;
 	TArray<TWeakObjectPtr<AActor>> WorkerVisuals;
 	FTransform FrameToWorld = FTransform::Identity;

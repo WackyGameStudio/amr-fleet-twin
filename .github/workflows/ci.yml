@@ -1,0 +1,33 @@
+# Python layer of the testbed: layout generator and validator, experiment runner, mock WMS and fleet protocol,
+# relay gateway (twin-core). The Unreal side (33 Automation Tests) needs an engine and runs locally:
+#   UnrealEditor-Cmd.exe AmrFleetTwin.uproject -ExecCmds="Automation RunTests TwinCore+TwinFleet;Quit" -unattended -nullrhi
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive  # twin-core (Plugins/TwinCore): twin_common is a path dependency
+          lfs: false             # images and Unreal assets are not needed for the Python tests
+      - uses: astral-sh/setup-uv@v6
+      - name: Sync
+        working-directory: python
+        run: uv sync --locked
+      - name: Tests (amr_fleet_twin)
+        working-directory: python
+        run: uv run pytest -q
+      - name: Tests (twin_common)
+        working-directory: python
+        run: uv run pytest -q ../Plugins/TwinCore/python/tests
+      - name: Layouts are valid and match their generator presets
+        working-directory: python
+        run: |
+          uv run python -m amr_fleet_twin.layout check
+          uv run python -m amr_fleet_twin.layout gen
+          git diff --exit-code -- ../layouts

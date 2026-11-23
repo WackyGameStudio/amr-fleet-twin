@@ -1,0 +1,96 @@
+{
+  "format": "amrtwin-perf",
+  "format_version": 1,
+  "created_utc": "2026-11-23T06:17:23.794Z",
+  "command_line": "-RenderOffscreen -ResX=1600 -ResY=900 -nosound -unattended -AmrScenario=scenarios/p1_w2.json -AmrRobots=50 -AmrTimeScale=1 -AmrNoLink -AmrPerf=20 -AmrPerfWarmup=8 -AmrPerfOut=results\\p1\\20261123\\before\\r50_x1.json -AmrPanelNoCache -game",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "rhi": "D3D12",
+  "width": 1280,
+  "height": 720,
+  "record_s": 20.001,
+  "layout": "w2_large",
+  "robots": 50,
+  "workers": 0,
+  "traffic": true,
+  "safety": "speed_linked",
+  "time_scale": 1,
+  "draw_paths": true,
+  "sim_s": 20,
+  "orders_done": 0,
+  "frames": {
+    "frame_ms": {
+      "n": 3948,
+      "mean": 5.066,
+      "p50": 4.959,
+      "p95": 7.126,
+      "p99": 7.834,
+      "max": 20.849
+    },
+    "game_ms": {
+      "n": 3948,
+      "mean": 3.943,
+      "p50": 3.836,
+      "p95": 5.374,
+      "p99": 6.236,
+      "max": 9.142
+    },
+    "render_ms": {
+      "n": 3948,
+      "mean": 5.06,
+      "p50": 4.969,
+      "p95": 7.11,
+      "p99": 7.88,
+      "max": 11.511
+    },
+    "gpu_ms": {
+      "n": 3948,
+      "mean": 3.98,
+      "p50": 3.796,
+      "p95": 5.85,
+      "p99": 6.69,
+      "max": 8.098
+    }
+  },
+  "fleet_tick": {
+    "link_ms": {
+      "n": 3948,
+      "mean": 0.001,
+      "p50": 0.001,
+      "p95": 0.001,
+      "p99": 0.001,
+      "max": 0.011
+    },
+    "sim_ms": {
+      "n": 3948,
+      "mean": 0.067,
+      "p50": 0,
+      "p95": 0.453,
+      "p99": 0.607,
+      "max": 1.623
+    },
+    "visuals_ms": {
+      "n": 3948,
+      "mean": 0.041,
+      "p50": 0,
+      "p95": 0.186,
+      "p99": 0.242,
+      "max": 0.935
+    },
+    "debug_draw_ms": {
+      "n": 3948,
+      "mean": 0.188,
+      "p50": 0.177,
+      "p95": 0.267,
+      "p99": 0.425,
+      "max": 0.998
+    },
+    "steps": {
+      "n": 3948,
+      "mean": 0.253,
+      "p50": 0,
+      "p95": 1,
+      "p99": 1,
+      "max": 2
+    }
+  }
+}

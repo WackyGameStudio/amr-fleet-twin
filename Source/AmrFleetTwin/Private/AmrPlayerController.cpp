@@ -1,10 +1,24 @@
 #include "AmrPlayerController.h"
 
 #include "AmrFleetGameMode.h"
+#include "AmrFleetHUD.h"
 #include "Components/InputComponent.h"
 #include "Engine/World.h"
 #include "InputCoreTypes.h"
 #include "TwinFleetSubsystem.h"
+
+void AAmrPlayerController::BeginPlay()
+{
+	Super::BeginPlay();
+	if (IsLocalController())
+	{
+		bShowMouseCursor = true;
+		FInputModeGameAndUI Mode;
+		Mode.SetHideCursorDuringCapture(false);
+		Mode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+		SetInputMode(Mode);
+	}
+}
 
 void AAmrPlayerController::SetupInputComponent()
 {
@@ -15,6 +29,7 @@ void AAmrPlayerController::SetupInputComponent()
 	InputComponent->BindKey(EKeys::Hyphen, IE_Pressed, this, &AAmrPlayerController::Slower);
 	InputComponent->BindKey(EKeys::Subtract, IE_Pressed, this, &AAmrPlayerController::Slower);
 	InputComponent->BindKey(EKeys::P, IE_Pressed, this, &AAmrPlayerController::TogglePause);
+	InputComponent->BindKey(EKeys::H, IE_Pressed, this, &AAmrPlayerController::TogglePanel);
 }
 
 void AAmrPlayerController::CycleView()
@@ -54,5 +69,13 @@ void AAmrPlayerController::TogglePause()
 		{
 			Fleet->TimeScale = ResumeScale;
 		}
+	}
+}
+
+void AAmrPlayerController::TogglePanel()
+{
+	if (AAmrFleetHUD* Hud = GetHUD<AAmrFleetHUD>())
+	{
+		Hud->TogglePanel();
 	}
 }

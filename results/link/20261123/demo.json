@@ -1,0 +1,979 @@
+{
+  "format": "amrtwin-wms-demo",
+  "format_version": 1,
+  "created_utc": "2026-11-23T05:48:37+00:00",
+  "layout": "w1_base",
+  "mqtt": "127.0.0.1:1884",
+  "orders_sent": 12,
+  "states": {
+    "done": 12
+  },
+  "all_done": true,
+  "rejected_check": {
+    "order_id": "wms-000013",
+    "state": "rejected",
+    "reason": "unknown node 'NO_SUCH_NODE' in 'to'"
+  },
+  "duplicate_check": {
+    "order_id": "wms-000001",
+    "acks_received": 2,
+    "status_messages": 3
+  },
+  "retries": 0,
+  "ack_latency_ms": {
+    "p50": 4.005599999800324,
+    "p95": 5.19739999435842,
+    "max": 21.278100000927225,
+    "n": 12
+  },
+  "sim_cycle_s": {
+    "mean": 123.62833333333333,
+    "max": 168.54
+  },
+  "sim_queue_s": {
+    "mean": 87.25999999999999
+  },
+  "fleet_kpi": {
+    "schema_version": 1,
+    "seq": 1346,
+    "sim_time": 420,
+    "wall_time": "2026-11-23T05:48:37.315Z",
+    "measured_s": 420,
+    "orders_done": 12,
+    "orders_failed": 0,
+    "queued": 0,
+    "throughput_per_hour": 102.857,
+    "utilization": 0.883,
+    "traffic_wait_share": 0.14,
+    "protective_stops": 0,
+    "interventions": 0,
+    "deadlocks": 0,
+    "collisions": 0
+  },
+  "alarms": 0,
+  "invalid_messages": [],
+  "wall_s": 118.4,
+  "orders": [
+    {
+      "order_id": "wms-000001",
+      "message": {
+        "schema_version": 1,
+        "order_id": "wms-000001",
+        "type": "transport",
+        "to": "S1",
+        "priority": 0,
+        "from": "A3_0"
+      },
+      "submitted_wall": 160204.0719022,
+      "attempts": 1,
+      "state": "done",
+      "ack_wall": 160204.0931803,
+      "reason": null,
+      "robot": "AMR-03",
+      "created_s": 0,
+      "assigned_s": 0,
+      "done_s": 79.74,
+      "finished_wall": 160223.82266,
+      "history": [
+        {
+          "kind": "ack",
+          "wall": 160204.0931803,
+          "schema_version": 1,
+          "seq": 2,
+          "sim_time": 0,
+          "wall_time": "2026-11-23T05:46:52.593Z",
+          "order_id": "wms-000001",
+          "result": "accepted"
+        },
+        {
+          "kind": "status",
+          "wall": 160204.0934603,
+          "schema_version": 1,
+          "seq": 3,
+          "sim_time": 0.38,
+          "wall_time": "2026-11-23T05:46:52.593Z",
+          "order_id": "wms-000001",
+          "status": "queued",
+          "robot": null,
+          "created_s": 0
+        },
+        {
+          "kind": "status",
+          "wall": 160204.0942022,
+          "schema_version": 1,
+          "seq": 5,
+          "sim_time": 0.38,
+          "wall_time": "2026-11-23T05:46:52.593Z",
+          "order_id": "wms-000001",
+          "status": "assigned",
+          "robot": "AMR-03",
+          "created_s": 0,
+          "assigned_s": 0
+        },
+        {
+          "kind": "ack",
+          "wall": 160222.0829069,
+          "schema_version": 1,
+          "seq": 2,
+          "sim_time": 0,
+          "wall_time": "2026-11-23T05:46:52.593Z",
+          "order_id": "wms-000001",
+          "result": "accepted"
+        },
+        {
+          "kind": "status",
+          "wall": 160223.82266,
+          "schema_version": 1,
+          "seq": 285,
+          "sim_time": 79.76,
+          "wall_time": "2026-11-23T05:47:12.321Z",
+          "order_id": "wms-000001",
+          "status": "done",
+          "robot": "AMR-03",
+          "created_s": 0,
+          "assigned_s": 0,
+          "done_s": 79.74
+        }
+      ],
+      "ack_latency_ms": 21.278100000927225
+    },
+    {
+      "order_id": "wms-000002",
+      "message": {
+        "schema_version": 1,
+        "order_id": "wms-000002",
+        "type": "transport",
+        "to": "S0",
+        "priority": 0,
+        "from": "A1_2"
+      },
+      "submitted_wall": 160205.5722213,
+      "attempts": 1,
+      "state": "done",
+      "ack_wall": 160205.5762269,
+      "reason": null,
+      "robot": "AMR-01",
+      "created_s": 6.76,
+      "assigned_s": 6.76,
+      "done_s": 79.76,
+      "finished_wall": 160223.8273186,
+      "history": [
+        {
+          "kind": "ack",
+          "wall": 160205.5762269,
+          "schema_version": 1,
+          "seq": 26,
+          "sim_time": 6.76,
+          "wall_time": "2026-11-23T05:46:54.076Z",
+          "order_id": "wms-000002",
+          "result": "accepted"
+        },
+        {
+          "kind": "status",
+          "wall": 160205.5767387,
+          "schema_version": 1,
+          "seq": 27,
+          "sim_time": 6.76,
+          "wall_time": "2026-11-23T05:46:54.076Z",
+          "order_id": "wms-000002",
+          "status": "queued",
+          "robot": null,
+          "created_s": 6.76
+        },
+        {
+          "kind": "status",
+          "wall": 160205.5797418,
+          "schema_version": 1,
+          "seq": 29,
+          "sim_time": 6.78,
+          "wall_time": "2026-11-23T05:46:54.079Z",
+          "order_id": "wms-000002",
+          "status": "assigned",
+          "robot": "AMR-01",
+          "created_s": 6.76,
+          "assigned_s": 6.76
+        },
+        {
+          "kind": "status",
+          "wall": 160223.8273186,
+          "schema_version": 1,
+          "seq": 289,
+          "sim_time": 79.78,
+          "wall_time": "2026-11-23T05:47:12.326Z",
+          "order_id": "wms-000002",
+          "status": "done",
+          "robot": "AMR-01",
+          "created_s": 6.76,
+          "assigned_s": 6.76,
+          "done_s": 79.76
+        }
+      ],
+      "ack_latency_ms": 4.005599999800324
+    },
+    {
+      "order_id": "wms-000003",
+      "message": {
+        "schema_version": 1,
+        "order_id": "wms-000003",
+        "type": "transport",
+        "to": "S0",
+        "priority": 0,
+        "from": "A2_3"
+      },
+      "submitted_wall": 160207.0728747,
+      "attempts": 1,
+      "state": "done",
+      "ack_wall": 160207.0758379,
+      "reason": null,
+      "robot": "AMR-02",
+      "created_s": 12.76,
+      "assigned_s": 12.76,
+      "done_s": 120.28,
+      "finished_wall": 160233.9579007,
+      "history": [
+        {
+          "kind": "ack",
+          "wall": 160207.0758379,
+          "schema_version": 1,
+          "seq": 49,
+          "sim_time": 12.76,
+          "wall_time": "2026-11-23T05:46:55.576Z",
+          "order_id": "wms-000003",
+          "result": "accepted"
+        },
+        {
+          "kind": "status",
+          "wall": 160207.0761,
+          "schema_version": 1,
+          "seq": 50,
+          "sim_time": 12.76,
+          "wall_time": "2026-11-23T05:46:55.576Z",
+          "order_id": "wms-000003",
+          "status": "queued",
+          "robot": null,
+          "created_s": 12.76
+        },
+        {
+          "kind": "status",
+          "wall": 160207.0796745,
+          "schema_version": 1,
+          "seq": 52,
+          "sim_time": 12.78,
+          "wall_time": "2026-11-23T05:46:55.579Z",
+          "order_id": "wms-000003",
+          "status": "assigned",
+          "robot": "AMR-02",
+          "created_s": 12.76,
+          "assigned_s": 12.76
+        },
+        {
+          "kind": "status",
+          "wall": 160233.9579007,
+          "schema_version": 1,
+          "seq": 415,
+          "sim_time": 120.3,
+          "wall_time": "2026-11-23T05:47:22.458Z",
+          "order_id": "wms-000003",
+          "status": "done",
+          "robot": "AMR-02",
+          "created_s": 12.76,
+          "assigned_s": 12.76,
+          "done_s": 120.28
+        }
+      ],
+      "ack_latency_ms": 2.9631999786943197
+    },
+    {
+      "order_id": "wms-000004",
+      "message": {
+        "schema_version": 1,
+        "order_id": "wms-000004",
+        "type": "transport",
+        "to": "S3",
+        "priority": 0,
+        "from": "A2_3"
+      },
+      "submitted_wall": 160208.5734631,
+      "attempts": 1,
+      "state": "done",
+      "ack_wall": 160208.5779031,
+      "reason": null,
+      "robot": "AMR-04",
+      "created_s": 18.76,
+      "assigned_s": 18.76,
+      "done_s": 147.26,
+      "finished_wall": 160240.7020278,
+      "history": [
+        {
+          "kind": "ack",
+          "wall": 160208.5779031,
+          "schema_version": 1,
+          "seq": 72,
+          "sim_time": 18.76,
+          "wall_time": "2026-11-23T05:46:57.077Z",
+          "order_id": "wms-000004",
+          "result": "accepted"
+        },
+        {
+          "kind": "status",
+          "wall": 160208.5793012,
+          "schema_version": 1,
+          "seq": 73,
+          "sim_time": 18.76,
+          "wall_time": "2026-11-23T05:46:57.077Z",
+          "order_id": "wms-000004",
+          "status": "queued",
+          "robot": null,
+          "created_s": 18.76
+        },
+        {
+          "kind": "status",
+          "wall": 160208.5810729,
+          "schema_version": 1,
+          "seq": 75,
+          "sim_time": 18.78,
+          "wall_time": "2026-11-23T05:46:57.080Z",
+          "order_id": "wms-000004",
+          "status": "assigned",
+          "robot": "AMR-04",
+          "created_s": 18.76,
+          "assigned_s": 18.76
+        },
+        {
+          "kind": "status",
+          "wall": 160240.7020278,
+          "schema_version": 1,
+          "seq": 500,
+          "sim_time": 147.28,
+          "wall_time": "2026-11-23T05:47:29.201Z",
+          "order_id": "wms-000004",
+          "status": "done",
+          "robot": "AMR-04",
+          "created_s": 18.76,
+          "assigned_s": 18.76,
+          "done_s": 147.26
+        }
+      ],
+      "ack_latency_ms": 4.439999989699572
+    },
+    {
+      "order_id": "wms-000005",
+      "message": {
+        "schema_version": 1,
+        "order_id": "wms-000005",
+        "type": "transport",
+        "to": "S3",
+        "priority": 0,
+        "from": "A1_0"
+      },
+      "submitted_wall": 160210.0741536,
+      "attempts": 1,
+      "state": "done",
+      "ack_wall": 160210.078136,
+      "reason": null,
+      "robot": "AMR-03",
+      "created_s": 24.76,
+      "assigned_s": 79.76,
+      "done_s": 236.12,
+      "finished_wall": 160262.9100828,
+      "history": [
+        {
+          "kind": "ack",
+          "wall": 160210.078136,
+          "schema_version": 1,
+          "seq": 95,
+          "sim_time": 24.76,
+          "wall_time": "2026-11-23T05:46:58.577Z",
+          "order_id": "wms-000005",
+          "result": "accepted"
+        },
+        {
+          "kind": "status",
+          "wall": 160210.0786569,
+          "schema_version": 1,
+          "seq": 96,
+          "sim_time": 24.76,
+          "wall_time": "2026-11-23T05:46:58.577Z",
+          "order_id": "wms-000005",
+          "status": "queued",
+          "robot": null,
+          "created_s": 24.76
+        },
+        {
+          "kind": "status",
+          "wall": 160223.8267623,
+          "schema_version": 1,
+          "seq": 287,
+          "sim_time": 79.78,
+          "wall_time": "2026-11-23T05:47:12.326Z",
+          "order_id": "wms-000005",
+          "status": "assigned",
+          "robot": "AMR-03",
+          "created_s": 24.76,
+          "assigned_s": 79.76
+        },
+        {
+          "kind": "status",
+          "wall": 160262.9100828,
+          "schema_version": 1,
+          "seq": 775,
+          "sim_time": 236.14,
+          "wall_time": "2026-11-23T05:47:51.408Z",
+          "order_id": "wms-000005",
+          "status": "done",
+          "robot": "AMR-03",
+          "created_s": 24.76,
+          "assigned_s": 79.76,
+          "done_s": 236.12
+        }
+      ],
+      "ack_latency_ms": 3.982399997767061
+    },
+    {
+      "order_id": "wms-000006",
+      "message": {
+        "schema_version": 1,
+        "order_id": "wms-000006",
+        "type": "transport",
+        "to": "S0",
+        "priority": 0,
+        "from": "A2_3"
+      },
+      "submitted_wall": 160211.5749565,
+      "attempts": 1,
+      "state": "done",
+      "ack_wall": 160211.5788107,
+      "reason": null,
+      "robot": "AMR-01",
+      "created_s": 30.76,
+      "assigned_s": 79.78,
+      "done_s": 205.32,
+      "finished_wall": 160255.2172057,
+      "history": [
+        {
+          "kind": "ack",
+          "wall": 160211.5788107,
+          "schema_version": 1,
+          "seq": 116,
+          "sim_time": 30.76,
+          "wall_time": "2026-11-23T05:47:00.079Z",
+          "order_id": "wms-000006",
+          "result": "accepted"
+        },
+        {
+          "kind": "status",
+          "wall": 160211.5797369,
+          "schema_version": 1,
+          "seq": 117,
+          "sim_time": 30.76,
+          "wall_time": "2026-11-23T05:47:00.079Z",
+          "order_id": "wms-000006",
+          "status": "queued",
+          "robot": null,
+          "created_s": 30.76
+        },
+        {
+          "kind": "status",
+          "wall": 160223.8320706,
+          "schema_version": 1,
+          "seq": 291,
+          "sim_time": 79.8,
+          "wall_time": "2026-11-23T05:47:12.332Z",
+          "order_id": "wms-000006",
+          "status": "assigned",
+          "robot": "AMR-01",
+          "created_s": 30.76,
+          "assigned_s": 79.78
+        },
+        {
+          "kind": "status",
+          "wall": 160255.2172057,
+          "schema_version": 1,
+          "seq": 678,
+          "sim_time": 205.34,
+          "wall_time": "2026-11-23T05:47:43.716Z",
+          "order_id": "wms-000006",
+          "status": "done",
+          "robot": "AMR-01",
+          "created_s": 30.76,
+          "assigned_s": 79.78,
+          "done_s": 205.32
+        }
+      ],
+      "ack_latency_ms": 3.8542000111192465
+    },
+    {
+      "order_id": "wms-000007",
+      "message": {
+        "schema_version": 1,
+        "order_id": "wms-000007",
+        "type": "transport",
+        "to": "S0",
+        "priority": 0,
+        "from": "A2_0"
+      },
+      "submitted_wall": 160213.0756396,
+      "attempts": 1,
+      "state": "done",
+      "ack_wall": 160213.0805612,
+      "reason": null,
+      "robot": "AMR-02",
+      "created_s": 36.76,
+      "assigned_s": 120.3,
+      "done_s": 245.82,
+      "finished_wall": 160265.3354258,
+      "history": [
+        {
+          "kind": "ack",
+          "wall": 160213.0805612,
+          "schema_version": 1,
+          "seq": 137,
+          "sim_time": 36.76,
+          "wall_time": "2026-11-23T05:47:01.580Z",
+          "order_id": "wms-000007",
+          "result": "accepted"
+        },
+        {
+          "kind": "status",
+          "wall": 160213.0808605,
+          "schema_version": 1,
+          "seq": 138,
+          "sim_time": 36.78,
+          "wall_time": "2026-11-23T05:47:01.580Z",
+          "order_id": "wms-000007",
+          "status": "queued",
+          "robot": null,
+          "created_s": 36.76
+        },
+        {
+          "kind": "status",
+          "wall": 160233.9626447,
+          "schema_version": 1,
+          "seq": 417,
+          "sim_time": 120.32,
+          "wall_time": "2026-11-23T05:47:22.462Z",
+          "order_id": "wms-000007",
+          "status": "assigned",
+          "robot": "AMR-02",
+          "created_s": 36.76,
+          "assigned_s": 120.3
+        },
+        {
+          "kind": "status",
+          "wall": 160265.3354258,
+          "schema_version": 1,
+          "seq": 807,
+          "sim_time": 245.84,
+          "wall_time": "2026-11-23T05:47:53.834Z",
+          "order_id": "wms-000007",
+          "status": "done",
+          "robot": "AMR-02",
+          "created_s": 36.76,
+          "assigned_s": 120.3,
+          "done_s": 245.82
+        }
+      ],
+      "ack_latency_ms": 4.921600018860772
+    },
+    {
+      "order_id": "wms-000008",
+      "message": {
+        "schema_version": 1,
+        "order_id": "wms-000008",
+        "type": "transport",
+        "to": "S3",
+        "priority": 0,
+        "from": "A3_1"
+      },
+      "submitted_wall": 160214.5761509,
+      "attempts": 1,
+      "state": "done",
+      "ack_wall": 160214.5797498,
+      "reason": null,
+      "robot": "AMR-04",
+      "created_s": 42.76,
+      "assigned_s": 147.28,
+      "done_s": 298.82,
+      "finished_wall": 160278.5787865,
+      "history": [
+        {
+          "kind": "ack",
+          "wall": 160214.5797498,
+          "schema_version": 1,
+          "seq": 158,
+          "sim_time": 42.76,
+          "wall_time": "2026-11-23T05:47:03.080Z",
+          "order_id": "wms-000008",
+          "result": "accepted"
+        },
+        {
+          "kind": "status",
+          "wall": 160214.5800039,
+          "schema_version": 1,
+          "seq": 159,
+          "sim_time": 42.78,
+          "wall_time": "2026-11-23T05:47:03.080Z",
+          "order_id": "wms-000008",
+          "status": "queued",
+          "robot": null,
+          "created_s": 42.76
+        },
+        {
+          "kind": "status",
+          "wall": 160240.7073422,
+          "schema_version": 1,
+          "seq": 502,
+          "sim_time": 147.3,
+          "wall_time": "2026-11-23T05:47:29.207Z",
+          "order_id": "wms-000008",
+          "status": "assigned",
+          "robot": "AMR-04",
+          "created_s": 42.76,
+          "assigned_s": 147.28
+        },
+        {
+          "kind": "status",
+          "wall": 160278.5787865,
+          "schema_version": 1,
+          "seq": 970,
+          "sim_time": 298.84,
+          "wall_time": "2026-11-23T05:48:07.077Z",
+          "order_id": "wms-000008",
+          "status": "done",
+          "robot": "AMR-04",
+          "created_s": 42.76,
+          "assigned_s": 147.28,
+          "done_s": 298.82
+        }
+      ],
+      "ack_latency_ms": 3.5989000170957297
+    },
+    {
+      "order_id": "wms-000009",
+      "message": {
+        "schema_version": 1,
+        "order_id": "wms-000009",
+        "type": "transport",
+        "to": "S0",
+        "priority": 0,
+        "from": "A3_4"
+      },
+      "submitted_wall": 160216.0768686,
+      "attempts": 1,
+      "state": "done",
+      "ack_wall": 160216.0814883,
+      "reason": null,
+      "robot": "AMR-01",
+      "created_s": 48.78,
+      "assigned_s": 205.34,
+      "done_s": 354.08,
+      "finished_wall": 160292.360786,
+      "history": [
+        {
+          "kind": "ack",
+          "wall": 160216.0814883,
+          "schema_version": 1,
+          "seq": 179,
+          "sim_time": 48.78,
+          "wall_time": "2026-11-23T05:47:04.580Z",
+          "order_id": "wms-000009",
+          "result": "accepted"
+        },
+        {
+          "kind": "status",
+          "wall": 160216.0818112,
+          "schema_version": 1,
+          "seq": 180,
+          "sim_time": 48.78,
+          "wall_time": "2026-11-23T05:47:04.580Z",
+          "order_id": "wms-000009",
+          "status": "queued",
+          "robot": null,
+          "created_s": 48.78
+        },
+        {
+          "kind": "status",
+          "wall": 160255.2228463,
+          "schema_version": 1,
+          "seq": 680,
+          "sim_time": 205.36,
+          "wall_time": "2026-11-23T05:47:43.722Z",
+          "order_id": "wms-000009",
+          "status": "assigned",
+          "robot": "AMR-01",
+          "created_s": 48.78,
+          "assigned_s": 205.34
+        },
+        {
+          "kind": "status",
+          "wall": 160292.360786,
+          "schema_version": 1,
+          "seq": 1141,
+          "sim_time": 354.1,
+          "wall_time": "2026-11-23T05:48:20.860Z",
+          "order_id": "wms-000009",
+          "status": "done",
+          "robot": "AMR-01",
+          "created_s": 48.78,
+          "assigned_s": 205.34,
+          "done_s": 354.08
+        }
+      ],
+      "ack_latency_ms": 4.6196999901439995
+    },
+    {
+      "order_id": "wms-000010",
+      "message": {
+        "schema_version": 1,
+        "order_id": "wms-000010",
+        "type": "transport",
+        "to": "S3",
+        "priority": 0,
+        "from": "A1_2"
+      },
+      "submitted_wall": 160217.5772936,
+      "attempts": 1,
+      "state": "done",
+      "ack_wall": 160217.581256,
+      "reason": null,
+      "robot": "AMR-03",
+      "created_s": 54.78,
+      "assigned_s": 236.14,
+      "done_s": 357.92,
+      "finished_wall": 160293.3192726,
+      "history": [
+        {
+          "kind": "ack",
+          "wall": 160217.581256,
+          "schema_version": 1,
+          "seq": 200,
+          "sim_time": 54.78,
+          "wall_time": "2026-11-23T05:47:06.081Z",
+          "order_id": "wms-000010",
+          "result": "accepted"
+        },
+        {
+          "kind": "status",
+          "wall": 160217.5816815,
+          "schema_version": 1,
+          "seq": 201,
+          "sim_time": 54.78,
+          "wall_time": "2026-11-23T05:47:06.081Z",
+          "order_id": "wms-000010",
+          "status": "queued",
+          "robot": null,
+          "created_s": 54.78
+        },
+        {
+          "kind": "status",
+          "wall": 160262.9155494,
+          "schema_version": 1,
+          "seq": 777,
+          "sim_time": 236.16,
+          "wall_time": "2026-11-23T05:47:51.415Z",
+          "order_id": "wms-000010",
+          "status": "assigned",
+          "robot": "AMR-03",
+          "created_s": 54.78,
+          "assigned_s": 236.14
+        },
+        {
+          "kind": "status",
+          "wall": 160293.3192726,
+          "schema_version": 1,
+          "seq": 1153,
+          "sim_time": 357.94,
+          "wall_time": "2026-11-23T05:48:21.819Z",
+          "order_id": "wms-000010",
+          "status": "done",
+          "robot": "AMR-03",
+          "created_s": 54.78,
+          "assigned_s": 236.14,
+          "done_s": 357.92
+        }
+      ],
+      "ack_latency_ms": 3.962399990996346
+    },
+    {
+      "order_id": "wms-000011",
+      "message": {
+        "schema_version": 1,
+        "order_id": "wms-000011",
+        "type": "transport",
+        "to": "S1",
+        "priority": 0,
+        "from": "A3_0"
+      },
+      "submitted_wall": 160219.0778048,
+      "attempts": 1,
+      "state": "done",
+      "ack_wall": 160219.0830022,
+      "reason": null,
+      "robot": "AMR-02",
+      "created_s": 60.78,
+      "assigned_s": 245.84,
+      "done_s": 414.38,
+      "finished_wall": 160307.4309503,
+      "history": [
+        {
+          "kind": "ack",
+          "wall": 160219.0830022,
+          "schema_version": 1,
+          "seq": 221,
+          "sim_time": 60.78,
+          "wall_time": "2026-11-23T05:47:07.582Z",
+          "order_id": "wms-000011",
+          "result": "accepted"
+        },
+        {
+          "kind": "status",
+          "wall": 160219.0840943,
+          "schema_version": 1,
+          "seq": 222,
+          "sim_time": 60.78,
+          "wall_time": "2026-11-23T05:47:07.582Z",
+          "order_id": "wms-000011",
+          "status": "queued",
+          "robot": null,
+          "created_s": 60.78
+        },
+        {
+          "kind": "status",
+          "wall": 160265.3402856,
+          "schema_version": 1,
+          "seq": 809,
+          "sim_time": 245.86,
+          "wall_time": "2026-11-23T05:47:53.839Z",
+          "order_id": "wms-000011",
+          "status": "assigned",
+          "robot": "AMR-02",
+          "created_s": 60.78,
+          "assigned_s": 245.84
+        },
+        {
+          "kind": "status",
+          "wall": 160307.4309503,
+          "schema_version": 1,
+          "seq": 1327,
+          "sim_time": 414.4,
+          "wall_time": "2026-11-23T05:48:35.931Z",
+          "order_id": "wms-000011",
+          "status": "done",
+          "robot": "AMR-02",
+          "created_s": 60.78,
+          "assigned_s": 245.84,
+          "done_s": 414.38
+        }
+      ],
+      "ack_latency_ms": 5.19739999435842
+    },
+    {
+      "order_id": "wms-000012",
+      "message": {
+        "schema_version": 1,
+        "order_id": "wms-000012",
+        "type": "transport",
+        "to": "S0",
+        "priority": 0,
+        "from": "A1_4"
+      },
+      "submitted_wall": 160220.5788594,
+      "attempts": 1,
+      "state": "done",
+      "ack_wall": 160220.5823756,
+      "reason": null,
+      "robot": "AMR-04",
+      "created_s": 66.78,
+      "assigned_s": 298.84,
+      "done_s": 395.6,
+      "finished_wall": 160302.7396992,
+      "history": [
+        {
+          "kind": "ack",
+          "wall": 160220.5823756,
+          "schema_version": 1,
+          "seq": 242,
+          "sim_time": 66.78,
+          "wall_time": "2026-11-23T05:47:09.082Z",
+          "order_id": "wms-000012",
+          "result": "accepted"
+        },
+        {
+          "kind": "status",
+          "wall": 160220.5842795,
+          "schema_version": 1,
+          "seq": 243,
+          "sim_time": 66.78,
+          "wall_time": "2026-11-23T05:47:09.082Z",
+          "order_id": "wms-000012",
+          "status": "queued",
+          "robot": null,
+          "created_s": 66.78
+        },
+        {
+          "kind": "status",
+          "wall": 160278.5850615,
+          "schema_version": 1,
+          "seq": 972,
+          "sim_time": 298.86,
+          "wall_time": "2026-11-23T05:48:07.084Z",
+          "order_id": "wms-000012",
+          "status": "assigned",
+          "robot": "AMR-04",
+          "created_s": 66.78,
+          "assigned_s": 298.84
+        },
+        {
+          "kind": "status",
+          "wall": 160302.7396992,
+          "schema_version": 1,
+          "seq": 1269,
+          "sim_time": 395.62,
+          "wall_time": "2026-11-23T05:48:31.239Z",
+          "order_id": "wms-000012",
+          "status": "done",
+          "robot": "AMR-04",
+          "created_s": 66.78,
+          "assigned_s": 298.84,
+          "done_s": 395.6
+        }
+      ],
+      "ack_latency_ms": 3.5161999985575676
+    },
+    {
+      "order_id": "wms-000013",
+      "message": {
+        "schema_version": 1,
+        "order_id": "wms-000013",
+        "type": "transport",
+        "to": "NO_SUCH_NODE",
+        "priority": 0,
+        "from": "A0_0"
+      },
+      "submitted_wall": 160222.0796565,
+      "attempts": 1,
+      "state": "rejected",
+      "ack_wall": 160222.0826601,
+      "reason": "unknown node 'NO_SUCH_NODE' in 'to'",
+      "robot": null,
+      "created_s": null,
+      "assigned_s": null,
+      "done_s": null,
+      "finished_wall": 160222.0826601,
+      "history": [
+        {
+          "kind": "ack",
+          "wall": 160222.0826601,
+          "schema_version": 1,
+          "seq": 263,
+          "sim_time": 72.78,
+          "wall_time": "2026-11-23T05:47:10.583Z",
+          "order_id": "wms-000013",
+          "result": "rejected",
+          "reason": "unknown node 'NO_SUCH_NODE' in 'to'"
+        }
+      ],
+      "ack_latency_ms": 3.0035999952815473
+    }
+  ]
+}

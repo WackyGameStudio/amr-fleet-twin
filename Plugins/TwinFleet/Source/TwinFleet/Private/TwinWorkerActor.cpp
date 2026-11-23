@@ -7,7 +7,7 @@
 
 namespace
 {
-	UStaticMeshComponent* MakePart(AActor* Owner, const TCHAR* Name, UStaticMesh* Mesh, USceneComponent* Parent)
+	UStaticMeshComponent* MakeWorkerPart(AActor* Owner, const TCHAR* Name, UStaticMesh* Mesh, USceneComponent* Parent)
 	{
 		UStaticMeshComponent* Part = Owner->CreateDefaultSubobject<UStaticMeshComponent>(Name);
 		Part->SetStaticMesh(Mesh);
@@ -17,7 +17,7 @@ namespace
 		return Part;
 	}
 
-	void Paint(AActor* Owner, UStaticMeshComponent* Part, const FLinearColor& Color)
+	void PaintWorkerPart(AActor* Owner, UStaticMeshComponent* Part, const FLinearColor& Color)
 	{
 		if (UMaterialInterface* Base = Part->GetMaterial(0))
 		{
@@ -38,9 +38,9 @@ ATwinWorkerActor::ATwinWorkerActor()
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
 	static ConstructorHelpers::FObjectFinder<UMaterialInterface> Material(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
 
-	Legs = MakePart(this, TEXT("Legs"), Cylinder.Object, Root);
-	Vest = MakePart(this, TEXT("Vest"), Cylinder.Object, Root);
-	Head = MakePart(this, TEXT("Head"), Sphere.Object, Root);
+	Legs = MakeWorkerPart(this, TEXT("Legs"), Cylinder.Object, Root);
+	Vest = MakeWorkerPart(this, TEXT("Vest"), Cylinder.Object, Root);
+	Head = MakeWorkerPart(this, TEXT("Head"), Sphere.Object, Root);
 	for (UStaticMeshComponent* Part : {Legs.Get(), Vest.Get(), Head.Get()})
 	{
 		Part->SetMaterial(0, Material.Object);
@@ -51,9 +51,9 @@ ATwinWorkerActor::ATwinWorkerActor()
 void ATwinWorkerActor::BeginPlay()
 {
 	Super::BeginPlay();
-	Paint(this, Legs, FLinearColor(0.12f, 0.14f, 0.22f));
-	Paint(this, Vest, FLinearColor(1.0f, 0.85f, 0.0f));
-	Paint(this, Head, FLinearColor(0.85f, 0.65f, 0.5f));
+	PaintWorkerPart(this, Legs, FLinearColor(0.12f, 0.14f, 0.22f));
+	PaintWorkerPart(this, Vest, FLinearColor(1.0f, 0.85f, 0.0f));
+	PaintWorkerPart(this, Head, FLinearColor(0.85f, 0.65f, 0.5f));
 }
 
 void ATwinWorkerActor::SetRadius(double RadiusM)

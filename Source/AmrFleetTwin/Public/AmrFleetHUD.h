@@ -5,7 +5,12 @@
 
 #include "AmrFleetHUD.generated.h"
 
-/** Text overlay: layout, simulation time and speed, and per-robot state. Hide with -AmrNoHUD. */
+class UAmrControlPanel;
+
+/**
+ * Shows the UMG control panel (UAmrControlPanel). -AmrTextHUD switches to the older plain text overlay
+ * (layout, simulation time and speed, per-robot state); -AmrNoHUD hides both. Key H hides / shows the panel.
+ */
 UCLASS()
 class AMRFLEETTWIN_API AAmrFleetHUD : public AHUD
 {
@@ -15,6 +20,12 @@ public:
 	virtual void BeginPlay() override;
 	virtual void DrawHUD() override;
 
+	/** Show / hide the control panel (key H). */
+	void TogglePanel();
+
 private:
-	bool bShowOverlay = true;
+	UPROPERTY()
+	TObjectPtr<UAmrControlPanel> Panel;
+
+	bool bShowOverlay = false;
 };

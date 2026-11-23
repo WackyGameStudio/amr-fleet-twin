@@ -1,0 +1,96 @@
+{
+  "format": "amrtwin-perf",
+  "format_version": 1,
+  "created_utc": "2026-11-23T06:16:39.233Z",
+  "command_line": "-RenderOffscreen -ResX=1600 -ResY=900 -nosound -unattended -AmrScenario=scenarios/p1_w2.json -AmrRobots=25 -AmrTimeScale=8 -AmrNoLink -AmrPerf=20 -AmrPerfWarmup=8 -AmrPerfOut=results\\p1\\20261123\\before\\r25_x8.json -AmrPanelNoCache -game",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "rhi": "D3D12",
+  "width": 1280,
+  "height": 720,
+  "record_s": 20.006,
+  "layout": "w2_large",
+  "robots": 25,
+  "workers": 0,
+  "traffic": true,
+  "safety": "speed_linked",
+  "time_scale": 8,
+  "draw_paths": true,
+  "sim_s": 160.06,
+  "orders_done": 7,
+  "frames": {
+    "frame_ms": {
+      "n": 3629,
+      "mean": 5.513,
+      "p50": 5.606,
+      "p95": 6.846,
+      "p99": 7.358,
+      "max": 8.914
+    },
+    "game_ms": {
+      "n": 3629,
+      "mean": 3.687,
+      "p50": 3.631,
+      "p95": 4.534,
+      "p99": 5.157,
+      "max": 6.533
+    },
+    "render_ms": {
+      "n": 3629,
+      "mean": 5.512,
+      "p50": 5.605,
+      "p95": 6.825,
+      "p99": 7.332,
+      "max": 8.758
+    },
+    "gpu_ms": {
+      "n": 3629,
+      "mean": 4.799,
+      "p50": 4.93,
+      "p95": 5.837,
+      "p99": 6.18,
+      "max": 6.767
+    }
+  },
+  "fleet_tick": {
+    "link_ms": {
+      "n": 3629,
+      "mean": 0.001,
+      "p50": 0.001,
+      "p95": 0.001,
+      "p99": 0.001,
+      "max": 0.021
+    },
+    "sim_ms": {
+      "n": 3629,
+      "mean": 0.337,
+      "p50": 0.315,
+      "p95": 0.567,
+      "p99": 0.696,
+      "max": 1.459
+    },
+    "visuals_ms": {
+      "n": 3629,
+      "mean": 0.116,
+      "p50": 0.113,
+      "p95": 0.152,
+      "p99": 0.227,
+      "max": 0.663
+    },
+    "debug_draw_ms": {
+      "n": 3629,
+      "mean": 0.09,
+      "p50": 0.086,
+      "p95": 0.117,
+      "p99": 0.157,
+      "max": 0.627
+    },
+    "steps": {
+      "n": 3629,
+      "mean": 2.205,
+      "p50": 2,
+      "p95": 3,
+      "p99": 3,
+      "max": 4
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "format": "amrtwin-perf",
+  "format_version": 1,
+  "created_utc": "2026-11-23T06:18:06.942Z",
+  "command_line": "-RenderOffscreen -ResX=1600 -ResY=900 -nosound -unattended -AmrScenario=scenarios/p1_w2.json -AmrRobots=50 -AmrTimeScale=8 -AmrNoLink -AmrPerf=20 -AmrPerfWarmup=8 -AmrPerfOut=results\\p1\\20261123\\before\\r50_x8.json -AmrPanelNoCache -game",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "rhi": "D3D12",
+  "width": 1280,
+  "height": 720,
+  "record_s": 20,
+  "layout": "w2_large",
+  "robots": 50,
+  "workers": 0,
+  "traffic": true,
+  "safety": "speed_linked",
+  "time_scale": 8,
+  "draw_paths": true,
+  "sim_s": 160,
+  "orders_done": 6,
+  "frames": {
+    "frame_ms": {
+      "n": 3873,
+      "mean": 5.164,
+      "p50": 5.018,
+      "p95": 7.158,
+      "p99": 8.035,
+      "max": 9.885
+    },
+    "game_ms": {
+      "n": 3873,
+      "mean": 4.28,
+      "p50": 4.184,
+      "p95": 5.671,
+      "p99": 6.368,
+      "max": 8.575
+    },
+    "render_ms": {
+      "n": 3873,
+      "mean": 5.115,
+      "p50": 4.986,
+      "p95": 7.205,
+      "p99": 8.054,
+      "max": 9.807
+    },
+    "gpu_ms": {
+      "n": 3873,
+      "mean": 4.138,
+      "p50": 3.96,
+      "p95": 5.977,
+      "p99": 6.801,
+      "max": 8.021
+    }
+  },
+  "fleet_tick": {
+    "link_ms": {
+      "n": 3873,
+      "mean": 0.001,
+      "p50": 0.001,
+      "p95": 0.001,
+      "p99": 0.001,
+      "max": 0.052
+    },
+    "sim_ms": {
+      "n": 3873,
+      "mean": 0.494,
+      "p50": 0.452,
+      "p95": 0.907,
+      "p99": 1.201,
+      "max": 1.978
+    },
+    "visuals_ms": {
+      "n": 3873,
+      "mean": 0.135,
+      "p50": 0.125,
+      "p95": 0.202,
+      "p99": 0.277,
+      "max": 0.787
+    },
+    "debug_draw_ms": {
+      "n": 3873,
+      "mean": 0.169,
+      "p50": 0.162,
+      "p95": 0.242,
+      "p99": 0.307,
+      "max": 0.909
+    },
+    "steps": {
+      "n": 3873,
+      "mean": 2.066,
+      "p50": 2,
+      "p95": 3,
+      "p99": 3,
+      "max": 4
+    }
+  }
+}

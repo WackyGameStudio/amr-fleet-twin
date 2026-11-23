@@ -4,6 +4,25 @@
 
 AMR을 현장에 투입하기 전에 **창고 레이아웃·로봇 대수·교통 규칙·안전 설정·외부 시스템 연동**을 Unreal Engine 5.8 시뮬레이션에서 정량 검증하는 테스트베드입니다.
 
+## 한눈에
+
+| 항목 | 결과 | 상세 |
+| :--- | :--- | :--- |
+| 대수 산정 (E1) | 교통 제어 on: **8대에서 157.8 ± 4.1 주문/h로 최대**, 그 이상은 감소. off: 약 78 주문/h에서 정체·수동 개입 급증 | [experiments.md](docs/experiments.md) |
+| 안전-생산성 (E3) | 작업자 3~6명 → 처리량 −14~21%. 안전 필드가 작업자 접촉을 55~75% 줄임 | [safety.md](docs/safety.md) |
+| 외부 연동 | 모의 WMS → MQTT → 트윈: 주문 **12/12 완료**, 잘못된 주문 거절, 재전송 시 중복 0, ACK 왕복 **p50 4.0 ms** | [integration.md](docs/integration.md) |
+| 규모·성능 (P1) | 100대·배속 x8에서 프레임 5.5~6.4 ms. Unreal Insights로 찾은 UI 병목을 캐싱 → **게임 스레드 −30~40%** | [performance.md](docs/performance.md) |
+| 품질 | UE Automation Test 33개, pytest 38개. 같은 시드 → 같은 궤적 해시(결정론). 헤드리스 배치 실행 | 아래 "실행" |
+
+```
+모의 WMS (Python REST) ─ MQTT ─ 게이트웨이 ─ gRPC Relay ─┐
+                                                          ▼
+UE5 트윈: 결정론 관제 계층(할당·예약 교통 제어·교착 해소) + 안전 스캐너·필드 + 작업자 NPC + UMG 관제 UI
+          └ 헤드리스 커맨드릿 → Python 실험 러너 → 매니페스트·KPI·그래프
+```
+
+![control panel](docs/images/b_control_panel_top.jpg)
+
 ## 목표
 
 1. 독자 설계 창고 레이아웃에서 **로봇 대수별 처리량 곡선** → 적정 대수 산정
@@ -57,7 +76,14 @@ docs/                  설계·실험 문서
   - 안전 필드는 작업자 접촉을 55~75% 줄임
   - 사람이 있을 때 고정 대형 필드가 속도 연동 필드보다 나쁘지 않았음
   - 남은 접촉은 사람이 옆에서 정지 거리 안으로 들어온 경우 (필드에 사람 접근 속도 미반영)
-- 다음 단계: MQTT 주문 연동 + 모의 WMS·PLC, 관제 UI, E2 병목 개선
+- **관제 UI** (UMG, 위젯 에셋 없이 C++로 구성): 실행 설정·시계·배속 버튼, KPI 타일, 로봇 표(클릭하면 추적 카메라), 주문 대기열, 경보 목록
+  - 경보는 관제 계층의 **이벤트 로그**(`FTwinFleetSim::GetEvents`)에서 읽음: 주문 접수·할당·완료·실패, 보호 정지, 수동 개입, 교착, 정체, 충돌, 작업자 접촉. 같은 로봇의 같은 경보는 한 줄로 묶음(×N)
+  - 이벤트 기록은 시뮬레이션 결과를 바꾸지 않음: E1 저장 결과 2건을 다시 돌려 KPI·궤적 해시가 같음을 확인
+- **외부 연동** ([docs/integration.md](docs/integration.md)): 모의 WMS(Python, REST)가 MQTT로 주문 → 게이트웨이 → 트윈 → ACK·진행 상태·플릿 상태·경보 회신. `order_id` 중복 제거 + WMS 재전송으로 신뢰성 확보
+  - 종단 시험 (주문 12건, x4): 12/12 완료, 잘못된 노드 거절, 같은 id 재전송 시 중복 주문 없음, ACK 왕복 p50 4.0 ms / p95 5.2 ms
+- **규모·성능 P1** ([docs/performance.md](docs/performance.md)): 대형 창고 `w2_large`(80 × 50 m)에서 25/50/100대 × x1/x8 프레임·스레드 시간. Insights 분석 → 관제 패널 `UInvalidationBox` 캐싱 → Slate 프리패스·페인트 −87%, 게임 스레드 −30~40%. 프레임은 렌더·GPU 상한이라 FPS 변화는 잡음 수준
+  - 실행: `cd python && uv run python tools/perf_p1.py --ue-root <엔진 폴더> --label after` (`-AmrPerf`, `-trace=cpu,frame`)
+- 다음 단계: 모의 PLC 핸드셰이크, E2 병목 개선, 렌더 스레드(로봇 ISM화)
 
 ### 레이아웃
 
@@ -87,15 +113,16 @@ cd python && uv sync
 UnrealEditor-Cmd.exe <경로>/AmrFleetTwin.uproject -run=pythonscript -script="<경로>/Scripts/Editor/create_maps.py" -unattended -nullrhi
 ```
 
-- `AmrFleetTwin.uproject`를 열고 플레이. 키: `C` 시점(상단 / 추적 / 자유), `=` `-` 시뮬레이션 배속, `P` 일시정지
-- 옵션: `-AmrScenario=scenarios/base_w1.json`, `-AmrLayout=w1_loop`, `-AmrRobots=8`, `-AmrWorkers=6`, `-AmrTraffic=off`, `-AmrSafety=fixed_large`, `-AmrSeed=2`, `-AmrTimeScale=4`, `-AmrChase=3`
+- `AmrFleetTwin.uproject`를 열고 플레이. 키: `C` 시점(상단 / 추적 / 자유), `=` `-` 시뮬레이션 배속, `P` 일시정지, `H` 관제 패널 숨김. 패널 버튼도 같은 동작
+- 옵션: `-AmrScenario=scenarios/base_w1.json`, `-AmrLayout=w1_loop`, `-AmrRobots=8`, `-AmrWorkers=6`, `-AmrTraffic=off`, `-AmrSafety=fixed_large`, `-AmrSeed=2`, `-AmrTimeScale=4`, `-AmrChase=3`, `-AmrTextHUD`(이전 텍스트 오버레이), `-AmrNoHUD`, `-AmrNoLink`(외부 연동 끔)
+- 외부 주문만 받는 시나리오: `-AmrScenario=scenarios/wms_w1.json` (내부 주문 생성 없음, 4대)
 - 화면:
   - 로봇별 색으로 경로(선)와 예약 노드(링)
   - 교통 대기 중인 로봇은 빨간 원
   - 주행 중 안전 필드: 경고는 노랑, 보호는 빨강. 침범 시 굵게 표시
 - 헤드리스 1회 실행 (KPI JSON): `UnrealEditor-Cmd.exe <경로>/AmrFleetTwin.uproject -run=TwinFleetSim -Scenario=scenarios/base_w1.json -Robots=8 -Traffic=on -Out=Saved/Kpi/run.json -unattended -nullrhi`
 - 배치 실험: `cd python && uv run python -m amr_fleet_twin.experiments run ../experiments/e1.json --ue-root <엔진 폴더>` ([docs/experiments.md](docs/experiments.md))
-- 무인 스크린샷: `UnrealEditor.exe <경로>/AmrFleetTwin.uproject -game -RenderOffscreen -ResX=1600 -ResY=900 -AmrShots=top,chase -AmrShotDelay=12`
+- 무인 스크린샷: `UnrealEditor.exe <경로>/AmrFleetTwin.uproject -game -RenderOffscreen -ResX=1600 -ResY=900 -AmrShots=top,chase -AmrShotDelay=12` (관제 패널 포함: `-AmrShotUI`)
 
 ### MQTT
 
@@ -109,6 +136,9 @@ UE (Twin Bridge Relay 서비스, gRPC) ⇄ python -m twin_common.relay (paho) �
 - 게이트웨이는 UE가 등록한 구독을 브로커에 그대로 걸고, 양방향으로 메시지를 옮깁니다. UE나 브로커가 재시작돼도 다시 붙습니다.
 - 측정: 왕복 p50 0.7 ms(UE 자기 루프), 연속 5,000개 손실·중복·순서 뒤바뀜 0. 엔진 내장 `MQTT` 플러그인은 수신 결함 때문에 채택하지 않았습니다. 상세: [docs/mqtt_spike.md](docs/mqtt_spike.md)
 - 개발용 브로커는 Python `amqtt`입니다. Mosquitto 등 다른 브로커도 쓸 수 있습니다.
+- 플릿 프로토콜(`amrtwin/v1`: 주문·ACK·상태·플릿 상태·이벤트·경보·KPI)과 모의 WMS 사용법: [docs/integration.md](docs/integration.md). 종단 시험 한 줄: `cd python && uv run python tools/link_e2e.py --ue-root <엔진 폴더>`
+
+게이트웨이 자체 측정 (엔진 MQTT 플러그인 비교용 프로브):
 
 ```bash
 # 1) 브로커 + 에코 클라이언트 (측정용)

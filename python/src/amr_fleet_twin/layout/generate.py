@@ -266,6 +266,20 @@ PRESETS = {
         description="w1_base with one-way rack aisles in alternating directions (bottleneck experiment E2 candidate).",
         aisle_mode="loop",
     ),
+    "w2_large": WarehouseParams(
+        id="w2_large",
+        description="Large warehouse for scale and performance tests (P1): 80 x 50 m, 8 one-way rack aisles in alternating directions, 8 stations, 5 docks, 4 parking spots.",
+        size_x=80.0,
+        size_y=50.0,
+        n_aisles=8,
+        rack_x0=-31.0,
+        rack_x1=27.0,
+        aisle_mode="loop",
+        n_docks=5,
+        n_park=4,
+        n_stations=8,
+        station_x=35.5,
+    ),
 }
 
 

@@ -8,12 +8,17 @@ from amr_fleet_twin.layout.schema import reachable
 from amr_fleet_twin.paths import LAYOUTS_DIR
 
 
+# Expected counts per preset: (pickups, stations, docks)
+PRESET_COUNTS = {"w1_base": (24, 4, 3), "w1_loop": (24, 4, 3), "w2_large": (152, 8, 5)}
+
+
 @pytest.mark.parametrize("name", sorted(PRESETS))
 def test_presets_are_valid(name):
     layout = parse_layout(generate(PRESETS[name]))
     assert validate_layout(layout) == []
-    assert len(layout.nodes_of_kind("pickup")) == 24
-    assert len(layout.stations) == 4 and len(layout.docks) == 3
+    pickups, stations, docks = PRESET_COUNTS[name]
+    assert len(layout.nodes_of_kind("pickup")) == pickups
+    assert len(layout.stations) == stations and len(layout.docks) == docks
 
 
 @pytest.mark.parametrize("name", sorted(PRESETS))

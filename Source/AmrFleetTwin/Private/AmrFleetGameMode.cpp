@@ -2,6 +2,7 @@
 
 #include "AmrFleetHUD.h"
 #include "AmrFleetTwin.h"
+#include "AmrPerfRecorder.h"
 #include "AmrPlayerController.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -58,6 +59,11 @@ void AAmrFleetGameMode::StartPlay()
 {
 	Super::StartPlay();
 	SetupTwin();
+	Perf = MakeShared<FAmrPerfRecorder>();
+	if (!Perf->Configure())
+	{
+		Perf.Reset();
+	}
 
 	FString Shots;
 	if (FParse::Value(FCommandLine::Get(), TEXT("AmrShots="), Shots, false))
@@ -71,6 +77,7 @@ void AAmrFleetGameMode::StartPlay()
 		ShotDir = FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("Screenshots"), TEXT("Amr"));
 		FParse::Value(FCommandLine::Get(), TEXT("AmrShotDir="), ShotDir);
 		FParse::Value(FCommandLine::Get(), TEXT("AmrShotDelay="), ShotDelay);
+		bShotUI = FParse::Param(FCommandLine::Get(), TEXT("AmrShotUI"));
 		ShotDir = FPaths::ConvertRelativePathToFull(ShotDir);
 		ScreenshotHandle = UGameViewportClient::OnScreenshotCaptured().AddUObject(this, &AAmrFleetGameMode::HandleScreenshot);
 		UE_LOG(LogAmrFleetTwin, Log, TEXT("Capturing %d view(s) to %s after %.1f s"), ShotViews.Num(), *ShotDir, ShotDelay);
@@ -124,13 +131,30 @@ void AAmrFleetGameMode::SetupTwin()
 		Scenario.Config.Traffic.bEnabled ? TEXT("on") : TEXT("off"), LexToString(Scenario.Config.SafetyMode), Scenario.Config.Seed);
 
 	// Cameras: fixed top view over the whole floor, and a chase camera that follows the first robot.
+	// When the control panel is in view it covers the left (KPI), right (robots, queue) and top (bar) edges, so the
+	// floor is fitted into the free area between them (screen fractions).
+	const TCHAR* Cmd = FCommandLine::Get();
+	FString ShotList;
+	const bool bPanelInView = !FParse::Param(Cmd, TEXT("AmrNoHUD")) && !FParse::Param(Cmd, TEXT("AmrTextHUD"))
+		&& (!FParse::Value(Cmd, TEXT("AmrShots="), ShotList) || FParse::Param(Cmd, TEXT("AmrShotUI")));
+	const double InsetLeft = bPanelInView ? 0.17 : 0.0;
+	const double InsetRight = bPanelInView ? 0.26 : 0.0;
+	const double InsetTop = bPanelInView ? 0.06 : 0.0;
+	const double FreeWidth = 1.0 - InsetLeft - InsetRight;
+	const double FreeHeight = 1.0 - InsetTop;
 	const FVector2D Size = Layout.Bounds.Size;
 	const double Aspect = 16.0 / 9.0;
-	const double HalfWidth = 0.5 * FMath::Max(Size.X, Size.Y * Aspect) + 1.5;
+	const double HalfWidth = 0.5 * FMath::Max(Size.X / FreeWidth, Size.Y * Aspect / FreeHeight) + 1.5;
+	const double HalfHeight = HalfWidth / Aspect;
 	const double Height = HalfWidth / FMath::Tan(FMath::DegreesToRadians(TopFovDeg * 0.5));
+	// Screen x fraction s shows layout x = camera x + (2s - 1) * HalfWidth; screen y fraction t (from the top) shows
+	// layout y = camera y + (1 - 2t) * HalfHeight. Put the layout centre in the middle of the free area.
+	const double FreeCenterX = InsetLeft + 0.5 * FreeWidth;
+	const double FreeCenterY = InsetTop + 0.5 * FreeHeight;
+	const FVector2D CameraXY = Layout.Bounds.Center + FVector2D((1.0 - 2.0 * FreeCenterX) * HalfWidth, (2.0 * FreeCenterY - 1.0) * HalfHeight);
 	TopCamera = GetWorld()->SpawnActor<ACameraActor>(ACameraActor::StaticClass(),
 		// Yaw -90: screen up = layout +y (north), screen right = layout +x (east), same as the layout previews.
-		FTransform(FRotator(-89.9, -90.0, 0.0), FleetSystem->LayoutToWorld(Layout.Bounds.Center, Height)), Params);
+		FTransform(FRotator(-89.9, -90.0, 0.0), FleetSystem->LayoutToWorld(CameraXY, Height)), Params);
 	TopCamera->GetCameraComponent()->SetFieldOfView(TopFovDeg);
 	TopCamera->GetCameraComponent()->bConstrainAspectRatio = false;
 	ChaseCamera = GetWorld()->SpawnActor<ACameraActor>(ACameraActor::StaticClass(), FTransform::Identity, Params);
@@ -167,6 +191,17 @@ void AAmrFleetGameMode::CycleView()
 	SetView(static_cast<EAmrView>((static_cast<uint8>(View) + 1) % 3));
 }
 
+void AAmrFleetGameMode::FollowRobot(int32 RobotId)
+{
+	const UTwinFleetSubsystem* FleetSystem = Fleet();
+	if (!FleetSystem || !FleetSystem->GetRobots().IsValidIndex(RobotId))
+	{
+		return;
+	}
+	ChaseRobot = RobotId;
+	SetView(EAmrView::Chase);
+}
+
 void AAmrFleetGameMode::UpdateChaseCamera()
 {
 	const UTwinFleetSubsystem* FleetSystem = Fleet();
@@ -185,6 +220,10 @@ void AAmrFleetGameMode::UpdateChaseCamera()
 void AAmrFleetGameMode::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if (Perf && Perf->Tick(*GetWorld(), Fleet(), DeltaSeconds))
+	{
+		FPlatformMisc::RequestExit(false, TEXT("AmrPerf"));
+	}
 	if (View == EAmrView::Chase)
 	{
 		UpdateChaseCamera();
@@ -214,7 +253,7 @@ void AAmrFleetGameMode::Tick(float DeltaSeconds)
 		return;
 	}
 	bShotPending = true;
-	FScreenshotRequest::RequestScreenshot(false);
+	FScreenshotRequest::RequestScreenshot(bShotUI);
 }
 
 void AAmrFleetGameMode::HandleScreenshot(int32 Width, int32 Height, const TArray<FColor>& Colors)

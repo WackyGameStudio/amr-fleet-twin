@@ -1,0 +1,3792 @@
+{
+  "format": "amrtwin-layout",
+  "format_version": 1,
+  "id": "w2_large",
+  "description": "Large warehouse for scale and performance tests (P1): 80 x 50 m, 8 one-way rack aisles in alternating directions, 8 stations, 5 docks, 4 parking spots.",
+  "frame": "Right-handed, metres, x east, y north, z up (ROS REP 103), origin at the floor centre. Headings in degrees, counter-clockwise from +x.",
+  "generator": "amr_fleet_twin.layout.generate",
+  "params": {
+    "id": "w2_large",
+    "description": "Large warehouse for scale and performance tests (P1): 80 x 50 m, 8 one-way rack aisles in alternating directions, 8 stations, 5 docks, 4 parking spots.",
+    "size_x": 80.0,
+    "size_y": 50.0,
+    "wall_height": 4.0,
+    "wall_thickness": 0.3,
+    "n_aisles": 8,
+    "aisle_width": 2.2,
+    "rack_depth": 2.4,
+    "rack_height": 3.0,
+    "rack_x0": -31.0,
+    "rack_x1": 27.0,
+    "rack_bay": 3.0,
+    "aisle_mode": "loop",
+    "main_aisle_width": 4.0,
+    "n_docks": 5,
+    "n_park": 4,
+    "n_stations": 8,
+    "station_x": 35.5,
+    "conveyor_depth": 2.5,
+    "station_transfer_s": 6.0,
+    "station_speed_limit": 0.6,
+    "robot_half_width": 0.3,
+    "min_node_spacing": 1.2
+  },
+  "bounds": {
+    "center": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      80.0,
+      50.0
+    ]
+  },
+  "wall_height": 4.0,
+  "walls": [
+    {
+      "id": "wall_s",
+      "center": [
+        0.0,
+        -25.15
+      ],
+      "size": [
+        80.6,
+        0.3
+      ]
+    },
+    {
+      "id": "wall_n",
+      "center": [
+        0.0,
+        25.15
+      ],
+      "size": [
+        80.6,
+        0.3
+      ]
+    },
+    {
+      "id": "wall_w",
+      "center": [
+        -40.15,
+        0.0
+      ],
+      "size": [
+        0.3,
+        50.0
+      ]
+    },
+    {
+      "id": "wall_e",
+      "center": [
+        40.15,
+        0.0
+      ],
+      "size": [
+        0.3,
+        50.0
+      ]
+    }
+  ],
+  "racks": [
+    {
+      "id": "rack_0",
+      "center": [
+        -2.0,
+        -18.4
+      ],
+      "size": [
+        58.0,
+        2.4
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "rack_1",
+      "center": [
+        -2.0,
+        -13.8
+      ],
+      "size": [
+        58.0,
+        2.4
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "rack_2",
+      "center": [
+        -2.0,
+        -9.2
+      ],
+      "size": [
+        58.0,
+        2.4
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "rack_3",
+      "center": [
+        -2.0,
+        -4.6
+      ],
+      "size": [
+        58.0,
+        2.4
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "rack_4",
+      "center": [
+        -2.0,
+        -0.0
+      ],
+      "size": [
+        58.0,
+        2.4
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "rack_5",
+      "center": [
+        -2.0,
+        4.6
+      ],
+      "size": [
+        58.0,
+        2.4
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "rack_6",
+      "center": [
+        -2.0,
+        9.2
+      ],
+      "size": [
+        58.0,
+        2.4
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "rack_7",
+      "center": [
+        -2.0,
+        13.8
+      ],
+      "size": [
+        58.0,
+        2.4
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "rack_8",
+      "center": [
+        -2.0,
+        18.4
+      ],
+      "size": [
+        58.0,
+        2.4
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "conveyor_0",
+      "kind": "conveyor",
+      "center": [
+        38.75,
+        -18.4
+      ],
+      "size": [
+        2.5,
+        1.6
+      ],
+      "height": 0.8
+    },
+    {
+      "id": "conveyor_1",
+      "kind": "conveyor",
+      "center": [
+        38.75,
+        -13.8
+      ],
+      "size": [
+        2.5,
+        1.6
+      ],
+      "height": 0.8
+    },
+    {
+      "id": "conveyor_2",
+      "kind": "conveyor",
+      "center": [
+        38.75,
+        -9.2
+      ],
+      "size": [
+        2.5,
+        1.6
+      ],
+      "height": 0.8
+    },
+    {
+      "id": "conveyor_3",
+      "kind": "conveyor",
+      "center": [
+        38.75,
+        -4.6
+      ],
+      "size": [
+        2.5,
+        1.6
+      ],
+      "height": 0.8
+    },
+    {
+      "id": "conveyor_4",
+      "kind": "conveyor",
+      "center": [
+        38.75,
+        0.0
+      ],
+      "size": [
+        2.5,
+        1.6
+      ],
+      "height": 0.8
+    },
+    {
+      "id": "conveyor_5",
+      "kind": "conveyor",
+      "center": [
+        38.75,
+        4.6
+      ],
+      "size": [
+        2.5,
+        1.6
+      ],
+      "height": 0.8
+    },
+    {
+      "id": "conveyor_6",
+      "kind": "conveyor",
+      "center": [
+        38.75,
+        9.2
+      ],
+      "size": [
+        2.5,
+        1.6
+      ],
+      "height": 0.8
+    },
+    {
+      "id": "conveyor_7",
+      "kind": "conveyor",
+      "center": [
+        38.75,
+        13.8
+      ],
+      "size": [
+        2.5,
+        1.6
+      ],
+      "height": 0.8
+    }
+  ],
+  "nodes": [
+    {
+      "id": "W0",
+      "x": -33.0,
+      "y": -18.4,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W1",
+      "x": -33.0,
+      "y": -16.1,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W2",
+      "x": -33.0,
+      "y": -13.8,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W3",
+      "x": -33.0,
+      "y": -11.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W4",
+      "x": -33.0,
+      "y": -9.2,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W5",
+      "x": -33.0,
+      "y": -6.9,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W6",
+      "x": -33.0,
+      "y": -4.6,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W7",
+      "x": -33.0,
+      "y": -2.3,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W8",
+      "x": -33.0,
+      "y": 0.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W9",
+      "x": -33.0,
+      "y": 2.3,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W10",
+      "x": -33.0,
+      "y": 4.6,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W11",
+      "x": -33.0,
+      "y": 6.9,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W12",
+      "x": -33.0,
+      "y": 9.2,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W13",
+      "x": -33.0,
+      "y": 11.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W14",
+      "x": -33.0,
+      "y": 13.8,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W15",
+      "x": -33.0,
+      "y": 16.1,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W16",
+      "x": -33.0,
+      "y": 18.4,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E0",
+      "x": 29.0,
+      "y": -18.4,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E1",
+      "x": 29.0,
+      "y": -16.1,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E2",
+      "x": 29.0,
+      "y": -13.8,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E3",
+      "x": 29.0,
+      "y": -11.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E4",
+      "x": 29.0,
+      "y": -9.2,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E5",
+      "x": 29.0,
+      "y": -6.9,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E6",
+      "x": 29.0,
+      "y": -4.6,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E7",
+      "x": 29.0,
+      "y": -2.3,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E8",
+      "x": 29.0,
+      "y": 0.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E9",
+      "x": 29.0,
+      "y": 2.3,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E10",
+      "x": 29.0,
+      "y": 4.6,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E11",
+      "x": 29.0,
+      "y": 6.9,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E12",
+      "x": 29.0,
+      "y": 9.2,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E13",
+      "x": 29.0,
+      "y": 11.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E14",
+      "x": 29.0,
+      "y": 13.8,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E15",
+      "x": 29.0,
+      "y": 16.1,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E16",
+      "x": 29.0,
+      "y": 18.4,
+      "kind": "waypoint"
+    },
+    {
+      "id": "C_SW",
+      "x": -33.0,
+      "y": -22.3,
+      "kind": "waypoint"
+    },
+    {
+      "id": "C_NW",
+      "x": -33.0,
+      "y": 22.3,
+      "kind": "waypoint"
+    },
+    {
+      "id": "C_NE",
+      "x": 29.0,
+      "y": 22.3,
+      "kind": "waypoint"
+    },
+    {
+      "id": "C_SE",
+      "x": 29.0,
+      "y": -22.3,
+      "kind": "waypoint"
+    },
+    {
+      "id": "NP0",
+      "x": -2.0,
+      "y": 22.3,
+      "kind": "waypoint"
+    },
+    {
+      "id": "SP0",
+      "x": -2.0,
+      "y": -22.3,
+      "kind": "waypoint"
+    },
+    {
+      "id": "A0_0",
+      "x": -29.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_1",
+      "x": -26.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_2",
+      "x": -23.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_3",
+      "x": -20.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_4",
+      "x": -17.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_5",
+      "x": -14.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_6",
+      "x": -11.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_7",
+      "x": -8.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_8",
+      "x": -5.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_9",
+      "x": -2.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_10",
+      "x": 1.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_11",
+      "x": 4.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_12",
+      "x": 7.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_13",
+      "x": 10.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_14",
+      "x": 13.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_15",
+      "x": 16.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_16",
+      "x": 19.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_17",
+      "x": 22.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_18",
+      "x": 25.0,
+      "y": -16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_0",
+      "x": -29.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_1",
+      "x": -26.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_2",
+      "x": -23.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_3",
+      "x": -20.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_4",
+      "x": -17.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_5",
+      "x": -14.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_6",
+      "x": -11.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_7",
+      "x": -8.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_8",
+      "x": -5.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_9",
+      "x": -2.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_10",
+      "x": 1.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_11",
+      "x": 4.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_12",
+      "x": 7.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_13",
+      "x": 10.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_14",
+      "x": 13.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_15",
+      "x": 16.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_16",
+      "x": 19.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_17",
+      "x": 22.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_18",
+      "x": 25.0,
+      "y": -11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_0",
+      "x": -29.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_1",
+      "x": -26.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_2",
+      "x": -23.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_3",
+      "x": -20.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_4",
+      "x": -17.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_5",
+      "x": -14.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_6",
+      "x": -11.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_7",
+      "x": -8.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_8",
+      "x": -5.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_9",
+      "x": -2.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_10",
+      "x": 1.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_11",
+      "x": 4.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_12",
+      "x": 7.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_13",
+      "x": 10.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_14",
+      "x": 13.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_15",
+      "x": 16.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_16",
+      "x": 19.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_17",
+      "x": 22.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_18",
+      "x": 25.0,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_0",
+      "x": -29.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_1",
+      "x": -26.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_2",
+      "x": -23.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_3",
+      "x": -20.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_4",
+      "x": -17.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_5",
+      "x": -14.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_6",
+      "x": -11.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_7",
+      "x": -8.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_8",
+      "x": -5.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_9",
+      "x": -2.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_10",
+      "x": 1.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_11",
+      "x": 4.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_12",
+      "x": 7.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_13",
+      "x": 10.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_14",
+      "x": 13.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_15",
+      "x": 16.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_16",
+      "x": 19.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_17",
+      "x": 22.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_18",
+      "x": 25.0,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_0",
+      "x": -29.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_1",
+      "x": -26.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_2",
+      "x": -23.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_3",
+      "x": -20.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_4",
+      "x": -17.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_5",
+      "x": -14.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_6",
+      "x": -11.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_7",
+      "x": -8.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_8",
+      "x": -5.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_9",
+      "x": -2.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_10",
+      "x": 1.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_11",
+      "x": 4.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_12",
+      "x": 7.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_13",
+      "x": 10.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_14",
+      "x": 13.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_15",
+      "x": 16.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_16",
+      "x": 19.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_17",
+      "x": 22.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A4_18",
+      "x": 25.0,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_0",
+      "x": -29.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_1",
+      "x": -26.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_2",
+      "x": -23.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_3",
+      "x": -20.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_4",
+      "x": -17.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_5",
+      "x": -14.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_6",
+      "x": -11.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_7",
+      "x": -8.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_8",
+      "x": -5.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_9",
+      "x": -2.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_10",
+      "x": 1.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_11",
+      "x": 4.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_12",
+      "x": 7.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_13",
+      "x": 10.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_14",
+      "x": 13.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_15",
+      "x": 16.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_16",
+      "x": 19.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_17",
+      "x": 22.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A5_18",
+      "x": 25.0,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_0",
+      "x": -29.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_1",
+      "x": -26.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_2",
+      "x": -23.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_3",
+      "x": -20.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_4",
+      "x": -17.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_5",
+      "x": -14.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_6",
+      "x": -11.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_7",
+      "x": -8.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_8",
+      "x": -5.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_9",
+      "x": -2.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_10",
+      "x": 1.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_11",
+      "x": 4.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_12",
+      "x": 7.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_13",
+      "x": 10.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_14",
+      "x": 13.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_15",
+      "x": 16.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_16",
+      "x": 19.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_17",
+      "x": 22.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A6_18",
+      "x": 25.0,
+      "y": 11.5,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_0",
+      "x": -29.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_1",
+      "x": -26.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_2",
+      "x": -23.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_3",
+      "x": -20.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_4",
+      "x": -17.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_5",
+      "x": -14.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_6",
+      "x": -11.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_7",
+      "x": -8.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_8",
+      "x": -5.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_9",
+      "x": -2.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_10",
+      "x": 1.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_11",
+      "x": 4.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_12",
+      "x": 7.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_13",
+      "x": 10.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_14",
+      "x": 13.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_15",
+      "x": 16.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_16",
+      "x": 19.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_17",
+      "x": 22.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A7_18",
+      "x": 25.0,
+      "y": 16.1,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "D0",
+      "x": -38.5,
+      "y": -9.2,
+      "kind": "dock",
+      "heading_deg": 180.0
+    },
+    {
+      "id": "D1",
+      "x": -38.5,
+      "y": -4.6,
+      "kind": "dock",
+      "heading_deg": 180.0
+    },
+    {
+      "id": "D2",
+      "x": -38.5,
+      "y": 0.0,
+      "kind": "dock",
+      "heading_deg": 180.0
+    },
+    {
+      "id": "D3",
+      "x": -38.5,
+      "y": 4.6,
+      "kind": "dock",
+      "heading_deg": 180.0
+    },
+    {
+      "id": "D4",
+      "x": -38.5,
+      "y": 9.2,
+      "kind": "dock",
+      "heading_deg": 180.0
+    },
+    {
+      "id": "P0",
+      "x": -38.5,
+      "y": -18.4,
+      "kind": "park",
+      "heading_deg": 180.0
+    },
+    {
+      "id": "P1",
+      "x": -38.5,
+      "y": -13.8,
+      "kind": "park",
+      "heading_deg": 180.0
+    },
+    {
+      "id": "P2",
+      "x": -38.5,
+      "y": 13.8,
+      "kind": "park",
+      "heading_deg": 180.0
+    },
+    {
+      "id": "P3",
+      "x": -38.5,
+      "y": 18.4,
+      "kind": "park",
+      "heading_deg": 180.0
+    },
+    {
+      "id": "S0",
+      "x": 35.5,
+      "y": -18.4,
+      "kind": "station",
+      "heading_deg": 0.0
+    },
+    {
+      "id": "S1",
+      "x": 35.5,
+      "y": -13.8,
+      "kind": "station",
+      "heading_deg": 0.0
+    },
+    {
+      "id": "S2",
+      "x": 35.5,
+      "y": -9.2,
+      "kind": "station",
+      "heading_deg": 0.0
+    },
+    {
+      "id": "S3",
+      "x": 35.5,
+      "y": -4.6,
+      "kind": "station",
+      "heading_deg": 0.0
+    },
+    {
+      "id": "S4",
+      "x": 35.5,
+      "y": 0.0,
+      "kind": "station",
+      "heading_deg": 0.0
+    },
+    {
+      "id": "S5",
+      "x": 35.5,
+      "y": 4.6,
+      "kind": "station",
+      "heading_deg": 0.0
+    },
+    {
+      "id": "S6",
+      "x": 35.5,
+      "y": 9.2,
+      "kind": "station",
+      "heading_deg": 0.0
+    },
+    {
+      "id": "S7",
+      "x": 35.5,
+      "y": 13.8,
+      "kind": "station",
+      "heading_deg": 0.0
+    }
+  ],
+  "edges": [
+    {
+      "a": "C_SW",
+      "b": "W0",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W0",
+      "b": "W1",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W1",
+      "b": "W2",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W2",
+      "b": "W3",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W3",
+      "b": "W4",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W4",
+      "b": "W5",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W5",
+      "b": "W6",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W6",
+      "b": "W7",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W7",
+      "b": "W8",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W8",
+      "b": "W9",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W9",
+      "b": "W10",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W10",
+      "b": "W11",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W11",
+      "b": "W12",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W12",
+      "b": "W13",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W13",
+      "b": "W14",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W14",
+      "b": "W15",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W15",
+      "b": "W16",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W16",
+      "b": "C_NW",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "C_NW",
+      "b": "NP0",
+      "oneway": true,
+      "lane": "single",
+      "width": 5.4
+    },
+    {
+      "a": "NP0",
+      "b": "C_NE",
+      "oneway": true,
+      "lane": "single",
+      "width": 5.4
+    },
+    {
+      "a": "C_NE",
+      "b": "E16",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E16",
+      "b": "E15",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E15",
+      "b": "E14",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E14",
+      "b": "E13",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E13",
+      "b": "E12",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E12",
+      "b": "E11",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E11",
+      "b": "E10",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E10",
+      "b": "E9",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E9",
+      "b": "E8",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E8",
+      "b": "E7",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E7",
+      "b": "E6",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E6",
+      "b": "E5",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E5",
+      "b": "E4",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E4",
+      "b": "E3",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E3",
+      "b": "E2",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E2",
+      "b": "E1",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E1",
+      "b": "E0",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E0",
+      "b": "C_SE",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "C_SE",
+      "b": "SP0",
+      "oneway": true,
+      "lane": "single",
+      "width": 5.4
+    },
+    {
+      "a": "SP0",
+      "b": "C_SW",
+      "oneway": true,
+      "lane": "single",
+      "width": 5.4
+    },
+    {
+      "a": "W1",
+      "b": "A0_0",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_0",
+      "b": "A0_1",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_1",
+      "b": "A0_2",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_2",
+      "b": "A0_3",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_3",
+      "b": "A0_4",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_4",
+      "b": "A0_5",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_5",
+      "b": "A0_6",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_6",
+      "b": "A0_7",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_7",
+      "b": "A0_8",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_8",
+      "b": "A0_9",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_9",
+      "b": "A0_10",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_10",
+      "b": "A0_11",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_11",
+      "b": "A0_12",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_12",
+      "b": "A0_13",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_13",
+      "b": "A0_14",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_14",
+      "b": "A0_15",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_15",
+      "b": "A0_16",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_16",
+      "b": "A0_17",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_17",
+      "b": "A0_18",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A0_18",
+      "b": "E1",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0",
+      "oneway": true
+    },
+    {
+      "a": "A1_0",
+      "b": "W3",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_1",
+      "b": "A1_0",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_2",
+      "b": "A1_1",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_3",
+      "b": "A1_2",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_4",
+      "b": "A1_3",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_5",
+      "b": "A1_4",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_6",
+      "b": "A1_5",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_7",
+      "b": "A1_6",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_8",
+      "b": "A1_7",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_9",
+      "b": "A1_8",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_10",
+      "b": "A1_9",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_11",
+      "b": "A1_10",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_12",
+      "b": "A1_11",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_13",
+      "b": "A1_12",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_14",
+      "b": "A1_13",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_15",
+      "b": "A1_14",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_16",
+      "b": "A1_15",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_17",
+      "b": "A1_16",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "A1_18",
+      "b": "A1_17",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "E3",
+      "b": "A1_18",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1",
+      "oneway": true
+    },
+    {
+      "a": "W5",
+      "b": "A2_0",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_0",
+      "b": "A2_1",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_1",
+      "b": "A2_2",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_2",
+      "b": "A2_3",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_3",
+      "b": "A2_4",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_4",
+      "b": "A2_5",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_5",
+      "b": "A2_6",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_6",
+      "b": "A2_7",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_7",
+      "b": "A2_8",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_8",
+      "b": "A2_9",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_9",
+      "b": "A2_10",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_10",
+      "b": "A2_11",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_11",
+      "b": "A2_12",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_12",
+      "b": "A2_13",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_13",
+      "b": "A2_14",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_14",
+      "b": "A2_15",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_15",
+      "b": "A2_16",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_16",
+      "b": "A2_17",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_17",
+      "b": "A2_18",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A2_18",
+      "b": "E5",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2",
+      "oneway": true
+    },
+    {
+      "a": "A3_0",
+      "b": "W7",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_1",
+      "b": "A3_0",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_2",
+      "b": "A3_1",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_3",
+      "b": "A3_2",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_4",
+      "b": "A3_3",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_5",
+      "b": "A3_4",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_6",
+      "b": "A3_5",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_7",
+      "b": "A3_6",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_8",
+      "b": "A3_7",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_9",
+      "b": "A3_8",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_10",
+      "b": "A3_9",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_11",
+      "b": "A3_10",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_12",
+      "b": "A3_11",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_13",
+      "b": "A3_12",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_14",
+      "b": "A3_13",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_15",
+      "b": "A3_14",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_16",
+      "b": "A3_15",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_17",
+      "b": "A3_16",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "A3_18",
+      "b": "A3_17",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "E7",
+      "b": "A3_18",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3",
+      "oneway": true
+    },
+    {
+      "a": "W9",
+      "b": "A4_0",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_0",
+      "b": "A4_1",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_1",
+      "b": "A4_2",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_2",
+      "b": "A4_3",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_3",
+      "b": "A4_4",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_4",
+      "b": "A4_5",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_5",
+      "b": "A4_6",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_6",
+      "b": "A4_7",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_7",
+      "b": "A4_8",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_8",
+      "b": "A4_9",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_9",
+      "b": "A4_10",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_10",
+      "b": "A4_11",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_11",
+      "b": "A4_12",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_12",
+      "b": "A4_13",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_13",
+      "b": "A4_14",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_14",
+      "b": "A4_15",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_15",
+      "b": "A4_16",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_16",
+      "b": "A4_17",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_17",
+      "b": "A4_18",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A4_18",
+      "b": "E9",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4",
+      "oneway": true
+    },
+    {
+      "a": "A5_0",
+      "b": "W11",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_1",
+      "b": "A5_0",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_2",
+      "b": "A5_1",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_3",
+      "b": "A5_2",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_4",
+      "b": "A5_3",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_5",
+      "b": "A5_4",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_6",
+      "b": "A5_5",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_7",
+      "b": "A5_6",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_8",
+      "b": "A5_7",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_9",
+      "b": "A5_8",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_10",
+      "b": "A5_9",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_11",
+      "b": "A5_10",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_12",
+      "b": "A5_11",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_13",
+      "b": "A5_12",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_14",
+      "b": "A5_13",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_15",
+      "b": "A5_14",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_16",
+      "b": "A5_15",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_17",
+      "b": "A5_16",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "A5_18",
+      "b": "A5_17",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "E11",
+      "b": "A5_18",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A5",
+      "oneway": true
+    },
+    {
+      "a": "W13",
+      "b": "A6_0",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_0",
+      "b": "A6_1",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_1",
+      "b": "A6_2",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_2",
+      "b": "A6_3",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_3",
+      "b": "A6_4",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_4",
+      "b": "A6_5",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_5",
+      "b": "A6_6",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_6",
+      "b": "A6_7",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_7",
+      "b": "A6_8",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_8",
+      "b": "A6_9",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_9",
+      "b": "A6_10",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_10",
+      "b": "A6_11",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_11",
+      "b": "A6_12",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_12",
+      "b": "A6_13",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_13",
+      "b": "A6_14",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_14",
+      "b": "A6_15",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_15",
+      "b": "A6_16",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_16",
+      "b": "A6_17",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_17",
+      "b": "A6_18",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A6_18",
+      "b": "E13",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A6",
+      "oneway": true
+    },
+    {
+      "a": "A7_0",
+      "b": "W15",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_1",
+      "b": "A7_0",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_2",
+      "b": "A7_1",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_3",
+      "b": "A7_2",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_4",
+      "b": "A7_3",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_5",
+      "b": "A7_4",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_6",
+      "b": "A7_5",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_7",
+      "b": "A7_6",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_8",
+      "b": "A7_7",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_9",
+      "b": "A7_8",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_10",
+      "b": "A7_9",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_11",
+      "b": "A7_10",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_12",
+      "b": "A7_11",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_13",
+      "b": "A7_12",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_14",
+      "b": "A7_13",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_15",
+      "b": "A7_14",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_16",
+      "b": "A7_15",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_17",
+      "b": "A7_16",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "A7_18",
+      "b": "A7_17",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "E15",
+      "b": "A7_18",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A7",
+      "oneway": true
+    },
+    {
+      "a": "W4",
+      "b": "D0",
+      "lane": "single",
+      "width": 2.0,
+      "corridor": "spur_D0"
+    },
+    {
+      "a": "W6",
+      "b": "D1",
+      "lane": "single",
+      "width": 2.0,
+      "corridor": "spur_D1"
+    },
+    {
+      "a": "W8",
+      "b": "D2",
+      "lane": "single",
+      "width": 2.0,
+      "corridor": "spur_D2"
+    },
+    {
+      "a": "W10",
+      "b": "D3",
+      "lane": "single",
+      "width": 2.0,
+      "corridor": "spur_D3"
+    },
+    {
+      "a": "W12",
+      "b": "D4",
+      "lane": "single",
+      "width": 2.0,
+      "corridor": "spur_D4"
+    },
+    {
+      "a": "W0",
+      "b": "P0",
+      "lane": "single",
+      "width": 2.0,
+      "corridor": "spur_P0"
+    },
+    {
+      "a": "W2",
+      "b": "P1",
+      "lane": "single",
+      "width": 2.0,
+      "corridor": "spur_P1"
+    },
+    {
+      "a": "W14",
+      "b": "P2",
+      "lane": "single",
+      "width": 2.0,
+      "corridor": "spur_P2"
+    },
+    {
+      "a": "W16",
+      "b": "P3",
+      "lane": "single",
+      "width": 2.0,
+      "corridor": "spur_P3"
+    },
+    {
+      "a": "E0",
+      "b": "S0",
+      "lane": "single",
+      "width": 2.0,
+      "speed_limit": 0.6,
+      "corridor": "spur_S0"
+    },
+    {
+      "a": "E2",
+      "b": "S1",
+      "lane": "single",
+      "width": 2.0,
+      "speed_limit": 0.6,
+      "corridor": "spur_S1"
+    },
+    {
+      "a": "E4",
+      "b": "S2",
+      "lane": "single",
+      "width": 2.0,
+      "speed_limit": 0.6,
+      "corridor": "spur_S2"
+    },
+    {
+      "a": "E6",
+      "b": "S3",
+      "lane": "single",
+      "width": 2.0,
+      "speed_limit": 0.6,
+      "corridor": "spur_S3"
+    },
+    {
+      "a": "E8",
+      "b": "S4",
+      "lane": "single",
+      "width": 2.0,
+      "speed_limit": 0.6,
+      "corridor": "spur_S4"
+    },
+    {
+      "a": "E10",
+      "b": "S5",
+      "lane": "single",
+      "width": 2.0,
+      "speed_limit": 0.6,
+      "corridor": "spur_S5"
+    },
+    {
+      "a": "E12",
+      "b": "S6",
+      "lane": "single",
+      "width": 2.0,
+      "speed_limit": 0.6,
+      "corridor": "spur_S6"
+    },
+    {
+      "a": "E14",
+      "b": "S7",
+      "lane": "single",
+      "width": 2.0,
+      "speed_limit": 0.6,
+      "corridor": "spur_S7"
+    }
+  ],
+  "stations": [
+    {
+      "id": "station_0",
+      "node": "S0",
+      "transfer_s": 6.0
+    },
+    {
+      "id": "station_1",
+      "node": "S1",
+      "transfer_s": 6.0
+    },
+    {
+      "id": "station_2",
+      "node": "S2",
+      "transfer_s": 6.0
+    },
+    {
+      "id": "station_3",
+      "node": "S3",
+      "transfer_s": 6.0
+    },
+    {
+      "id": "station_4",
+      "node": "S4",
+      "transfer_s": 6.0
+    },
+    {
+      "id": "station_5",
+      "node": "S5",
+      "transfer_s": 6.0
+    },
+    {
+      "id": "station_6",
+      "node": "S6",
+      "transfer_s": 6.0
+    },
+    {
+      "id": "station_7",
+      "node": "S7",
+      "transfer_s": 6.0
+    }
+  ],
+  "docks": [
+    {
+      "id": "dock_0",
+      "node": "D0"
+    },
+    {
+      "id": "dock_1",
+      "node": "D1"
+    },
+    {
+      "id": "dock_2",
+      "node": "D2"
+    },
+    {
+      "id": "dock_3",
+      "node": "D3"
+    },
+    {
+      "id": "dock_4",
+      "node": "D4"
+    }
+  ],
+  "sectors": [
+    {
+      "id": "station_speed",
+      "kind": "speed_limit",
+      "speed_limit": 0.6,
+      "polygon": [
+        [
+          31.0,
+          -20.4
+        ],
+        [
+          37.5,
+          -20.4
+        ],
+        [
+          37.5,
+          15.8
+        ],
+        [
+          31.0,
+          15.8
+        ]
+      ]
+    },
+    {
+      "id": "station_workers",
+      "kind": "worker_zone",
+      "polygon": [
+        [
+          31.0,
+          -20.4
+        ],
+        [
+          37.5,
+          -20.4
+        ],
+        [
+          37.5,
+          15.8
+        ],
+        [
+          31.0,
+          15.8
+        ]
+      ]
+    },
+    {
+      "id": "maintenance",
+      "kind": "forbidden",
+      "polygon": [
+        [
+          31.5,
+          21.3
+        ],
+        [
+          39.5,
+          21.3
+        ],
+        [
+          39.5,
+          24.5
+        ],
+        [
+          31.5,
+          24.5
+        ]
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "id": "station_operator",
+      "points": [
+        [
+          33.25,
+          -19.9
+        ],
+        [
+          33.25,
+          15.3
+        ]
+      ],
+      "speed": 1.0,
+      "pause_s": 4.0,
+      "pause_at": "ends",
+      "loop": false
+    },
+    {
+      "id": "picker_A1",
+      "points": [
+        [
+          -29.0,
+          -10.95
+        ],
+        [
+          -26.0,
+          -10.95
+        ],
+        [
+          -23.0,
+          -10.95
+        ],
+        [
+          -20.0,
+          -10.95
+        ],
+        [
+          -17.0,
+          -10.95
+        ],
+        [
+          -14.0,
+          -10.95
+        ],
+        [
+          -11.0,
+          -10.95
+        ],
+        [
+          -8.0,
+          -10.95
+        ],
+        [
+          -5.0,
+          -10.95
+        ],
+        [
+          -2.0,
+          -10.95
+        ],
+        [
+          1.0,
+          -10.95
+        ],
+        [
+          4.0,
+          -10.95
+        ],
+        [
+          7.0,
+          -10.95
+        ],
+        [
+          10.0,
+          -10.95
+        ],
+        [
+          13.0,
+          -10.95
+        ],
+        [
+          16.0,
+          -10.95
+        ],
+        [
+          19.0,
+          -10.95
+        ],
+        [
+          22.0,
+          -10.95
+        ],
+        [
+          25.0,
+          -10.95
+        ]
+      ],
+      "speed": 0.8,
+      "pause_s": 6.0,
+      "pause_at": "points",
+      "loop": false
+    },
+    {
+      "id": "crosswalk_west",
+      "points": [
+        [
+          -39.4,
+          -17.25
+        ],
+        [
+          -31.35,
+          -17.25
+        ]
+      ],
+      "speed": 1.2,
+      "pause_s": 3.0,
+      "pause_at": "ends",
+      "loop": false
+    },
+    {
+      "id": "picker_A2",
+      "points": [
+        [
+          -29.0,
+          -7.45
+        ],
+        [
+          -26.0,
+          -7.45
+        ],
+        [
+          -23.0,
+          -7.45
+        ],
+        [
+          -20.0,
+          -7.45
+        ],
+        [
+          -17.0,
+          -7.45
+        ],
+        [
+          -14.0,
+          -7.45
+        ],
+        [
+          -11.0,
+          -7.45
+        ],
+        [
+          -8.0,
+          -7.45
+        ],
+        [
+          -5.0,
+          -7.45
+        ],
+        [
+          -2.0,
+          -7.45
+        ],
+        [
+          1.0,
+          -7.45
+        ],
+        [
+          4.0,
+          -7.45
+        ],
+        [
+          7.0,
+          -7.45
+        ],
+        [
+          10.0,
+          -7.45
+        ],
+        [
+          13.0,
+          -7.45
+        ],
+        [
+          16.0,
+          -7.45
+        ],
+        [
+          19.0,
+          -7.45
+        ],
+        [
+          22.0,
+          -7.45
+        ],
+        [
+          25.0,
+          -7.45
+        ]
+      ],
+      "speed": 0.8,
+      "pause_s": 6.0,
+      "pause_at": "points",
+      "loop": false
+    },
+    {
+      "id": "crosswalk_east",
+      "points": [
+        [
+          27.35,
+          17.25
+        ],
+        [
+          32.5,
+          17.25
+        ]
+      ],
+      "speed": 1.2,
+      "pause_s": 3.0,
+      "pause_at": "ends",
+      "loop": false
+    },
+    {
+      "id": "crosswalk_south",
+      "points": [
+        [
+          1.0,
+          -24.6
+        ],
+        [
+          1.0,
+          -19.95
+        ]
+      ],
+      "speed": 1.2,
+      "pause_s": 3.0,
+      "pause_at": "ends",
+      "loop": false
+    }
+  ]
+}

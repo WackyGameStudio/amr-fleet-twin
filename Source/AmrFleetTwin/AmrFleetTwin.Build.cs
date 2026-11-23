@@ -20,7 +20,12 @@ public class AmrFleetTwin : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new string[]
 		{
 			"ImageCore",
-			"RenderCore"
+			"Json",
+			"RenderCore",
+			"RHI",
+			"Slate",
+			"SlateCore",
+			"UMG"
 		});
 	}
 }
