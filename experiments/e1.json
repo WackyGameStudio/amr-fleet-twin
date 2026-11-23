@@ -1,0 +1,15 @@
+{
+  "format": "amrtwin-experiment",
+  "format_version": 1,
+  "id": "e1",
+  "title": "E1 fleet sizing: throughput vs number of robots, traffic control off / on",
+  "question": "How many robots does w1_base need, and what does reservation traffic control add?",
+  "base": "scenarios/base_w1.json",
+  "overrides": { "duration_s": 3600, "warmup_s": 300 },
+  "matrix": {
+    "robots": [2, 4, 8, 12, 16],
+    "traffic.enabled": [false, true]
+  },
+  "seeds": [1, 2, 3],
+  "plot": { "x": "robots", "series": "traffic.enabled" }
+}

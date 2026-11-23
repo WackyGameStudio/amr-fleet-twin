@@ -1,0 +1,112 @@
+{
+	"format": "amrtwin-kpi",
+	"format_version": 1,
+	"scenario": "e1__robots-2__traffic_enabled-off__seed-2",
+	"layout": "w1_base",
+	"robot": "amr_small",
+	"robots": 2,
+	"traffic": "off",
+	"lookahead_nodes": 2,
+	"seed": 2,
+	"saturate_queue": 2,
+	"sim_seconds": 3600,
+	"warmup_seconds": 300,
+	"measured_seconds": 3300,
+	"orders":
+	{
+		"created": 56,
+		"done": 48,
+		"failed": 0,
+		"queued_at_end": 2,
+		"throughput_per_hour": 52.359999999999999,
+		"throughput_per_robot_hour": 26.18,
+		"mean_cycle_s": 138.47999999999999,
+		"mean_queue_s": 139.28
+	},
+	"traffic_control":
+	{
+		"wait_s": 0,
+		"wait_s_per_hour": 0,
+		"wait_fraction": 0,
+		"deadlocks": 0,
+		"deadlock_replans": 0,
+		"deadlock_evacuations": 0,
+		"deadlocks_unresolved": 0,
+		"stalls": 0,
+		"nudges": 0,
+		"collisions": 2
+	},
+	"utilization": 1,
+	"productive_fraction": 0.78759999999999997,
+	"safety":
+	{
+		"mode": "speed_linked",
+		"protective_stops": 31,
+		"protective_stops_per_hour": 33.799999999999997,
+		"protective_s": 681.89999999999998,
+		"warning_fraction": 0.0048999999999999998,
+		"interventions": 12,
+		"interventions_per_hour": 13.09,
+		"recover_s": 720,
+		"min_center_distance_m": 0.56200000000000006
+	},
+	"workers":
+	{
+		"count": 0,
+		"protective_stops": 0,
+		"protective_stops_per_hour": 0,
+		"contacts": 0,
+		"close_calls": 0,
+		"close_calls_per_hour": 0,
+		"min_gap_m": -1
+	},
+	"driven_m": 3423.8000000000002,
+	"per_robot": [
+		{
+			"name": "AMR-01",
+			"orders_done": 27,
+			"driven_m": 1897.3,
+			"wait_s": 0,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 15,
+			"interventions": 6
+		},
+		{
+			"name": "AMR-02",
+			"orders_done": 25,
+			"driven_m": 1930.8,
+			"wait_s": 0,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 18,
+			"interventions": 6
+		}
+	],
+	"node_wait_s":
+	{
+		"W3": 30,
+		"W4": 30,
+		"W5": 30,
+		"E2": 31,
+		"E3": 1.1000000000000001,
+		"E4": 32,
+		"E5": 7.7999999999999998,
+		"E6": 62.100000000000001,
+		"A0_3": 30,
+		"A0_4": 30.5,
+		"A1_0": 31,
+		"A1_2": 15.300000000000001,
+		"A1_3": 14.300000000000001,
+		"A1_4": 61,
+		"A1_5": 63.200000000000003,
+		"A2_0": 0.29999999999999999,
+		"A2_2": 30,
+		"A2_3": 61,
+		"A2_4": 31,
+		"S1": 30,
+		"S2": 30,
+		"S3": 30
+	},
+	"trajectory_hash": "49560229c11d3e9a"
+}

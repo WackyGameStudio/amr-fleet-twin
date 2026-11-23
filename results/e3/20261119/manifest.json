@@ -1,0 +1,455 @@
+{
+  "format": "amrtwin-experiment-manifest",
+  "format_version": 1,
+  "experiment": {
+    "format": "amrtwin-experiment",
+    "format_version": 1,
+    "id": "e3",
+    "title": "E3 safety vs productivity: workers x safety field configuration",
+    "question": "With people on the floor, what do the safety fields cost in throughput, and what do they prevent?",
+    "base": "scenarios/base_w1.json",
+    "overrides": {
+      "duration_s": 3600,
+      "warmup_s": 300,
+      "robots": 8,
+      "traffic.enabled": true
+    },
+    "matrix": {
+      "workers.count": [
+        0,
+        3,
+        6
+      ],
+      "safety.mode": [
+        "off",
+        "fixed_large",
+        "speed_linked"
+      ]
+    },
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "table": [
+      "throughput",
+      "productive",
+      "protective_h",
+      "worker_stops_h",
+      "warning",
+      "worker_contacts",
+      "worker_close_h",
+      "worker_gap"
+    ],
+    "plot": {
+      "x": "workers.count",
+      "series": "safety.mode",
+      "metrics": [
+        "throughput",
+        "worker_contacts",
+        "protective_h"
+      ]
+    }
+  },
+  "spec": "experiments/e3.json",
+  "spec_sha256": "966fb166d63a7d10b8cef1576b8bc4d822489f28a68d485813d701e04c2f534f",
+  "base_scenario": "scenarios/base_w1.json",
+  "base_scenario_sha256": "321025d5c38dbb7664ea4b56a8398212e489c84103982f3b1026f7a2ddfca86b",
+  "tag": "20261119",
+  "created_utc": "2026-11-18T17:43:12+00:00",
+  "git": {
+    "amr-fleet-twin": {
+      "commit": null,
+      "dirty": true
+    },
+    "twin-core": {
+      "commit": "3d613ad79f33e7cc300635bfff63cc6770d73526",
+      "dirty": true
+    }
+  },
+  "engine": {
+    "version": "5.8.4",
+    "commandlet": "TwinFleetSim"
+  },
+  "inputs": {
+    "layouts/w1_base.json": "79b18b9ec81258b5d0c986bf52ee11b8a3ec98e547d1dc11a053882d6cb514aa",
+    "robots/amr_small.json": "acd94e2a48bff5c5dc748ed0c8d76e68b5a5d0bf4a68f92fee5ba94c4e7eddd3"
+  },
+  "runs": [
+    {
+      "run_id": "workers_count-0__safety_mode-fixed_large__seed-1",
+      "params": {
+        "workers.count": 0,
+        "safety.mode": "fixed_large"
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e3/20261119/scenarios/workers_count-0__safety_mode-fixed_large__seed-1.json",
+      "scenario_sha256": "d13d940c9f6f2a715ce8ec4c01f51dba5d55a105f8d3fec0b167af9f7b7ba962",
+      "kpi": "results/e3/20261119/kpi/workers_count-0__safety_mode-fixed_large__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-0__safety_mode-fixed_large__seed-2",
+      "params": {
+        "workers.count": 0,
+        "safety.mode": "fixed_large"
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e3/20261119/scenarios/workers_count-0__safety_mode-fixed_large__seed-2.json",
+      "scenario_sha256": "5e67ffc55ff71c47d07da9577ef6c87452b9fc91745f826a1d076eddce95afa8",
+      "kpi": "results/e3/20261119/kpi/workers_count-0__safety_mode-fixed_large__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-0__safety_mode-fixed_large__seed-3",
+      "params": {
+        "workers.count": 0,
+        "safety.mode": "fixed_large"
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e3/20261119/scenarios/workers_count-0__safety_mode-fixed_large__seed-3.json",
+      "scenario_sha256": "adca9a0141e80401464be7f83d6d476f416e351d88bddfbe618759589268da44",
+      "kpi": "results/e3/20261119/kpi/workers_count-0__safety_mode-fixed_large__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-0__safety_mode-off__seed-1",
+      "params": {
+        "workers.count": 0,
+        "safety.mode": "off"
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e3/20261119/scenarios/workers_count-0__safety_mode-off__seed-1.json",
+      "scenario_sha256": "16233d9a5ac71f194cfcd4ab1051effb0be53c77d9ab4a735f9f67166a7ac17c",
+      "kpi": "results/e3/20261119/kpi/workers_count-0__safety_mode-off__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-0__safety_mode-off__seed-2",
+      "params": {
+        "workers.count": 0,
+        "safety.mode": "off"
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e3/20261119/scenarios/workers_count-0__safety_mode-off__seed-2.json",
+      "scenario_sha256": "a2dc5c20998e3bba6bc49625260ab0a43c94b9db66fc29bec23233a15644649a",
+      "kpi": "results/e3/20261119/kpi/workers_count-0__safety_mode-off__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-0__safety_mode-off__seed-3",
+      "params": {
+        "workers.count": 0,
+        "safety.mode": "off"
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e3/20261119/scenarios/workers_count-0__safety_mode-off__seed-3.json",
+      "scenario_sha256": "a9f1be173c4c87919b196332865f6ee458b0c8037052da1f9a377e7675cbef6f",
+      "kpi": "results/e3/20261119/kpi/workers_count-0__safety_mode-off__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-0__safety_mode-speed_linked__seed-1",
+      "params": {
+        "workers.count": 0,
+        "safety.mode": "speed_linked"
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e3/20261119/scenarios/workers_count-0__safety_mode-speed_linked__seed-1.json",
+      "scenario_sha256": "74a88306ba564bac509440393ac2569a2d821201ec03c8063f7c0f1de1d49873",
+      "kpi": "results/e3/20261119/kpi/workers_count-0__safety_mode-speed_linked__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-0__safety_mode-speed_linked__seed-2",
+      "params": {
+        "workers.count": 0,
+        "safety.mode": "speed_linked"
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e3/20261119/scenarios/workers_count-0__safety_mode-speed_linked__seed-2.json",
+      "scenario_sha256": "55c9c3f5c5bca68da971e4097490e0df80e51fd54997c2574a696097ad91281f",
+      "kpi": "results/e3/20261119/kpi/workers_count-0__safety_mode-speed_linked__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-0__safety_mode-speed_linked__seed-3",
+      "params": {
+        "workers.count": 0,
+        "safety.mode": "speed_linked"
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e3/20261119/scenarios/workers_count-0__safety_mode-speed_linked__seed-3.json",
+      "scenario_sha256": "11429fc278c614cb17514b482b59ffb269400e82fae3be239dbf1903c15388bc",
+      "kpi": "results/e3/20261119/kpi/workers_count-0__safety_mode-speed_linked__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-3__safety_mode-fixed_large__seed-1",
+      "params": {
+        "workers.count": 3,
+        "safety.mode": "fixed_large"
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e3/20261119/scenarios/workers_count-3__safety_mode-fixed_large__seed-1.json",
+      "scenario_sha256": "a35f0bbb02ab10101b4da5ea67d2caf1229c2e2eeda004a474e5b207abea74eb",
+      "kpi": "results/e3/20261119/kpi/workers_count-3__safety_mode-fixed_large__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-3__safety_mode-fixed_large__seed-2",
+      "params": {
+        "workers.count": 3,
+        "safety.mode": "fixed_large"
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e3/20261119/scenarios/workers_count-3__safety_mode-fixed_large__seed-2.json",
+      "scenario_sha256": "49fba6a0e662888de45a80acf622b93db68d2f7a6ed02913954fb6fa1b58b58a",
+      "kpi": "results/e3/20261119/kpi/workers_count-3__safety_mode-fixed_large__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-3__safety_mode-fixed_large__seed-3",
+      "params": {
+        "workers.count": 3,
+        "safety.mode": "fixed_large"
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e3/20261119/scenarios/workers_count-3__safety_mode-fixed_large__seed-3.json",
+      "scenario_sha256": "a3fad151ef4173f82475c70d5c1c169e6fb4eb81e43e24c27d61dd2c2301848a",
+      "kpi": "results/e3/20261119/kpi/workers_count-3__safety_mode-fixed_large__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-3__safety_mode-off__seed-1",
+      "params": {
+        "workers.count": 3,
+        "safety.mode": "off"
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e3/20261119/scenarios/workers_count-3__safety_mode-off__seed-1.json",
+      "scenario_sha256": "8e5dd5356a7dc89cf4d11f7cdb8bb3632e2338d2621c73f277dad24a6ac10526",
+      "kpi": "results/e3/20261119/kpi/workers_count-3__safety_mode-off__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-3__safety_mode-off__seed-2",
+      "params": {
+        "workers.count": 3,
+        "safety.mode": "off"
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e3/20261119/scenarios/workers_count-3__safety_mode-off__seed-2.json",
+      "scenario_sha256": "6ffded8ca81d15f04fc470a6b1546700af8e5adb6e66141995acbf5215c4474a",
+      "kpi": "results/e3/20261119/kpi/workers_count-3__safety_mode-off__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-3__safety_mode-off__seed-3",
+      "params": {
+        "workers.count": 3,
+        "safety.mode": "off"
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e3/20261119/scenarios/workers_count-3__safety_mode-off__seed-3.json",
+      "scenario_sha256": "ad5be66a98d0fc318a4ea2d0c5b8780bab05ce57812b1bfd10a70cc122863cd1",
+      "kpi": "results/e3/20261119/kpi/workers_count-3__safety_mode-off__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-3__safety_mode-speed_linked__seed-1",
+      "params": {
+        "workers.count": 3,
+        "safety.mode": "speed_linked"
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e3/20261119/scenarios/workers_count-3__safety_mode-speed_linked__seed-1.json",
+      "scenario_sha256": "8edcd03980c6a4c2ce1c1edc50b4d92d21999c6117c1312ce7e0078a9e7b25fa",
+      "kpi": "results/e3/20261119/kpi/workers_count-3__safety_mode-speed_linked__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-3__safety_mode-speed_linked__seed-2",
+      "params": {
+        "workers.count": 3,
+        "safety.mode": "speed_linked"
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e3/20261119/scenarios/workers_count-3__safety_mode-speed_linked__seed-2.json",
+      "scenario_sha256": "2eb4e5e31aa0feae7e416da6055e460be86a9fe8fd6f644bb0f42a845caaed8f",
+      "kpi": "results/e3/20261119/kpi/workers_count-3__safety_mode-speed_linked__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-3__safety_mode-speed_linked__seed-3",
+      "params": {
+        "workers.count": 3,
+        "safety.mode": "speed_linked"
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e3/20261119/scenarios/workers_count-3__safety_mode-speed_linked__seed-3.json",
+      "scenario_sha256": "cd25aa4c31983074a0966f576e0e7d207feed8fb19dd97e025c73e878bd072ea",
+      "kpi": "results/e3/20261119/kpi/workers_count-3__safety_mode-speed_linked__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-6__safety_mode-fixed_large__seed-1",
+      "params": {
+        "workers.count": 6,
+        "safety.mode": "fixed_large"
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e3/20261119/scenarios/workers_count-6__safety_mode-fixed_large__seed-1.json",
+      "scenario_sha256": "498e0cfa96009786a3125838f4c8dade74c13951b2604b22c5a5b75f6a830b56",
+      "kpi": "results/e3/20261119/kpi/workers_count-6__safety_mode-fixed_large__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-6__safety_mode-fixed_large__seed-2",
+      "params": {
+        "workers.count": 6,
+        "safety.mode": "fixed_large"
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e3/20261119/scenarios/workers_count-6__safety_mode-fixed_large__seed-2.json",
+      "scenario_sha256": "57f90118dcfcee743b27f968c174f489b5bce74049f87a56c0f4f749ec65a015",
+      "kpi": "results/e3/20261119/kpi/workers_count-6__safety_mode-fixed_large__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-6__safety_mode-fixed_large__seed-3",
+      "params": {
+        "workers.count": 6,
+        "safety.mode": "fixed_large"
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e3/20261119/scenarios/workers_count-6__safety_mode-fixed_large__seed-3.json",
+      "scenario_sha256": "bc8b58eeb41ece31a126292120038fb7add2b13d9e41ef53b23e29ed1431fed6",
+      "kpi": "results/e3/20261119/kpi/workers_count-6__safety_mode-fixed_large__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-6__safety_mode-off__seed-1",
+      "params": {
+        "workers.count": 6,
+        "safety.mode": "off"
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e3/20261119/scenarios/workers_count-6__safety_mode-off__seed-1.json",
+      "scenario_sha256": "13efbd30f6d81607b5db785f162129765559f0aae19c456de07a1d07cd2db84a",
+      "kpi": "results/e3/20261119/kpi/workers_count-6__safety_mode-off__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-6__safety_mode-off__seed-2",
+      "params": {
+        "workers.count": 6,
+        "safety.mode": "off"
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e3/20261119/scenarios/workers_count-6__safety_mode-off__seed-2.json",
+      "scenario_sha256": "dc669b10a780e48ead677c03976a104679720c0d6345fe55915a5f1622e8030c",
+      "kpi": "results/e3/20261119/kpi/workers_count-6__safety_mode-off__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-6__safety_mode-off__seed-3",
+      "params": {
+        "workers.count": 6,
+        "safety.mode": "off"
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e3/20261119/scenarios/workers_count-6__safety_mode-off__seed-3.json",
+      "scenario_sha256": "1d7377cf01a1c0a2e5958e28da309e060c99a2cf8c3b2643f43ca53762ca7618",
+      "kpi": "results/e3/20261119/kpi/workers_count-6__safety_mode-off__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-6__safety_mode-speed_linked__seed-1",
+      "params": {
+        "workers.count": 6,
+        "safety.mode": "speed_linked"
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e3/20261119/scenarios/workers_count-6__safety_mode-speed_linked__seed-1.json",
+      "scenario_sha256": "87df7e45c94a5aa380569f7ebdb0f5e8ddfe391df3c041b53dc0e99cc15b8e53",
+      "kpi": "results/e3/20261119/kpi/workers_count-6__safety_mode-speed_linked__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-6__safety_mode-speed_linked__seed-2",
+      "params": {
+        "workers.count": 6,
+        "safety.mode": "speed_linked"
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e3/20261119/scenarios/workers_count-6__safety_mode-speed_linked__seed-2.json",
+      "scenario_sha256": "67b3d2198b179724cfe3a826154c9593cac9012e45224ed2c7e80ae86e21b8eb",
+      "kpi": "results/e3/20261119/kpi/workers_count-6__safety_mode-speed_linked__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "workers_count-6__safety_mode-speed_linked__seed-3",
+      "params": {
+        "workers.count": 6,
+        "safety.mode": "speed_linked"
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e3/20261119/scenarios/workers_count-6__safety_mode-speed_linked__seed-3.json",
+      "scenario_sha256": "003e8aa718778d8b194584caf9a367f24d113f0b8bf3474fd09e7d60780a7020",
+      "kpi": "results/e3/20261119/kpi/workers_count-6__safety_mode-speed_linked__seed-3.json",
+      "status": "ok"
+    }
+  ],
+  "batches": [
+    {
+      "worker": 0,
+      "runs": 9,
+      "exit_code": 0,
+      "wall_s": 46.5,
+      "log": "results/e3/20261119/logs/worker0.log"
+    },
+    {
+      "worker": 1,
+      "runs": 9,
+      "exit_code": 0,
+      "wall_s": 46.5,
+      "log": "results/e3/20261119/logs/worker1.log"
+    },
+    {
+      "worker": 2,
+      "runs": 9,
+      "exit_code": 0,
+      "wall_s": 47.7,
+      "log": "results/e3/20261119/logs/worker2.log"
+    }
+  ],
+  "wall_s": 47.9
+}

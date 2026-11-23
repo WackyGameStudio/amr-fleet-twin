@@ -1,0 +1,478 @@
+{
+  "format": "amrtwin-experiment-manifest",
+  "format_version": 1,
+  "experiment": {
+    "format": "amrtwin-experiment",
+    "format_version": 1,
+    "id": "e1",
+    "title": "E1 fleet sizing: throughput vs number of robots, traffic control off / on",
+    "question": "How many robots does w1_base need, and what does reservation traffic control add?",
+    "base": "scenarios/base_w1.json",
+    "overrides": {
+      "duration_s": 3600,
+      "warmup_s": 300
+    },
+    "matrix": {
+      "robots": [
+        2,
+        4,
+        8,
+        12,
+        16
+      ],
+      "traffic.enabled": [
+        false,
+        true
+      ]
+    },
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "plot": {
+      "x": "robots",
+      "series": "traffic.enabled"
+    }
+  },
+  "spec": "experiments/e1.json",
+  "spec_sha256": "4e4e6476f0affd157d7cb7a23daba5549d6520896b8d126387ef39c226248912",
+  "base_scenario": "scenarios/base_w1.json",
+  "base_scenario_sha256": "321025d5c38dbb7664ea4b56a8398212e489c84103982f3b1026f7a2ddfca86b",
+  "tag": "20261119",
+  "created_utc": "2026-11-18T17:44:06+00:00",
+  "git": {
+    "amr-fleet-twin": {
+      "commit": null,
+      "dirty": true
+    },
+    "twin-core": {
+      "commit": "3d613ad79f33e7cc300635bfff63cc6770d73526",
+      "dirty": true
+    }
+  },
+  "engine": {
+    "version": "5.8.4",
+    "commandlet": "TwinFleetSim"
+  },
+  "inputs": {
+    "layouts/w1_base.json": "79b18b9ec81258b5d0c986bf52ee11b8a3ec98e547d1dc11a053882d6cb514aa",
+    "robots/amr_small.json": "acd94e2a48bff5c5dc748ed0c8d76e68b5a5d0bf4a68f92fee5ba94c4e7eddd3"
+  },
+  "runs": [
+    {
+      "run_id": "robots-12__traffic_enabled-off__seed-1",
+      "params": {
+        "robots": 12,
+        "traffic.enabled": false
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e1/20261119/scenarios/robots-12__traffic_enabled-off__seed-1.json",
+      "scenario_sha256": "8d19ca4414a4d1025541855f593a3fe6405f5af3a80c725327464e685ba1b734",
+      "kpi": "results/e1/20261119/kpi/robots-12__traffic_enabled-off__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-12__traffic_enabled-off__seed-2",
+      "params": {
+        "robots": 12,
+        "traffic.enabled": false
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e1/20261119/scenarios/robots-12__traffic_enabled-off__seed-2.json",
+      "scenario_sha256": "421d272bef141bc2198e80fd33faa975dccf947c0063ffb4e914890d24ff7e07",
+      "kpi": "results/e1/20261119/kpi/robots-12__traffic_enabled-off__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-12__traffic_enabled-off__seed-3",
+      "params": {
+        "robots": 12,
+        "traffic.enabled": false
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e1/20261119/scenarios/robots-12__traffic_enabled-off__seed-3.json",
+      "scenario_sha256": "5b4f1bcafbf08b7c5563cb20eb2f71193783b4748c013f247b336b9781e97f17",
+      "kpi": "results/e1/20261119/kpi/robots-12__traffic_enabled-off__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-12__traffic_enabled-on__seed-1",
+      "params": {
+        "robots": 12,
+        "traffic.enabled": true
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e1/20261119/scenarios/robots-12__traffic_enabled-on__seed-1.json",
+      "scenario_sha256": "53fc80301bafd6f341e5d28de05cf56e8dfe7266a7a5bca70a54061aeb3631ee",
+      "kpi": "results/e1/20261119/kpi/robots-12__traffic_enabled-on__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-12__traffic_enabled-on__seed-2",
+      "params": {
+        "robots": 12,
+        "traffic.enabled": true
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e1/20261119/scenarios/robots-12__traffic_enabled-on__seed-2.json",
+      "scenario_sha256": "8b56c54330418abf9a4265af1ff9d549b0503ef56ec3e865f98a620a426acf32",
+      "kpi": "results/e1/20261119/kpi/robots-12__traffic_enabled-on__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-12__traffic_enabled-on__seed-3",
+      "params": {
+        "robots": 12,
+        "traffic.enabled": true
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e1/20261119/scenarios/robots-12__traffic_enabled-on__seed-3.json",
+      "scenario_sha256": "b852d0b0172cc4fa48d442007d0646327adab06dbbeabb7c4d15a07dbe22e84a",
+      "kpi": "results/e1/20261119/kpi/robots-12__traffic_enabled-on__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-16__traffic_enabled-off__seed-1",
+      "params": {
+        "robots": 16,
+        "traffic.enabled": false
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e1/20261119/scenarios/robots-16__traffic_enabled-off__seed-1.json",
+      "scenario_sha256": "247c930ac9f868aa5a282b7d53cc4847dba1ad6c54c502f79f7a6099e0c9771e",
+      "kpi": "results/e1/20261119/kpi/robots-16__traffic_enabled-off__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-16__traffic_enabled-off__seed-2",
+      "params": {
+        "robots": 16,
+        "traffic.enabled": false
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e1/20261119/scenarios/robots-16__traffic_enabled-off__seed-2.json",
+      "scenario_sha256": "030e02894a1de19be73f57a1eeed939eda1e4d8de31fb95859ade08b7f9b4cde",
+      "kpi": "results/e1/20261119/kpi/robots-16__traffic_enabled-off__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-16__traffic_enabled-off__seed-3",
+      "params": {
+        "robots": 16,
+        "traffic.enabled": false
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e1/20261119/scenarios/robots-16__traffic_enabled-off__seed-3.json",
+      "scenario_sha256": "4f3753daa5481f72a47d4008790d8789679da449910e548d8f0d7940043017ad",
+      "kpi": "results/e1/20261119/kpi/robots-16__traffic_enabled-off__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-16__traffic_enabled-on__seed-1",
+      "params": {
+        "robots": 16,
+        "traffic.enabled": true
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e1/20261119/scenarios/robots-16__traffic_enabled-on__seed-1.json",
+      "scenario_sha256": "902ac004c9d335643e1bfa9e9384e915b0f72a0d0b5d646894196f4b9f6da5ab",
+      "kpi": "results/e1/20261119/kpi/robots-16__traffic_enabled-on__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-16__traffic_enabled-on__seed-2",
+      "params": {
+        "robots": 16,
+        "traffic.enabled": true
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e1/20261119/scenarios/robots-16__traffic_enabled-on__seed-2.json",
+      "scenario_sha256": "1e691f9faa01a34cd2c5a9f097788b8cf4fdb459f800703b11d85073118d8d97",
+      "kpi": "results/e1/20261119/kpi/robots-16__traffic_enabled-on__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-16__traffic_enabled-on__seed-3",
+      "params": {
+        "robots": 16,
+        "traffic.enabled": true
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e1/20261119/scenarios/robots-16__traffic_enabled-on__seed-3.json",
+      "scenario_sha256": "af00747851b2c8ec4c85ad068d8f623d1742c54f7a11a22d939695100f8cd762",
+      "kpi": "results/e1/20261119/kpi/robots-16__traffic_enabled-on__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-2__traffic_enabled-off__seed-1",
+      "params": {
+        "robots": 2,
+        "traffic.enabled": false
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e1/20261119/scenarios/robots-2__traffic_enabled-off__seed-1.json",
+      "scenario_sha256": "c2b19d292d48609ce87172c0ae600fa151195ddac3c9b8cce12991cb9e8ee219",
+      "kpi": "results/e1/20261119/kpi/robots-2__traffic_enabled-off__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-2__traffic_enabled-off__seed-2",
+      "params": {
+        "robots": 2,
+        "traffic.enabled": false
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e1/20261119/scenarios/robots-2__traffic_enabled-off__seed-2.json",
+      "scenario_sha256": "6b44105c1cd6e1c56ffa410e26ba6b8e61a1dc74fa22a8a592ac6c9250c11742",
+      "kpi": "results/e1/20261119/kpi/robots-2__traffic_enabled-off__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-2__traffic_enabled-off__seed-3",
+      "params": {
+        "robots": 2,
+        "traffic.enabled": false
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e1/20261119/scenarios/robots-2__traffic_enabled-off__seed-3.json",
+      "scenario_sha256": "9b650fafe8e6825b658ba6c8bfeba91fdd9f5547017cd62b331752c751ae6087",
+      "kpi": "results/e1/20261119/kpi/robots-2__traffic_enabled-off__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-2__traffic_enabled-on__seed-1",
+      "params": {
+        "robots": 2,
+        "traffic.enabled": true
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e1/20261119/scenarios/robots-2__traffic_enabled-on__seed-1.json",
+      "scenario_sha256": "927c2dca8c3dd5acd33db640f5e19dfe44cf3f7a4c48a848a2e0d0da46c2500b",
+      "kpi": "results/e1/20261119/kpi/robots-2__traffic_enabled-on__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-2__traffic_enabled-on__seed-2",
+      "params": {
+        "robots": 2,
+        "traffic.enabled": true
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e1/20261119/scenarios/robots-2__traffic_enabled-on__seed-2.json",
+      "scenario_sha256": "e78b4a0a2bc859e04a4acae9c189158c63a16d0595bdeb923e6d4a905e614863",
+      "kpi": "results/e1/20261119/kpi/robots-2__traffic_enabled-on__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-2__traffic_enabled-on__seed-3",
+      "params": {
+        "robots": 2,
+        "traffic.enabled": true
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e1/20261119/scenarios/robots-2__traffic_enabled-on__seed-3.json",
+      "scenario_sha256": "6f9c35b5a854256c11122396d753e87be8dffd5a9f2169e97d8bb2aa4d14cfc3",
+      "kpi": "results/e1/20261119/kpi/robots-2__traffic_enabled-on__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-4__traffic_enabled-off__seed-1",
+      "params": {
+        "robots": 4,
+        "traffic.enabled": false
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e1/20261119/scenarios/robots-4__traffic_enabled-off__seed-1.json",
+      "scenario_sha256": "e5c4361abb2f2c0db53a6de4493ed330aa07040743402431102e601ddd87c80e",
+      "kpi": "results/e1/20261119/kpi/robots-4__traffic_enabled-off__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-4__traffic_enabled-off__seed-2",
+      "params": {
+        "robots": 4,
+        "traffic.enabled": false
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e1/20261119/scenarios/robots-4__traffic_enabled-off__seed-2.json",
+      "scenario_sha256": "81809129091b59177ab35800bd09436414e8c787d4a27b5c2dc6248658fe1085",
+      "kpi": "results/e1/20261119/kpi/robots-4__traffic_enabled-off__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-4__traffic_enabled-off__seed-3",
+      "params": {
+        "robots": 4,
+        "traffic.enabled": false
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e1/20261119/scenarios/robots-4__traffic_enabled-off__seed-3.json",
+      "scenario_sha256": "0ba0e6fd15376326554f39b40c5552d47eb4b27054155d2b9d6318078469a0d7",
+      "kpi": "results/e1/20261119/kpi/robots-4__traffic_enabled-off__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-4__traffic_enabled-on__seed-1",
+      "params": {
+        "robots": 4,
+        "traffic.enabled": true
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e1/20261119/scenarios/robots-4__traffic_enabled-on__seed-1.json",
+      "scenario_sha256": "d5d614017903b9336d048d581a5bcc86958b1286a83c2efbfe28d332f40f1f99",
+      "kpi": "results/e1/20261119/kpi/robots-4__traffic_enabled-on__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-4__traffic_enabled-on__seed-2",
+      "params": {
+        "robots": 4,
+        "traffic.enabled": true
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e1/20261119/scenarios/robots-4__traffic_enabled-on__seed-2.json",
+      "scenario_sha256": "fa131aa847e35d7b510a3a2f3fcad30d8707ee3a175bf2a5e1f7d02ad695dd8d",
+      "kpi": "results/e1/20261119/kpi/robots-4__traffic_enabled-on__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-4__traffic_enabled-on__seed-3",
+      "params": {
+        "robots": 4,
+        "traffic.enabled": true
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e1/20261119/scenarios/robots-4__traffic_enabled-on__seed-3.json",
+      "scenario_sha256": "0ceb5034f7462128b847918d8458e8e3b561b424dc858e212b1f8ad7a7305d85",
+      "kpi": "results/e1/20261119/kpi/robots-4__traffic_enabled-on__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-8__traffic_enabled-off__seed-1",
+      "params": {
+        "robots": 8,
+        "traffic.enabled": false
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e1/20261119/scenarios/robots-8__traffic_enabled-off__seed-1.json",
+      "scenario_sha256": "129b292bd2771708550c34ac4a422f02cd47f2d28b099d7f6e8966de9fbeb853",
+      "kpi": "results/e1/20261119/kpi/robots-8__traffic_enabled-off__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-8__traffic_enabled-off__seed-2",
+      "params": {
+        "robots": 8,
+        "traffic.enabled": false
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e1/20261119/scenarios/robots-8__traffic_enabled-off__seed-2.json",
+      "scenario_sha256": "a92b267e79c121ce3523b39e3f120d9726620c6810c63a26574bc8c9a40d03a6",
+      "kpi": "results/e1/20261119/kpi/robots-8__traffic_enabled-off__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-8__traffic_enabled-off__seed-3",
+      "params": {
+        "robots": 8,
+        "traffic.enabled": false
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e1/20261119/scenarios/robots-8__traffic_enabled-off__seed-3.json",
+      "scenario_sha256": "c7b82d2281e980f61ce866787ad573246aad0b78f078232e69752fd269f51139",
+      "kpi": "results/e1/20261119/kpi/robots-8__traffic_enabled-off__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-8__traffic_enabled-on__seed-1",
+      "params": {
+        "robots": 8,
+        "traffic.enabled": true
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e1/20261119/scenarios/robots-8__traffic_enabled-on__seed-1.json",
+      "scenario_sha256": "bb3377b66765645bce7aaee1279c93dccf8e27fde15f882674a416f490b3b620",
+      "kpi": "results/e1/20261119/kpi/robots-8__traffic_enabled-on__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-8__traffic_enabled-on__seed-2",
+      "params": {
+        "robots": 8,
+        "traffic.enabled": true
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e1/20261119/scenarios/robots-8__traffic_enabled-on__seed-2.json",
+      "scenario_sha256": "032421a73fd90e6094d8c7ba7806e34831c6abe20696ae50c583b942dcc65c30",
+      "kpi": "results/e1/20261119/kpi/robots-8__traffic_enabled-on__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "robots-8__traffic_enabled-on__seed-3",
+      "params": {
+        "robots": 8,
+        "traffic.enabled": true
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e1/20261119/scenarios/robots-8__traffic_enabled-on__seed-3.json",
+      "scenario_sha256": "bdea4b696bea876b710f300690f4d71e085e4cf77b57cf192ab182849eb574e4",
+      "kpi": "results/e1/20261119/kpi/robots-8__traffic_enabled-on__seed-3.json",
+      "status": "ok"
+    }
+  ],
+  "batches": [
+    {
+      "worker": 0,
+      "runs": 10,
+      "exit_code": 0,
+      "wall_s": 49.4,
+      "log": "results/e1/20261119/logs/worker0.log"
+    },
+    {
+      "worker": 1,
+      "runs": 10,
+      "exit_code": 0,
+      "wall_s": 50.9,
+      "log": "results/e1/20261119/logs/worker1.log"
+    },
+    {
+      "worker": 2,
+      "runs": 10,
+      "exit_code": 0,
+      "wall_s": 51.6,
+      "log": "results/e1/20261119/logs/worker2.log"
+    }
+  ],
+  "wall_s": 51.8
+}

@@ -1,0 +1,35 @@
+{
+  "format": "amrtwin-scenario",
+  "format_version": 1,
+  "id": "e3__workers_count-3__safety_mode-off__seed-2",
+  "description": "Saturated transport demand (random pick point -> random station) on w1_base. Base for E1 (fleet sizing) and E3 (safety fields).",
+  "layout": "layouts/w1_base.json",
+  "robot": "robots/amr_small.json",
+  "robots": 8,
+  "duration_s": 3600,
+  "warmup_s": 300,
+  "seed": 2,
+  "traffic": {
+    "enabled": true,
+    "lookahead_nodes": 2,
+    "stall_s": 120
+  },
+  "safety": {
+    "mode": "off",
+    "intervention_s": 30,
+    "intervention_penalty_s": 60
+  },
+  "workers": {
+    "count": 3,
+    "radius": 0.25,
+    "pause_jitter": 0.5,
+    "turn_around_s": 3
+  },
+  "demand": {
+    "mode": "saturate",
+    "queue": 0,
+    "pick_s": 4.0,
+    "drop_s": 3.0
+  },
+  "orders": []
+}

@@ -1,0 +1,185 @@
+{
+	"format": "amrtwin-kpi",
+	"format_version": 1,
+	"scenario": "e1__robots-8__traffic_enabled-off__seed-2",
+	"layout": "w1_base",
+	"robot": "amr_small",
+	"robots": 8,
+	"traffic": "off",
+	"lookahead_nodes": 2,
+	"seed": 2,
+	"saturate_queue": 8,
+	"sim_seconds": 3600,
+	"warmup_seconds": 300,
+	"measured_seconds": 3300,
+	"orders":
+	{
+		"created": 93,
+		"done": 71,
+		"failed": 0,
+		"queued_at_end": 8,
+		"throughput_per_hour": 77.450000000000003,
+		"throughput_per_robot_hour": 9.6799999999999997,
+		"mean_cycle_s": 366.60000000000002,
+		"mean_queue_s": 330.75999999999999
+	},
+	"traffic_control":
+	{
+		"wait_s": 0,
+		"wait_s_per_hour": 0,
+		"wait_fraction": 0,
+		"deadlocks": 0,
+		"deadlock_replans": 0,
+		"deadlock_evacuations": 0,
+		"deadlocks_unresolved": 0,
+		"stalls": 0,
+		"nudges": 0,
+		"collisions": 2
+	},
+	"utilization": 1,
+	"productive_fraction": 0.3498,
+	"safety":
+	{
+		"mode": "speed_linked",
+		"protective_stops": 570,
+		"protective_stops_per_hour": 621.79999999999995,
+		"protective_s": 8558,
+		"warning_fraction": 0.026599999999999999,
+		"interventions": 144,
+		"interventions_per_hour": 157.09,
+		"recover_s": 8608,
+		"min_center_distance_m": 0.63800000000000001
+	},
+	"workers":
+	{
+		"count": 0,
+		"protective_stops": 0,
+		"protective_stops_per_hour": 0,
+		"contacts": 0,
+		"close_calls": 0,
+		"close_calls_per_hour": 0,
+		"min_gap_m": -1
+	},
+	"driven_m": 5930.8999999999996,
+	"per_robot": [
+		{
+			"name": "AMR-01",
+			"orders_done": 13,
+			"driven_m": 887.89999999999998,
+			"wait_s": 0,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 69,
+			"interventions": 19
+		},
+		{
+			"name": "AMR-02",
+			"orders_done": 9,
+			"driven_m": 861.10000000000002,
+			"wait_s": 0,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 82,
+			"interventions": 19
+		},
+		{
+			"name": "AMR-03",
+			"orders_done": 7,
+			"driven_m": 788.79999999999995,
+			"wait_s": 0,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 86,
+			"interventions": 19
+		},
+		{
+			"name": "AMR-04",
+			"orders_done": 8,
+			"driven_m": 713.29999999999995,
+			"wait_s": 0,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 79,
+			"interventions": 19
+		},
+		{
+			"name": "AMR-05",
+			"orders_done": 11,
+			"driven_m": 863.39999999999998,
+			"wait_s": 0,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 69,
+			"interventions": 20
+		},
+		{
+			"name": "AMR-06",
+			"orders_done": 7,
+			"driven_m": 841.70000000000005,
+			"wait_s": 0,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 75,
+			"interventions": 20
+		},
+		{
+			"name": "AMR-07",
+			"orders_done": 10,
+			"driven_m": 843.29999999999995,
+			"wait_s": 0,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 66,
+			"interventions": 22
+		},
+		{
+			"name": "AMR-08",
+			"orders_done": 12,
+			"driven_m": 968.89999999999998,
+			"wait_s": 0,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 79,
+			"interventions": 17
+		}
+	],
+	"node_wait_s":
+	{
+		"W0": 2.1000000000000001,
+		"W4": 12.300000000000001,
+		"W5": 62.100000000000001,
+		"W6": 30,
+		"W7": 2.1000000000000001,
+		"E0": 94.900000000000006,
+		"E1": 207.80000000000001,
+		"E2": 599.29999999999995,
+		"E3": 710.60000000000002,
+		"E4": 1641.4000000000001,
+		"E5": 799.70000000000005,
+		"E6": 796.79999999999995,
+		"E7": 539.70000000000005,
+		"E8": 77.900000000000006,
+		"C_SE": 31.100000000000001,
+		"SP0": 2.5,
+		"A0_3": 60,
+		"A0_4": 102.3,
+		"A0_5": 1.1000000000000001,
+		"A1_2": 31.100000000000001,
+		"A1_3": 16.600000000000001,
+		"A1_4": 62.100000000000001,
+		"A1_5": 158.5,
+		"A2_0": 30,
+		"A2_2": 113.90000000000001,
+		"A2_3": 127,
+		"A2_4": 117.5,
+		"A2_5": 445.80000000000001,
+		"A3_3": 30,
+		"A3_4": 31,
+		"A3_5": 252.90000000000001,
+		"S0": 60,
+		"S1": 272.30000000000001,
+		"S2": 652,
+		"S3": 383.39999999999998
+	},
+	"trajectory_hash": "6fe51bfb924c6b7b"
+}

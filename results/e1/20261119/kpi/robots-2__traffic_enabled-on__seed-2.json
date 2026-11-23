@@ -1,0 +1,100 @@
+{
+	"format": "amrtwin-kpi",
+	"format_version": 1,
+	"scenario": "e1__robots-2__traffic_enabled-on__seed-2",
+	"layout": "w1_base",
+	"robot": "amr_small",
+	"robots": 2,
+	"traffic": "on",
+	"lookahead_nodes": 2,
+	"seed": 2,
+	"saturate_queue": 2,
+	"sim_seconds": 3600,
+	"warmup_seconds": 300,
+	"measured_seconds": 3300,
+	"orders":
+	{
+		"created": 67,
+		"done": 59,
+		"failed": 0,
+		"queued_at_end": 2,
+		"throughput_per_hour": 64.359999999999999,
+		"throughput_per_robot_hour": 32.18,
+		"mean_cycle_s": 113.05,
+		"mean_queue_s": 114.03
+	},
+	"traffic_control":
+	{
+		"wait_s": 219.80000000000001,
+		"wait_s_per_hour": 239.69999999999999,
+		"wait_fraction": 0.033300000000000003,
+		"deadlocks": 0,
+		"deadlock_replans": 0,
+		"deadlock_evacuations": 0,
+		"deadlocks_unresolved": 0,
+		"stalls": 0,
+		"nudges": 0,
+		"collisions": 0
+	},
+	"utilization": 1,
+	"productive_fraction": 0.9667,
+	"safety":
+	{
+		"mode": "speed_linked",
+		"protective_stops": 0,
+		"protective_stops_per_hour": 0,
+		"protective_s": 0,
+		"warning_fraction": 0.00020000000000000001,
+		"interventions": 0,
+		"interventions_per_hour": 0,
+		"recover_s": 0,
+		"min_center_distance_m": 2.3010000000000002
+	},
+	"workers":
+	{
+		"count": 0,
+		"protective_stops": 0,
+		"protective_stops_per_hour": 0,
+		"contacts": 0,
+		"close_calls": 0,
+		"close_calls_per_hour": 0,
+		"min_gap_m": -1
+	},
+	"driven_m": 4243.8000000000002,
+	"per_robot": [
+		{
+			"name": "AMR-01",
+			"orders_done": 32,
+			"driven_m": 2331.0999999999999,
+			"wait_s": 114,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-02",
+			"orders_done": 31,
+			"driven_m": 2317.6999999999998,
+			"wait_s": 137.80000000000001,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 0,
+			"interventions": 0
+		}
+	],
+	"node_wait_s":
+	{
+		"W2": 45.600000000000001,
+		"W4": 39.600000000000001,
+		"W6": 15,
+		"E1": 15.800000000000001,
+		"E2": 15.6,
+		"E3": 32.600000000000001,
+		"E4": 3.6000000000000001,
+		"E5": 24.199999999999999,
+		"E6": 1.8,
+		"E7": 26
+	},
+	"trajectory_hash": "06124134eaf3fb0c"
+}

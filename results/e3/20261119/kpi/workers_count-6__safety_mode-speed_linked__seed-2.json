@@ -1,0 +1,186 @@
+{
+	"format": "amrtwin-kpi",
+	"format_version": 1,
+	"scenario": "e3__workers_count-6__safety_mode-speed_linked__seed-2",
+	"layout": "w1_base",
+	"robot": "amr_small",
+	"robots": 8,
+	"traffic": "on",
+	"lookahead_nodes": 2,
+	"seed": 2,
+	"saturate_queue": 8,
+	"sim_seconds": 3600,
+	"warmup_seconds": 300,
+	"measured_seconds": 3300,
+	"orders":
+	{
+		"created": 141,
+		"done": 115,
+		"failed": 0,
+		"queued_at_end": 8,
+		"throughput_per_hour": 125.45,
+		"throughput_per_robot_hour": 15.68,
+		"mean_cycle_s": 228.12,
+		"mean_queue_s": 229.94
+	},
+	"traffic_control":
+	{
+		"wait_s": 11718.5,
+		"wait_s_per_hour": 12783.799999999999,
+		"wait_fraction": 0.44390000000000002,
+		"deadlocks": 3,
+		"deadlock_replans": 0,
+		"deadlock_evacuations": 3,
+		"deadlocks_unresolved": 0,
+		"stalls": 21,
+		"nudges": 0,
+		"collisions": 0
+	},
+	"utilization": 1,
+	"productive_fraction": 0.51829999999999998,
+	"safety":
+	{
+		"mode": "speed_linked",
+		"protective_stops": 390,
+		"protective_stops_per_hour": 425.5,
+		"protective_s": 999.10000000000002,
+		"warning_fraction": 0.023900000000000001,
+		"interventions": 0,
+		"interventions_per_hour": 0,
+		"recover_s": 0,
+		"min_center_distance_m": 2.2109999999999999
+	},
+	"workers":
+	{
+		"count": 6,
+		"protective_stops": 390,
+		"protective_stops_per_hour": 425.5,
+		"contacts": 7,
+		"close_calls": 268,
+		"close_calls_per_hour": 292.39999999999998,
+		"min_gap_m": -0.106
+	},
+	"driven_m": 8692.2000000000007,
+	"per_robot": [
+		{
+			"name": "AMR-01",
+			"orders_done": 15,
+			"driven_m": 1082.5999999999999,
+			"wait_s": 1843.0999999999999,
+			"busy_s": 3600,
+			"deadlocks": 3,
+			"protective_stops": 22,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-02",
+			"orders_done": 14,
+			"driven_m": 1152.5,
+			"wait_s": 1600.7,
+			"busy_s": 3600,
+			"deadlocks": 3,
+			"protective_stops": 75,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-03",
+			"orders_done": 17,
+			"driven_m": 1324.7,
+			"wait_s": 1448.5,
+			"busy_s": 3600,
+			"deadlocks": 2,
+			"protective_stops": 41,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-04",
+			"orders_done": 13,
+			"driven_m": 977.89999999999998,
+			"wait_s": 1919.3,
+			"busy_s": 3600,
+			"deadlocks": 1,
+			"protective_stops": 54,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-05",
+			"orders_done": 17,
+			"driven_m": 1317.4000000000001,
+			"wait_s": 1415.5,
+			"busy_s": 3600,
+			"deadlocks": 2,
+			"protective_stops": 50,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-06",
+			"orders_done": 16,
+			"driven_m": 1294.4000000000001,
+			"wait_s": 1419.8,
+			"busy_s": 3600,
+			"deadlocks": 1,
+			"protective_stops": 62,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-07",
+			"orders_done": 16,
+			"driven_m": 1179.5,
+			"wait_s": 1563.5,
+			"busy_s": 3600,
+			"deadlocks": 3,
+			"protective_stops": 53,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-08",
+			"orders_done": 17,
+			"driven_m": 1354.0999999999999,
+			"wait_s": 1313.3,
+			"busy_s": 3600,
+			"deadlocks": 3,
+			"protective_stops": 64,
+			"interventions": 0
+		}
+	],
+	"node_wait_s":
+	{
+		"W0": 200.90000000000001,
+		"W1": 811.39999999999998,
+		"W2": 1384.2,
+		"W3": 835.79999999999995,
+		"W4": 1356.0999999999999,
+		"W5": 103.7,
+		"W6": 462.89999999999998,
+		"E0": 11.6,
+		"E1": 133,
+		"E2": 410.60000000000002,
+		"E3": 535.5,
+		"E4": 991.89999999999998,
+		"E5": 1123.0999999999999,
+		"E6": 1008.3,
+		"E7": 791.5,
+		"C_SW": 88.200000000000003,
+		"C_SE": 6.9000000000000004,
+		"A0_0": 277.80000000000001,
+		"A1_0": 223.59999999999999,
+		"A1_1": 109.90000000000001,
+		"A1_2": 101.2,
+		"A1_3": 80,
+		"A1_4": 91.299999999999997,
+		"A1_5": 121.5,
+		"A2_0": 31.100000000000001,
+		"A2_1": 73,
+		"A2_2": 96.299999999999997,
+		"A2_3": 62.899999999999999,
+		"A2_4": 134.19999999999999,
+		"A2_5": 298.69999999999999,
+		"A3_5": 298.69999999999999,
+		"D0": 222,
+		"D1": 11.300000000000001,
+		"S1": 35.200000000000003,
+		"S2": 65,
+		"S3": 100.59999999999999
+	},
+	"trajectory_hash": "9be37b12059ccbd9"
+}

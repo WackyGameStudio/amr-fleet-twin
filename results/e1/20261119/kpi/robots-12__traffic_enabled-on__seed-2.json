@@ -1,0 +1,218 @@
+{
+	"format": "amrtwin-kpi",
+	"format_version": 1,
+	"scenario": "e1__robots-12__traffic_enabled-on__seed-2",
+	"layout": "w1_base",
+	"robot": "amr_small",
+	"robots": 12,
+	"traffic": "on",
+	"lookahead_nodes": 2,
+	"seed": 2,
+	"saturate_queue": 12,
+	"sim_seconds": 3600,
+	"warmup_seconds": 300,
+	"measured_seconds": 3300,
+	"orders":
+	{
+		"created": 170,
+		"done": 132,
+		"failed": 0,
+		"queued_at_end": 12,
+		"throughput_per_hour": 144,
+		"throughput_per_robot_hour": 12,
+		"mean_cycle_s": 289.29000000000002,
+		"mean_queue_s": 282.49000000000001
+	},
+	"traffic_control":
+	{
+		"wait_s": 23917,
+		"wait_s_per_hour": 26091.299999999999,
+		"wait_fraction": 0.60399999999999998,
+		"deadlocks": 13,
+		"deadlock_replans": 0,
+		"deadlock_evacuations": 13,
+		"deadlocks_unresolved": 0,
+		"stalls": 35,
+		"nudges": 0,
+		"collisions": 0
+	},
+	"utilization": 1,
+	"productive_fraction": 0.39600000000000002,
+	"safety":
+	{
+		"mode": "speed_linked",
+		"protective_stops": 0,
+		"protective_stops_per_hour": 0,
+		"protective_s": 0,
+		"warning_fraction": 0.00029999999999999997,
+		"interventions": 0,
+		"interventions_per_hour": 0,
+		"recover_s": 0,
+		"min_center_distance_m": 2.2730000000000001
+	},
+	"workers":
+	{
+		"count": 0,
+		"protective_stops": 0,
+		"protective_stops_per_hour": 0,
+		"contacts": 0,
+		"close_calls": 0,
+		"close_calls_per_hour": 0,
+		"min_gap_m": -1
+	},
+	"driven_m": 10471.1,
+	"per_robot": [
+		{
+			"name": "AMR-01",
+			"orders_done": 15,
+			"driven_m": 1040.4000000000001,
+			"wait_s": 2008.5,
+			"busy_s": 3600,
+			"deadlocks": 6,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-02",
+			"orders_done": 12,
+			"driven_m": 988.39999999999998,
+			"wait_s": 2127.9000000000001,
+			"busy_s": 3600,
+			"deadlocks": 7,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-03",
+			"orders_done": 13,
+			"driven_m": 1067.2,
+			"wait_s": 2015.3,
+			"busy_s": 3600,
+			"deadlocks": 7,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-04",
+			"orders_done": 8,
+			"driven_m": 720.70000000000005,
+			"wait_s": 2531.3000000000002,
+			"busy_s": 3600,
+			"deadlocks": 4,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-05",
+			"orders_done": 10,
+			"driven_m": 789.5,
+			"wait_s": 2429.4000000000001,
+			"busy_s": 3600,
+			"deadlocks": 6,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-06",
+			"orders_done": 11,
+			"driven_m": 950.79999999999995,
+			"wait_s": 2189.9000000000001,
+			"busy_s": 3600,
+			"deadlocks": 4,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-07",
+			"orders_done": 13,
+			"driven_m": 1069.4000000000001,
+			"wait_s": 1991.5,
+			"busy_s": 3600,
+			"deadlocks": 10,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-08",
+			"orders_done": 14,
+			"driven_m": 1102.8,
+			"wait_s": 1932.0999999999999,
+			"busy_s": 3600,
+			"deadlocks": 8,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-09",
+			"orders_done": 13,
+			"driven_m": 1105.2,
+			"wait_s": 1968.3,
+			"busy_s": 3600,
+			"deadlocks": 7,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-10",
+			"orders_done": 12,
+			"driven_m": 984.89999999999998,
+			"wait_s": 2151.9000000000001,
+			"busy_s": 3600,
+			"deadlocks": 9,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-11",
+			"orders_done": 12,
+			"driven_m": 973.20000000000005,
+			"wait_s": 2147.1999999999998,
+			"busy_s": 3600,
+			"deadlocks": 10,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-12",
+			"orders_done": 13,
+			"driven_m": 1013.2,
+			"wait_s": 2077.9000000000001,
+			"busy_s": 3600,
+			"deadlocks": 8,
+			"protective_stops": 0,
+			"interventions": 0
+		}
+	],
+	"node_wait_s":
+	{
+		"W0": 1754,
+		"W1": 1434.9000000000001,
+		"W2": 1848.9000000000001,
+		"W3": 1532.0999999999999,
+		"W4": 1952.8,
+		"W5": 514.10000000000002,
+		"W6": 1503.5999999999999,
+		"E1": 202.69999999999999,
+		"E2": 866.10000000000002,
+		"E3": 1004.6,
+		"E4": 1321.5,
+		"E5": 1994.8,
+		"E6": 1706.8,
+		"E7": 1598.2,
+		"E8": 592,
+		"C_SW": 390.30000000000001,
+		"A0_0": 556.39999999999998,
+		"A1_0": 488.10000000000002,
+		"A1_5": 174.80000000000001,
+		"A2_0": 107.8,
+		"A2_5": 782.39999999999998,
+		"A3_5": 676.60000000000002,
+		"D0": 201.59999999999999,
+		"D1": 19.199999999999999,
+		"P0": 193.09999999999999,
+		"S1": 159.40000000000001,
+		"S2": 192.40000000000001,
+		"S3": 148.09999999999999
+	},
+	"trajectory_hash": "8690538f8245b57d"
+}

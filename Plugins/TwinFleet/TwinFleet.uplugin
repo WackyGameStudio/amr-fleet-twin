@@ -1,0 +1,42 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "Twin Fleet",
+	"Description": "Multi-AMR fleet operation: warehouse layout, task dispatch, traffic control, safety fields, KPIs and MQTT integration.",
+	"Category": "Physical AI Twins",
+	"CreatedBy": "wackyky",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "TwinFleet",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "TwinCommon",
+			"Enabled": true
+		},
+		{
+			"Name": "TwinBridge",
+			"Enabled": true
+		},
+		{
+			"Name": "TwinSensors",
+			"Enabled": true
+		},
+		{
+			"Name": "TwinVehicle",
+			"Enabled": true
+		},
+		{
+			"Name": "MQTT",
+			"Enabled": true
+		}
+	]
+}

@@ -1,0 +1,184 @@
+{
+	"format": "amrtwin-kpi",
+	"format_version": 1,
+	"scenario": "e3__workers_count-3__safety_mode-speed_linked__seed-1",
+	"layout": "w1_base",
+	"robot": "amr_small",
+	"robots": 8,
+	"traffic": "on",
+	"lookahead_nodes": 2,
+	"seed": 1,
+	"saturate_queue": 8,
+	"sim_seconds": 3600,
+	"warmup_seconds": 300,
+	"measured_seconds": 3300,
+	"orders":
+	{
+		"created": 153,
+		"done": 130,
+		"failed": 0,
+		"queued_at_end": 8,
+		"throughput_per_hour": 141.81999999999999,
+		"throughput_per_robot_hour": 17.73,
+		"mean_cycle_s": 207.68000000000001,
+		"mean_queue_s": 202.24000000000001
+	},
+	"traffic_control":
+	{
+		"wait_s": 10593.5,
+		"wait_s_per_hour": 11556.6,
+		"wait_fraction": 0.40129999999999999,
+		"deadlocks": 3,
+		"deadlock_replans": 0,
+		"deadlock_evacuations": 3,
+		"deadlocks_unresolved": 0,
+		"stalls": 15,
+		"nudges": 0,
+		"collisions": 0
+	},
+	"utilization": 1,
+	"productive_fraction": 0.57830000000000004,
+	"safety":
+	{
+		"mode": "speed_linked",
+		"protective_stops": 214,
+		"protective_stops_per_hour": 233.5,
+		"protective_s": 540.70000000000005,
+		"warning_fraction": 0.0143,
+		"interventions": 0,
+		"interventions_per_hour": 0,
+		"recover_s": 0,
+		"min_center_distance_m": 2.274
+	},
+	"workers":
+	{
+		"count": 3,
+		"protective_stops": 214,
+		"protective_stops_per_hour": 233.5,
+		"contacts": 5,
+		"close_calls": 161,
+		"close_calls_per_hour": 175.59999999999999,
+		"min_gap_m": -0.098000000000000004
+	},
+	"driven_m": 9975.2000000000007,
+	"per_robot": [
+		{
+			"name": "AMR-01",
+			"orders_done": 18,
+			"driven_m": 1329.0999999999999,
+			"wait_s": 1495.5,
+			"busy_s": 3600,
+			"deadlocks": 5,
+			"protective_stops": 22,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-02",
+			"orders_done": 16,
+			"driven_m": 1313.9000000000001,
+			"wait_s": 1561.0999999999999,
+			"busy_s": 3600,
+			"deadlocks": 3,
+			"protective_stops": 27,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-03",
+			"orders_done": 19,
+			"driven_m": 1448,
+			"wait_s": 1337.5999999999999,
+			"busy_s": 3600,
+			"deadlocks": 5,
+			"protective_stops": 20,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-04",
+			"orders_done": 17,
+			"driven_m": 1336,
+			"wait_s": 1502.0999999999999,
+			"busy_s": 3600,
+			"deadlocks": 3,
+			"protective_stops": 25,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-05",
+			"orders_done": 17,
+			"driven_m": 1460.7,
+			"wait_s": 1288.5999999999999,
+			"busy_s": 3600,
+			"deadlocks": 3,
+			"protective_stops": 39,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-06",
+			"orders_done": 16,
+			"driven_m": 1257.4000000000001,
+			"wait_s": 1587.7,
+			"busy_s": 3600,
+			"deadlocks": 3,
+			"protective_stops": 35,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-07",
+			"orders_done": 17,
+			"driven_m": 1256.9000000000001,
+			"wait_s": 1589.7,
+			"busy_s": 3600,
+			"deadlocks": 5,
+			"protective_stops": 26,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-08",
+			"orders_done": 17,
+			"driven_m": 1271,
+			"wait_s": 1526.4000000000001,
+			"busy_s": 3600,
+			"deadlocks": 3,
+			"protective_stops": 38,
+			"interventions": 0
+		}
+	],
+	"node_wait_s":
+	{
+		"W0": 361.30000000000001,
+		"W1": 334.39999999999998,
+		"W2": 931.79999999999995,
+		"W3": 537,
+		"W4": 969.20000000000005,
+		"W5": 155.5,
+		"W6": 416.5,
+		"E0": 13.6,
+		"E1": 251.09999999999999,
+		"E2": 439.30000000000001,
+		"E3": 684.10000000000002,
+		"E4": 1130,
+		"E5": 1471.2,
+		"E6": 886.70000000000005,
+		"E7": 605.20000000000005,
+		"C_SW": 91.799999999999997,
+		"C_SE": 2.2999999999999998,
+		"SP0": 37.299999999999997,
+		"A0_0": 42.799999999999997,
+		"A0_5": 4.4000000000000004,
+		"A1_0": 167.09999999999999,
+		"A1_1": 120.3,
+		"A1_2": 87.099999999999994,
+		"A1_3": 104.09999999999999,
+		"A1_4": 126.40000000000001,
+		"A1_5": 115.09999999999999,
+		"A2_0": 4,
+		"A2_5": 411.5,
+		"A3_5": 198,
+		"P0": 14.5,
+		"S0": 4.2999999999999998,
+		"S1": 17,
+		"S2": 381.39999999999998,
+		"S3": 17.800000000000001
+	},
+	"trajectory_hash": "8d896ae955fb4bca"
+}

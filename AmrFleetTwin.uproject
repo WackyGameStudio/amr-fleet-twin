@@ -1,0 +1,64 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "",
+	"Description": "AMR Fleet Twin: UE5 pre-deployment validation testbed for AMR fleets (fleet sizing, bottleneck analysis, safety-throughput trade-off, external system integration over MQTT).",
+	"Modules": [
+		{
+			"Name": "AmrFleetTwin",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [
+				"Engine"
+			]
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "TwinCommon",
+			"Enabled": true
+		},
+		{
+			"Name": "TwinSensors",
+			"Enabled": true
+		},
+		{
+			"Name": "TwinBridge",
+			"Enabled": true
+		},
+		{
+			"Name": "TwinVehicle",
+			"Enabled": true
+		},
+		{
+			"Name": "TwinScenario",
+			"Enabled": true
+		},
+		{
+			"Name": "TwinFleet",
+			"Enabled": true
+		},
+		{
+			"Name": "MQTT",
+			"Enabled": true
+		},
+		{
+			"Name": "PythonScriptPlugin",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		},
+		{
+			"Name": "EditorScriptingUtilities",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		},
+		{
+			"Name": "AndroidFileServer",
+			"Enabled": false
+		}
+	]
+}

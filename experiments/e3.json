@@ -1,0 +1,16 @@
+{
+  "format": "amrtwin-experiment",
+  "format_version": 1,
+  "id": "e3",
+  "title": "E3 safety vs productivity: workers x safety field configuration",
+  "question": "With people on the floor, what do the safety fields cost in throughput, and what do they prevent?",
+  "base": "scenarios/base_w1.json",
+  "overrides": { "duration_s": 3600, "warmup_s": 300, "robots": 8, "traffic.enabled": true },
+  "matrix": {
+    "workers.count": [0, 3, 6],
+    "safety.mode": ["off", "fixed_large", "speed_linked"]
+  },
+  "seeds": [1, 2, 3],
+  "table": ["throughput", "productive", "protective_h", "worker_stops_h", "warning", "worker_contacts", "worker_close_h", "worker_gap"],
+  "plot": { "x": "workers.count", "series": "safety.mode", "metrics": ["throughput", "worker_contacts", "protective_h"] }
+}

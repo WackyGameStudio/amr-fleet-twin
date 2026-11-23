@@ -1,0 +1,1256 @@
+{
+  "format": "amrtwin-layout",
+  "format_version": 1,
+  "id": "w1_base",
+  "description": "Original AMR Fleet Twin warehouse: one-way ring road, 4 single-lane two-way rack aisles, 4 conveyor stations, 3 charging docks, 2 parking spots.",
+  "frame": "Right-handed, metres, x east, y north, z up (ROS REP 103), origin at the floor centre. Headings in degrees, counter-clockwise from +x.",
+  "generator": "amr_fleet_twin.layout.generate",
+  "params": {
+    "id": "w1_base",
+    "description": "Original AMR Fleet Twin warehouse: one-way ring road, 4 single-lane two-way rack aisles, 4 conveyor stations, 3 charging docks, 2 parking spots.",
+    "size_x": 40.0,
+    "size_y": 28.0,
+    "wall_height": 4.0,
+    "wall_thickness": 0.3,
+    "n_aisles": 4,
+    "aisle_width": 2.2,
+    "rack_depth": 2.4,
+    "rack_height": 3.0,
+    "rack_x0": -11.0,
+    "rack_x1": 7.0,
+    "rack_bay": 3.0,
+    "aisle_mode": "two_way",
+    "main_aisle_width": 4.0,
+    "n_docks": 3,
+    "n_park": 2,
+    "n_stations": 4,
+    "station_x": 15.5,
+    "conveyor_depth": 2.5,
+    "station_transfer_s": 6.0,
+    "station_speed_limit": 0.6,
+    "robot_half_width": 0.3,
+    "min_node_spacing": 1.2
+  },
+  "bounds": {
+    "center": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      40.0,
+      28.0
+    ]
+  },
+  "wall_height": 4.0,
+  "walls": [
+    {
+      "id": "wall_s",
+      "center": [
+        0.0,
+        -14.15
+      ],
+      "size": [
+        40.6,
+        0.3
+      ]
+    },
+    {
+      "id": "wall_n",
+      "center": [
+        0.0,
+        14.15
+      ],
+      "size": [
+        40.6,
+        0.3
+      ]
+    },
+    {
+      "id": "wall_w",
+      "center": [
+        -20.15,
+        0.0
+      ],
+      "size": [
+        0.3,
+        28.0
+      ]
+    },
+    {
+      "id": "wall_e",
+      "center": [
+        20.15,
+        0.0
+      ],
+      "size": [
+        0.3,
+        28.0
+      ]
+    }
+  ],
+  "racks": [
+    {
+      "id": "rack_0",
+      "center": [
+        -2.0,
+        -9.2
+      ],
+      "size": [
+        18.0,
+        2.4
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "rack_1",
+      "center": [
+        -2.0,
+        -4.6
+      ],
+      "size": [
+        18.0,
+        2.4
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "rack_2",
+      "center": [
+        -2.0,
+        0.0
+      ],
+      "size": [
+        18.0,
+        2.4
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "rack_3",
+      "center": [
+        -2.0,
+        4.6
+      ],
+      "size": [
+        18.0,
+        2.4
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "rack_4",
+      "center": [
+        -2.0,
+        9.2
+      ],
+      "size": [
+        18.0,
+        2.4
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "conveyor_0",
+      "kind": "conveyor",
+      "center": [
+        18.75,
+        -9.2
+      ],
+      "size": [
+        2.5,
+        1.6
+      ],
+      "height": 0.8
+    },
+    {
+      "id": "conveyor_1",
+      "kind": "conveyor",
+      "center": [
+        18.75,
+        -4.6
+      ],
+      "size": [
+        2.5,
+        1.6
+      ],
+      "height": 0.8
+    },
+    {
+      "id": "conveyor_2",
+      "kind": "conveyor",
+      "center": [
+        18.75,
+        0.0
+      ],
+      "size": [
+        2.5,
+        1.6
+      ],
+      "height": 0.8
+    },
+    {
+      "id": "conveyor_3",
+      "kind": "conveyor",
+      "center": [
+        18.75,
+        4.6
+      ],
+      "size": [
+        2.5,
+        1.6
+      ],
+      "height": 0.8
+    }
+  ],
+  "nodes": [
+    {
+      "id": "W0",
+      "x": -13.0,
+      "y": -9.2,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W1",
+      "x": -13.0,
+      "y": -6.9,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W2",
+      "x": -13.0,
+      "y": -4.6,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W3",
+      "x": -13.0,
+      "y": -2.3,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W4",
+      "x": -13.0,
+      "y": 0.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W5",
+      "x": -13.0,
+      "y": 2.3,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W6",
+      "x": -13.0,
+      "y": 4.6,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W7",
+      "x": -13.0,
+      "y": 6.9,
+      "kind": "waypoint"
+    },
+    {
+      "id": "W8",
+      "x": -13.0,
+      "y": 9.2,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E0",
+      "x": 9.0,
+      "y": -9.2,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E1",
+      "x": 9.0,
+      "y": -6.9,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E2",
+      "x": 9.0,
+      "y": -4.6,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E3",
+      "x": 9.0,
+      "y": -2.3,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E4",
+      "x": 9.0,
+      "y": 0.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E5",
+      "x": 9.0,
+      "y": 2.3,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E6",
+      "x": 9.0,
+      "y": 4.6,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E7",
+      "x": 9.0,
+      "y": 6.9,
+      "kind": "waypoint"
+    },
+    {
+      "id": "E8",
+      "x": 9.0,
+      "y": 9.2,
+      "kind": "waypoint"
+    },
+    {
+      "id": "C_SW",
+      "x": -13.0,
+      "y": -12.2,
+      "kind": "waypoint"
+    },
+    {
+      "id": "C_NW",
+      "x": -13.0,
+      "y": 12.2,
+      "kind": "waypoint"
+    },
+    {
+      "id": "C_NE",
+      "x": 9.0,
+      "y": 12.2,
+      "kind": "waypoint"
+    },
+    {
+      "id": "C_SE",
+      "x": 9.0,
+      "y": -12.2,
+      "kind": "waypoint"
+    },
+    {
+      "id": "NP0",
+      "x": -2.0,
+      "y": 12.2,
+      "kind": "waypoint"
+    },
+    {
+      "id": "SP0",
+      "x": -2.0,
+      "y": -12.2,
+      "kind": "waypoint"
+    },
+    {
+      "id": "A0_0",
+      "x": -9.5,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_1",
+      "x": -6.5,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_2",
+      "x": -3.5,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_3",
+      "x": -0.5,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_4",
+      "x": 2.5,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A0_5",
+      "x": 5.5,
+      "y": -6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_0",
+      "x": -9.5,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_1",
+      "x": -6.5,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_2",
+      "x": -3.5,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_3",
+      "x": -0.5,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_4",
+      "x": 2.5,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A1_5",
+      "x": 5.5,
+      "y": -2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_0",
+      "x": -9.5,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_1",
+      "x": -6.5,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_2",
+      "x": -3.5,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_3",
+      "x": -0.5,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_4",
+      "x": 2.5,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A2_5",
+      "x": 5.5,
+      "y": 2.3,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_0",
+      "x": -9.5,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_1",
+      "x": -6.5,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_2",
+      "x": -3.5,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_3",
+      "x": -0.5,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_4",
+      "x": 2.5,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "A3_5",
+      "x": 5.5,
+      "y": 6.9,
+      "kind": "pickup",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "D0",
+      "x": -18.5,
+      "y": -4.6,
+      "kind": "dock",
+      "heading_deg": 180.0
+    },
+    {
+      "id": "D1",
+      "x": -18.5,
+      "y": 0.0,
+      "kind": "dock",
+      "heading_deg": 180.0
+    },
+    {
+      "id": "D2",
+      "x": -18.5,
+      "y": 4.6,
+      "kind": "dock",
+      "heading_deg": 180.0
+    },
+    {
+      "id": "P0",
+      "x": -18.5,
+      "y": -9.2,
+      "kind": "park",
+      "heading_deg": 180.0
+    },
+    {
+      "id": "P1",
+      "x": -18.5,
+      "y": 9.2,
+      "kind": "park",
+      "heading_deg": 180.0
+    },
+    {
+      "id": "S0",
+      "x": 15.5,
+      "y": -9.2,
+      "kind": "station",
+      "heading_deg": 0.0
+    },
+    {
+      "id": "S1",
+      "x": 15.5,
+      "y": -4.6,
+      "kind": "station",
+      "heading_deg": 0.0
+    },
+    {
+      "id": "S2",
+      "x": 15.5,
+      "y": 0.0,
+      "kind": "station",
+      "heading_deg": 0.0
+    },
+    {
+      "id": "S3",
+      "x": 15.5,
+      "y": 4.6,
+      "kind": "station",
+      "heading_deg": 0.0
+    }
+  ],
+  "edges": [
+    {
+      "a": "C_SW",
+      "b": "W0",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W0",
+      "b": "W1",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W1",
+      "b": "W2",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W2",
+      "b": "W3",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W3",
+      "b": "W4",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W4",
+      "b": "W5",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W5",
+      "b": "W6",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W6",
+      "b": "W7",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W7",
+      "b": "W8",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "W8",
+      "b": "C_NW",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "C_NW",
+      "b": "NP0",
+      "oneway": true,
+      "lane": "single",
+      "width": 3.6
+    },
+    {
+      "a": "NP0",
+      "b": "C_NE",
+      "oneway": true,
+      "lane": "single",
+      "width": 3.6
+    },
+    {
+      "a": "C_NE",
+      "b": "E8",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E8",
+      "b": "E7",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E7",
+      "b": "E6",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E6",
+      "b": "E5",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E5",
+      "b": "E4",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E4",
+      "b": "E3",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E3",
+      "b": "E2",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E2",
+      "b": "E1",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E1",
+      "b": "E0",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "E0",
+      "b": "C_SE",
+      "oneway": true,
+      "lane": "single",
+      "width": 4.0
+    },
+    {
+      "a": "C_SE",
+      "b": "SP0",
+      "oneway": true,
+      "lane": "single",
+      "width": 3.6
+    },
+    {
+      "a": "SP0",
+      "b": "C_SW",
+      "oneway": true,
+      "lane": "single",
+      "width": 3.6
+    },
+    {
+      "a": "W1",
+      "b": "A0_0",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0"
+    },
+    {
+      "a": "A0_0",
+      "b": "A0_1",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0"
+    },
+    {
+      "a": "A0_1",
+      "b": "A0_2",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0"
+    },
+    {
+      "a": "A0_2",
+      "b": "A0_3",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0"
+    },
+    {
+      "a": "A0_3",
+      "b": "A0_4",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0"
+    },
+    {
+      "a": "A0_4",
+      "b": "A0_5",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0"
+    },
+    {
+      "a": "A0_5",
+      "b": "E1",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A0"
+    },
+    {
+      "a": "W3",
+      "b": "A1_0",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1"
+    },
+    {
+      "a": "A1_0",
+      "b": "A1_1",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1"
+    },
+    {
+      "a": "A1_1",
+      "b": "A1_2",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1"
+    },
+    {
+      "a": "A1_2",
+      "b": "A1_3",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1"
+    },
+    {
+      "a": "A1_3",
+      "b": "A1_4",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1"
+    },
+    {
+      "a": "A1_4",
+      "b": "A1_5",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1"
+    },
+    {
+      "a": "A1_5",
+      "b": "E3",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1"
+    },
+    {
+      "a": "W5",
+      "b": "A2_0",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2"
+    },
+    {
+      "a": "A2_0",
+      "b": "A2_1",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2"
+    },
+    {
+      "a": "A2_1",
+      "b": "A2_2",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2"
+    },
+    {
+      "a": "A2_2",
+      "b": "A2_3",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2"
+    },
+    {
+      "a": "A2_3",
+      "b": "A2_4",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2"
+    },
+    {
+      "a": "A2_4",
+      "b": "A2_5",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2"
+    },
+    {
+      "a": "A2_5",
+      "b": "E5",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2"
+    },
+    {
+      "a": "W7",
+      "b": "A3_0",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3"
+    },
+    {
+      "a": "A3_0",
+      "b": "A3_1",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3"
+    },
+    {
+      "a": "A3_1",
+      "b": "A3_2",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3"
+    },
+    {
+      "a": "A3_2",
+      "b": "A3_3",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3"
+    },
+    {
+      "a": "A3_3",
+      "b": "A3_4",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3"
+    },
+    {
+      "a": "A3_4",
+      "b": "A3_5",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3"
+    },
+    {
+      "a": "A3_5",
+      "b": "E7",
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3"
+    },
+    {
+      "a": "W2",
+      "b": "D0",
+      "lane": "single",
+      "width": 2.0,
+      "corridor": "spur_D0"
+    },
+    {
+      "a": "W4",
+      "b": "D1",
+      "lane": "single",
+      "width": 2.0,
+      "corridor": "spur_D1"
+    },
+    {
+      "a": "W6",
+      "b": "D2",
+      "lane": "single",
+      "width": 2.0,
+      "corridor": "spur_D2"
+    },
+    {
+      "a": "W0",
+      "b": "P0",
+      "lane": "single",
+      "width": 2.0,
+      "corridor": "spur_P0"
+    },
+    {
+      "a": "W8",
+      "b": "P1",
+      "lane": "single",
+      "width": 2.0,
+      "corridor": "spur_P1"
+    },
+    {
+      "a": "E0",
+      "b": "S0",
+      "lane": "single",
+      "width": 2.0,
+      "speed_limit": 0.6,
+      "corridor": "spur_S0"
+    },
+    {
+      "a": "E2",
+      "b": "S1",
+      "lane": "single",
+      "width": 2.0,
+      "speed_limit": 0.6,
+      "corridor": "spur_S1"
+    },
+    {
+      "a": "E4",
+      "b": "S2",
+      "lane": "single",
+      "width": 2.0,
+      "speed_limit": 0.6,
+      "corridor": "spur_S2"
+    },
+    {
+      "a": "E6",
+      "b": "S3",
+      "lane": "single",
+      "width": 2.0,
+      "speed_limit": 0.6,
+      "corridor": "spur_S3"
+    }
+  ],
+  "stations": [
+    {
+      "id": "station_0",
+      "node": "S0",
+      "transfer_s": 6.0
+    },
+    {
+      "id": "station_1",
+      "node": "S1",
+      "transfer_s": 6.0
+    },
+    {
+      "id": "station_2",
+      "node": "S2",
+      "transfer_s": 6.0
+    },
+    {
+      "id": "station_3",
+      "node": "S3",
+      "transfer_s": 6.0
+    }
+  ],
+  "docks": [
+    {
+      "id": "dock_0",
+      "node": "D0"
+    },
+    {
+      "id": "dock_1",
+      "node": "D1"
+    },
+    {
+      "id": "dock_2",
+      "node": "D2"
+    }
+  ],
+  "sectors": [
+    {
+      "id": "station_speed",
+      "kind": "speed_limit",
+      "speed_limit": 0.6,
+      "polygon": [
+        [
+          11.0,
+          -11.2
+        ],
+        [
+          17.5,
+          -11.2
+        ],
+        [
+          17.5,
+          6.6
+        ],
+        [
+          11.0,
+          6.6
+        ]
+      ]
+    },
+    {
+      "id": "station_workers",
+      "kind": "worker_zone",
+      "polygon": [
+        [
+          11.0,
+          -11.2
+        ],
+        [
+          17.5,
+          -11.2
+        ],
+        [
+          17.5,
+          6.6
+        ],
+        [
+          11.0,
+          6.6
+        ]
+      ]
+    },
+    {
+      "id": "maintenance",
+      "kind": "forbidden",
+      "polygon": [
+        [
+          11.5,
+          11.2
+        ],
+        [
+          19.5,
+          11.2
+        ],
+        [
+          19.5,
+          13.5
+        ],
+        [
+          11.5,
+          13.5
+        ]
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "id": "station_operator",
+      "points": [
+        [
+          13.25,
+          -10.7
+        ],
+        [
+          13.25,
+          6.1
+        ]
+      ],
+      "speed": 1.0,
+      "pause_s": 4.0,
+      "pause_at": "ends",
+      "loop": false
+    },
+    {
+      "id": "picker_A1",
+      "points": [
+        [
+          -9.5,
+          -1.75
+        ],
+        [
+          -6.5,
+          -1.75
+        ],
+        [
+          -3.5,
+          -1.75
+        ],
+        [
+          -0.5,
+          -1.75
+        ],
+        [
+          2.5,
+          -1.75
+        ],
+        [
+          5.5,
+          -1.75
+        ]
+      ],
+      "speed": 0.8,
+      "pause_s": 6.0,
+      "pause_at": "points",
+      "loop": false
+    },
+    {
+      "id": "crosswalk_west",
+      "points": [
+        [
+          -19.4,
+          -8.05
+        ],
+        [
+          -11.35,
+          -8.05
+        ]
+      ],
+      "speed": 1.2,
+      "pause_s": 3.0,
+      "pause_at": "ends",
+      "loop": false
+    },
+    {
+      "id": "picker_A2",
+      "points": [
+        [
+          -9.5,
+          1.75
+        ],
+        [
+          -6.5,
+          1.75
+        ],
+        [
+          -3.5,
+          1.75
+        ],
+        [
+          -0.5,
+          1.75
+        ],
+        [
+          2.5,
+          1.75
+        ],
+        [
+          5.5,
+          1.75
+        ]
+      ],
+      "speed": 0.8,
+      "pause_s": 6.0,
+      "pause_at": "points",
+      "loop": false
+    },
+    {
+      "id": "crosswalk_east",
+      "points": [
+        [
+          7.35,
+          8.05
+        ],
+        [
+          12.5,
+          8.05
+        ]
+      ],
+      "speed": 1.2,
+      "pause_s": 3.0,
+      "pause_at": "ends",
+      "loop": false
+    },
+    {
+      "id": "crosswalk_south",
+      "points": [
+        [
+          1.0,
+          -13.6
+        ],
+        [
+          1.0,
+          -10.75
+        ]
+      ],
+      "speed": 1.2,
+      "pause_s": 3.0,
+      "pause_at": "ends",
+      "loop": false
+    }
+  ]
+}
