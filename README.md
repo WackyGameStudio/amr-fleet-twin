@@ -5,6 +5,8 @@
 
 > UE5 pre-deployment validation testbed for AMR fleets — fleet sizing, bottleneck analysis, safety-throughput trade-off, external system integration over MQTT
 
+한국어 | [English](README.en.md)
+
 AMR을 현장에 투입하기 전에 **창고 레이아웃·로봇 대수·교통 규칙·안전 설정·외부 시스템 연동**을 Unreal Engine 5.8 시뮬레이션에서 정량 검증하는 테스트베드입니다. 관제 로직은 엔진 객체와 분리된 결정론 C++ 계층이라, 화면 실행과 헤드리스 배치 실험이 같은 코드로 같은 결과를 냅니다.
 
 ![control panel, 8 robots, sim x8](docs/media/amr_panel.gif)
