@@ -4,6 +4,7 @@ import json
 import pytest
 
 from amr_fleet_twin.experiments import ExperimentError, load_experiment, parse_experiment, report, summarize
+from amr_fleet_twin.experiments.analysis import node_wait_maps, node_wait_table
 from amr_fleet_twin.experiments.runner import git_state, split_batches
 from amr_fleet_twin.experiments.spec import get_dotted, run_id, set_dotted
 from amr_fleet_twin.paths import REPO_ROOT
@@ -82,6 +83,42 @@ def test_committed_specs_expand():
     runs = experiment.runs()
     assert len(runs) == 5 * 2 * 3
     assert all(r.scenario["format"] == "amrtwin-scenario" and r.scenario["layout"] == "layouts/w1_base.json" for r in runs)
+    e2 = load_experiment(REPO_ROOT / "experiments" / "e2.json").runs()
+    assert {r.scenario["layout"] for r in e2} == {"layouts/w1_base.json", "layouts/w1_loop.json"}
+    assert all((REPO_ROOT / r.scenario["layout"]).is_file() and r.scenario["traffic"]["enabled"] for r in e2)
+
+
+def test_node_wait_map_and_figure(tmp_path):
+    """Bottleneck map: seed mean of node_wait_s scaled to s per measured hour, table and figure per condition."""
+    spec = {**SPEC, "matrix": {"layout": ["layouts/w1_base.json", "layouts/w1_loop.json"], "robots": [8]},
+            "heatmap": {"by": "robots", "values": [8]}}
+    experiment = make(spec)
+    (tmp_path / "kpi").mkdir()
+    (tmp_path / "scenarios").mkdir()
+    (tmp_path / "layouts").mkdir()
+    for name in ("w1_base", "w1_loop"):
+        (tmp_path / "layouts" / f"{name}.json").write_bytes((REPO_ROOT / "layouts" / f"{name}.json").read_bytes())
+    manifest_runs = []
+    for run in experiment.runs():
+        wait = {"E5": 100.0 * run.seed, "W0": 50.0} if run.params["layout"].endswith("w1_base.json") else {"A2_5": 30.0}
+        kpi = {"measured_seconds": 1800, "node_wait_s": wait, "orders": {"throughput_per_hour": 1.0}}
+        (tmp_path / "kpi" / f"{run.run_id}.json").write_text(json.dumps(kpi), encoding="utf-8")
+        (tmp_path / "scenarios" / f"{run.run_id}.json").write_text(json.dumps(run.scenario), encoding="utf-8")
+        manifest_runs.append({"run_id": run.run_id, "params": run.params, "seed": run.seed, "status": "ok",
+                              "kpi": f"kpi/{run.run_id}.json", "scenario": f"scenarios/{run.run_id}.json"})
+    manifest = {"experiment": experiment.raw, "base_scenario": "scenarios/base.json", "runs": manifest_runs,
+                "engine": {}, "git": {}, "inputs": {}, "batches": [{}], "wall_s": 1.0}
+    maps = {m.params["layout"]: m for m in node_wait_maps(manifest, tmp_path)}
+    base = maps["layouts/w1_base.json"]
+    assert base.seeds == 3
+    assert base.wait_per_hour["E5"] == pytest.approx(400.0)  # mean(100, 200, 300) s per 1800 s -> per hour
+    assert base.top(1) == [("E5", pytest.approx(400.0))] and base.total == pytest.approx(500.0)
+    assert "| 8 | w1_loop | 60 | A2_5 60 |" in node_wait_table(list(maps.values()), "robots", [8])
+
+    (tmp_path / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    outputs = report(tmp_path, tmp_path)
+    assert outputs["node_wait"].is_file()
+    assert "| 8 | w1_base | 500 | E5 400, W0 100 |" in outputs["md"].read_text(encoding="utf-8")
 
 
 def test_git_state_outside_a_repository(tmp_path):

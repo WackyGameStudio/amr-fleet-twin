@@ -1,0 +1,17 @@
+{
+  "format": "amrtwin-experiment",
+  "format_version": 1,
+  "id": "e2",
+  "title": "E2 bottleneck: base layout vs alternating one-way rack aisles",
+  "question": "Where do robots queue on w1_base, and does making the rack aisles one-way (w1_loop) move the throughput ceiling?",
+  "base": "scenarios/base_w1.json",
+  "overrides": { "duration_s": 3600, "warmup_s": 300, "traffic.enabled": true },
+  "matrix": {
+    "layout": ["layouts/w1_base.json", "layouts/w1_loop.json"],
+    "robots": [4, 8, 12, 16]
+  },
+  "seeds": [1, 2, 3],
+  "table": ["throughput", "per_robot", "cycle_s", "productive", "wait_fraction", "deadlocks", "protective_h", "collisions"],
+  "plot": { "x": "robots", "series": "layout", "metrics": ["throughput", "wait_fraction"] },
+  "heatmap": { "by": "robots", "values": [8, 16] }
+}

@@ -1,0 +1,422 @@
+{
+  "format": "amrtwin-experiment-manifest",
+  "format_version": 1,
+  "experiment": {
+    "format": "amrtwin-experiment",
+    "format_version": 1,
+    "id": "e2",
+    "title": "E2 bottleneck: base layout vs alternating one-way rack aisles",
+    "question": "Where do robots queue on w1_base, and does making the rack aisles one-way (w1_loop) move the throughput ceiling?",
+    "base": "scenarios/base_w1.json",
+    "overrides": {
+      "duration_s": 3600,
+      "warmup_s": 300,
+      "traffic.enabled": true
+    },
+    "matrix": {
+      "layout": [
+        "layouts/w1_base.json",
+        "layouts/w1_loop.json"
+      ],
+      "robots": [
+        4,
+        8,
+        12,
+        16
+      ]
+    },
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "table": [
+      "throughput",
+      "per_robot",
+      "cycle_s",
+      "productive",
+      "wait_fraction",
+      "deadlocks",
+      "protective_h",
+      "collisions"
+    ],
+    "plot": {
+      "x": "robots",
+      "series": "layout",
+      "metrics": [
+        "throughput",
+        "wait_fraction"
+      ]
+    },
+    "heatmap": {
+      "by": "robots",
+      "values": [
+        8,
+        16
+      ]
+    }
+  },
+  "spec": "experiments/e2.json",
+  "spec_sha256": "32ff19fc5d2c2bc95c58b7d2db8afd721409123cfc95e36fd836865c42a568a1",
+  "base_scenario": "scenarios/base_w1.json",
+  "base_scenario_sha256": "321025d5c38dbb7664ea4b56a8398212e489c84103982f3b1026f7a2ddfca86b",
+  "tag": "20261127",
+  "created_utc": "2026-11-27T04:00:10+00:00",
+  "git": {
+    "amr-fleet-twin": {
+      "commit": "36bf2f9b545551b7a663828836906a449df7a9d0",
+      "dirty": true
+    },
+    "twin-core": {
+      "commit": "f5d9b141f7de024cc02fbca097f8ddf4af543dff",
+      "dirty": false
+    }
+  },
+  "engine": {
+    "version": "5.8.4",
+    "commandlet": "TwinFleetSim"
+  },
+  "inputs": {
+    "layouts/w1_base.json": "79b18b9ec81258b5d0c986bf52ee11b8a3ec98e547d1dc11a053882d6cb514aa",
+    "layouts/w1_loop.json": "160a354defa0e29c06cf72c3aae5d28ac0911e57050d5f5a082e65019a928278",
+    "robots/amr_small.json": "acd94e2a48bff5c5dc748ed0c8d76e68b5a5d0bf4a68f92fee5ba94c4e7eddd3"
+  },
+  "runs": [
+    {
+      "run_id": "layout-layouts_w1_base__robots-12__seed-1",
+      "params": {
+        "layout": "layouts/w1_base.json",
+        "robots": 12
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_base__robots-12__seed-1.json",
+      "scenario_sha256": "ddfffc6e20040b13c47798ee247b989db07ad7d0c3471d14eda359050b2b68fb",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_base__robots-12__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_base__robots-12__seed-2",
+      "params": {
+        "layout": "layouts/w1_base.json",
+        "robots": 12
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_base__robots-12__seed-2.json",
+      "scenario_sha256": "a60a97345ba60eadbf2c8d2c745e47916e82040e6c72a3da9df63b6c112a07eb",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_base__robots-12__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_base__robots-12__seed-3",
+      "params": {
+        "layout": "layouts/w1_base.json",
+        "robots": 12
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_base__robots-12__seed-3.json",
+      "scenario_sha256": "1c865981b9bcdf746c7440c62a322f52d4711b99a0029064eaea8fc286f19402",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_base__robots-12__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_base__robots-16__seed-1",
+      "params": {
+        "layout": "layouts/w1_base.json",
+        "robots": 16
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_base__robots-16__seed-1.json",
+      "scenario_sha256": "731a1f0044a9d368a4e47d1f0ea081467f4031628965aa95127e939bd1481524",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_base__robots-16__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_base__robots-16__seed-2",
+      "params": {
+        "layout": "layouts/w1_base.json",
+        "robots": 16
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_base__robots-16__seed-2.json",
+      "scenario_sha256": "3ff19231f8f57533985e63fab30f568d8c689f2a3239e9999b53efe9a0efc632",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_base__robots-16__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_base__robots-16__seed-3",
+      "params": {
+        "layout": "layouts/w1_base.json",
+        "robots": 16
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_base__robots-16__seed-3.json",
+      "scenario_sha256": "695df8ca31c5412783e5b6d9908051076eb2a3480a651c1b0b638726cac4fca3",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_base__robots-16__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_base__robots-4__seed-1",
+      "params": {
+        "layout": "layouts/w1_base.json",
+        "robots": 4
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_base__robots-4__seed-1.json",
+      "scenario_sha256": "454aad45267588098c24119e318a1a407792efc6c4464e750cfcaf195acb21e0",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_base__robots-4__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_base__robots-4__seed-2",
+      "params": {
+        "layout": "layouts/w1_base.json",
+        "robots": 4
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_base__robots-4__seed-2.json",
+      "scenario_sha256": "f084ddc9cce489063e42a093db8d876eba21fab2713acc0cbec9aa6e67c6e8bb",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_base__robots-4__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_base__robots-4__seed-3",
+      "params": {
+        "layout": "layouts/w1_base.json",
+        "robots": 4
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_base__robots-4__seed-3.json",
+      "scenario_sha256": "74049bc18e64797a63bb0cc94c866cc2c3498cbdbc33dba0a836df62af66a92e",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_base__robots-4__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_base__robots-8__seed-1",
+      "params": {
+        "layout": "layouts/w1_base.json",
+        "robots": 8
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_base__robots-8__seed-1.json",
+      "scenario_sha256": "3e27460ab205bce5ba5ccb94eac1a1948e3706b8af09e3715abe42b1b9ecdbe1",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_base__robots-8__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_base__robots-8__seed-2",
+      "params": {
+        "layout": "layouts/w1_base.json",
+        "robots": 8
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_base__robots-8__seed-2.json",
+      "scenario_sha256": "68c0e5dc299ab1234fe14559c44640a772591778fa347952b8e998fe75bb70d8",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_base__robots-8__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_base__robots-8__seed-3",
+      "params": {
+        "layout": "layouts/w1_base.json",
+        "robots": 8
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_base__robots-8__seed-3.json",
+      "scenario_sha256": "7ab2a46d18c52be163b48f98881fec36804ec5ecac55a400702e2f66e7702f78",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_base__robots-8__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_loop__robots-12__seed-1",
+      "params": {
+        "layout": "layouts/w1_loop.json",
+        "robots": 12
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_loop__robots-12__seed-1.json",
+      "scenario_sha256": "f085c88e0a9fd7eca269735decd3c5debe1f1ff7a9aa37ae6049b9d9bc4b64d9",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_loop__robots-12__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_loop__robots-12__seed-2",
+      "params": {
+        "layout": "layouts/w1_loop.json",
+        "robots": 12
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_loop__robots-12__seed-2.json",
+      "scenario_sha256": "e5a6ca89a881cf230aae0fbc663b7ffc849fee1e8df0a21b3084e8080d358162",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_loop__robots-12__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_loop__robots-12__seed-3",
+      "params": {
+        "layout": "layouts/w1_loop.json",
+        "robots": 12
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_loop__robots-12__seed-3.json",
+      "scenario_sha256": "0ccee3ad594c40a154d4dcc4fda20db0d70a148f07c3daba1d387dd0d67d16e0",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_loop__robots-12__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_loop__robots-16__seed-1",
+      "params": {
+        "layout": "layouts/w1_loop.json",
+        "robots": 16
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_loop__robots-16__seed-1.json",
+      "scenario_sha256": "a73f757b57bd76494532acd61f8d684fcd95ed0b9da98043a53dae9f1df46fa1",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_loop__robots-16__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_loop__robots-16__seed-2",
+      "params": {
+        "layout": "layouts/w1_loop.json",
+        "robots": 16
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_loop__robots-16__seed-2.json",
+      "scenario_sha256": "64ed8b4c39f18e404aeb7a6f480f8a348076d89f7159c9b9cd5da67d5b51dca6",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_loop__robots-16__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_loop__robots-16__seed-3",
+      "params": {
+        "layout": "layouts/w1_loop.json",
+        "robots": 16
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_loop__robots-16__seed-3.json",
+      "scenario_sha256": "d21c122eede0adf5636956bed357917c9582bfc645f15f2760d6ead07c8b9d6d",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_loop__robots-16__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_loop__robots-4__seed-1",
+      "params": {
+        "layout": "layouts/w1_loop.json",
+        "robots": 4
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_loop__robots-4__seed-1.json",
+      "scenario_sha256": "ab2f35d2fe8e9aa8b57160044d2ace5c6449ef0660b6b1913e826c828581d559",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_loop__robots-4__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_loop__robots-4__seed-2",
+      "params": {
+        "layout": "layouts/w1_loop.json",
+        "robots": 4
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_loop__robots-4__seed-2.json",
+      "scenario_sha256": "b02e68f1928d4b80701611bb4c58413ee1e2caa8fb459094a43fbedf2b957e8b",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_loop__robots-4__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_loop__robots-4__seed-3",
+      "params": {
+        "layout": "layouts/w1_loop.json",
+        "robots": 4
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_loop__robots-4__seed-3.json",
+      "scenario_sha256": "59aefe0aea9644e097b04c8beb0bc3821fee02a3e49d51eb31fec6df84153be6",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_loop__robots-4__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_loop__robots-8__seed-1",
+      "params": {
+        "layout": "layouts/w1_loop.json",
+        "robots": 8
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_loop__robots-8__seed-1.json",
+      "scenario_sha256": "59958a81a28a99f204a7ff00fe6e0cb61dee51d066086504b05f1d88e050aa8b",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_loop__robots-8__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_loop__robots-8__seed-2",
+      "params": {
+        "layout": "layouts/w1_loop.json",
+        "robots": 8
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_loop__robots-8__seed-2.json",
+      "scenario_sha256": "953f268195c8e55374d7aaf05097be992822e857ddcb3d8134f06f07fefa7c5f",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_loop__robots-8__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "layout-layouts_w1_loop__robots-8__seed-3",
+      "params": {
+        "layout": "layouts/w1_loop.json",
+        "robots": 8
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e2/20261127/scenarios/layout-layouts_w1_loop__robots-8__seed-3.json",
+      "scenario_sha256": "b40f38003bd722c2d3c2350b3609a219b1e8e6f2594a7c56c363faa2821857d7",
+      "kpi": "results/e2/20261127/kpi/layout-layouts_w1_loop__robots-8__seed-3.json",
+      "status": "ok"
+    }
+  ],
+  "batches": [
+    {
+      "worker": 0,
+      "runs": 8,
+      "exit_code": 0,
+      "wall_s": 81.4,
+      "log": "results/e2/20261127/logs/worker0.log"
+    },
+    {
+      "worker": 1,
+      "runs": 8,
+      "exit_code": 0,
+      "wall_s": 81.4,
+      "log": "results/e2/20261127/logs/worker1.log"
+    },
+    {
+      "worker": 2,
+      "runs": 8,
+      "exit_code": 0,
+      "wall_s": 81.4,
+      "log": "results/e2/20261127/logs/worker2.log"
+    }
+  ],
+  "wall_s": 82.1
+}

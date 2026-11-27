@@ -68,7 +68,7 @@ UnrealEditor-Cmd.exe <경로>/AmrFleetTwin.uproject -run=TwinFleetSim -Layout=w1
 
 ## 예비 스윕 (시드 1회)
 
-> E1 1차(시드 3개, 교통 제어 off 포함)는 [experiments.md](experiments.md)에 있습니다. 아래는 안전 필드 추가 전, 레이아웃 비교를 위한 사전 확인입니다.
+> E1 1차(시드 3개, 교통 제어 off 포함)와 레이아웃 비교 본 실험 E2(시드 3개, 안전 필드 포함, 병목 지도)는 [experiments.md](experiments.md)에 있습니다. 아래는 안전 필드 추가 전의 사전 확인입니다.
 
 E1 본 실험의 사전 확인입니다. 조건: 포화 수요(대기 주문 = 대수), 3,600 s 중 앞 300 s 제외, 교통 제어 on. 한 번 실행에 헤드리스 0.01~0.3 s.
 

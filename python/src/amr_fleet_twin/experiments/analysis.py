@@ -44,6 +44,8 @@ PLOT_LABELS = {
     "worker_stops_h": "stops caused by workers / h",
     "worker_contacts": "worker contacts per run",
     "warning": "slowed time fraction",
+    "wait_fraction": "traffic wait fraction",
+    "deadlocks": "deadlocks per run",
 }
 
 
@@ -114,6 +116,8 @@ def summarize(manifest: dict, root: Path = REPO_ROOT) -> list[Condition]:
 def _param_text(value: Any) -> str:
     if isinstance(value, bool):
         return "on" if value else "off"
+    if isinstance(value, str) and value.endswith(".json"):
+        return Path(value).stem  # layouts/w1_loop.json -> w1_loop
     return str(value)
 
 
@@ -222,8 +226,151 @@ def report(result_dir: Path, root: Path = REPO_ROOT) -> dict[str, Path]:
                 outputs[metric] = path
                 lines.append(f"![{metric}]({path.name})")
         lines.append("")
+    heat_cfg = exp.get("heatmap")
+    if heat_cfg:
+        maps = node_wait_maps(manifest, root)
+        path = result_dir / "node_wait.png"
+        if heatmap_figure(maps, heat_cfg["by"], heat_cfg["values"], path, root):
+            outputs["node_wait"] = path
+            lines += [
+                "## 노드별 대기 (병목)",
+                "",
+                "교통 대기 또는 보호 정지로 로봇이 서 있던 시간을, 그 로봇이 있던 노드에 쌓은 값입니다 (측정 구간 기준, 시간당 로봇·초, 시드 평균).",
+                "",
+                node_wait_table(maps, heat_cfg["by"], heat_cfg["values"]).rstrip(),
+                "",
+                f"![node_wait]({path.name})",
+                "",
+            ]
     outputs["md"].write_text("\n".join(lines), encoding="utf-8", newline="\n")
     return outputs
+
+
+# --------------------------------------------------------------------------- bottleneck map
+@dataclass
+class NodeWaitMap:
+    params: dict[str, Any]
+    layout_path: str
+    wait_per_hour: dict[str, float]  # node id -> robot-seconds waiting per measured hour, mean over seeds
+    seeds: int
+
+    @property
+    def total(self) -> float:
+        return sum(self.wait_per_hour.values())
+
+    def top(self, n: int) -> list[tuple[str, float]]:
+        return sorted(self.wait_per_hour.items(), key=lambda item: -item[1])[:n]
+
+
+def node_wait_maps(manifest: dict, root: Path = REPO_ROOT) -> list[NodeWaitMap]:
+    """Per condition: KPI `node_wait_s` (traffic hold or protective stop, measured window) as s per hour, seed mean."""
+    matrix_keys = list(manifest["experiment"].get("matrix", {}))
+    groups: dict[tuple, list[dict]] = {}
+    for run in manifest["runs"]:
+        if run.get("status") != "ok":
+            continue
+        groups.setdefault(tuple(run["params"].get(k) for k in matrix_keys), []).append(run)
+    maps = []
+    for key, runs in groups.items():
+        totals: dict[str, float] = {}
+        for run in runs:
+            kpi = json.loads((root / run["kpi"]).read_text(encoding="utf-8"))
+            scale = 3600.0 / max(float(kpi.get("measured_seconds", 3600)), 1.0)
+            for node, seconds in kpi.get("node_wait_s", {}).items():
+                totals[node] = totals.get(node, 0.0) + float(seconds) * scale
+        scenario = json.loads((root / runs[0]["scenario"]).read_text(encoding="utf-8"))
+        maps.append(NodeWaitMap(dict(zip(matrix_keys, key)), scenario["layout"],
+                                {node: total / len(runs) for node, total in totals.items()}, len(runs)))
+    return maps
+
+
+def _select(maps: list[NodeWaitMap], by: str, value: Any) -> list[NodeWaitMap]:
+    return [m for m in maps if m.params.get(by) == value]
+
+
+def _others(m: NodeWaitMap, by: str) -> str:
+    return ", ".join(_param_text(v) for k, v in m.params.items() if k != by)
+
+
+def node_wait_table(maps: list[NodeWaitMap], by: str, values: list[Any], top: int = 4) -> str:
+    lines = [f"| {by} | 조건 | 합계 s/h | 대기 상위 노드 (s/h) |", "| ---: | :--- | ---: | :--- |"]
+    for value in values:
+        for m in _select(maps, by, value):
+            nodes = ", ".join(f"{node} {seconds:.0f}" for node, seconds in m.top(top))
+            lines.append(f"| {_param_text(value)} | {_others(m, by)} | {m.total:.0f} | {nodes} |")
+    return "\n".join(lines) + "\n"
+
+
+def heatmap_figure(maps: list[NodeWaitMap], by: str, values: list[Any], path: Path, root: Path = REPO_ROOT,
+                   px_per_m: float = 24.0, margin_m: float = 1.0) -> Path | None:
+    """Grid of layout top views (rows: `by` values, columns: the other conditions), node circles sized and
+    coloured by waiting time, one colour scale for the whole figure."""
+    rows = [_select(maps, by, v) for v in values]
+    rows = [r for r in rows if r]
+    if not rows:
+        return None
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import Normalize
+    from PIL import Image
+
+    from ..layout.preview import render
+    from ..layout.schema import load_layout
+
+    layouts = {m.layout_path: load_layout(root / m.layout_path, validate=False) for r in rows for m in r}
+    vmax = max(max(m.wait_per_hour.values(), default=0.0) for r in rows for m in r) or 1.0
+    norm = Normalize(0.0, vmax)
+    cmap = plt.get_cmap("YlOrRd")
+    ncols = max(len(r) for r in rows)
+    sample = next(iter(layouts.values())).bounds
+    aspect = (sample.sy + 2 * margin_m) / (sample.sx + 2 * margin_m)
+    fig, axes = plt.subplots(len(rows), ncols, figsize=(5.4 * ncols + 1.2, 5.4 * aspect * len(rows) + 0.7), dpi=150,
+                             squeeze=False, layout="constrained")
+    for i, row in enumerate(rows):
+        for j in range(ncols):
+            ax = axes[i][j]
+            ax.axis("off")
+            if j >= len(row):
+                continue
+            m = row[j]
+            layout = layouts[m.layout_path]
+            b = layout.bounds
+            base = render(layout, px_per_m, margin_m).convert("RGB")
+            # Fade the layout so the heat marks stand out.
+            base = Image.blend(base, Image.new("RGB", base.size, (255, 255, 255)), 0.55)
+            ax.imshow(base)
+
+            def px(x: float, y: float) -> tuple[float, float]:
+                return (x - b.xmin + margin_m) * px_per_m, (b.ymax + margin_m - y) * px_per_m
+
+            xs, ys, cs, ss = [], [], [], []
+            for node_id, node in layout.nodes.items():
+                seconds = m.wait_per_hour.get(node_id, 0.0)
+                if seconds <= 0.0:
+                    continue
+                x, y = px(node.x, node.y)
+                xs.append(x)
+                ys.append(y)
+                cs.append(seconds)
+                ss.append(12 + 380 * seconds / vmax)
+            ax.scatter(xs, ys, s=ss, c=cs, cmap=cmap, norm=norm, edgecolors="black", linewidths=0.4, alpha=0.9, zorder=3)
+            ranked = [(n, s) for n, s in m.top(3) if s > 0.0 and n in layout.nodes]
+            for rank, (node_id, _) in enumerate(ranked, 1):
+                node = layout.nodes[node_id]
+                ax.annotate(str(rank), px(node.x, node.y), xytext=(0, 0), textcoords="offset points", fontsize=7,
+                            fontweight="bold", ha="center", va="center", color="white", zorder=4)
+            legend = "\n".join(f"{rank}. {node_id}  {seconds:.0f} s/h" for rank, (node_id, seconds) in enumerate(ranked, 1))
+            ax.text(0.985, 0.975, legend, transform=ax.transAxes, fontsize=7.5, va="top", ha="right", family="monospace",
+                    bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="0.6", alpha=0.92), zorder=5)
+            ax.set_title(f"{_others(m, by)}, {by.split('.')[0]} {_param_text(m.params.get(by))}: total {m.total:,.0f} s/h", fontsize=10)
+    fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), ax=axes, shrink=0.8, pad=0.02,
+                 label="robot-seconds waiting per hour\n(traffic hold or protective stop)")
+    fig.suptitle("Where robots wait: per-node waiting time, mean over seeds", fontsize=12)
+    fig.savefig(path, bbox_inches="tight")
+    plt.close(fig)
+    return path
 
 
 def _short(state: dict | None) -> str:

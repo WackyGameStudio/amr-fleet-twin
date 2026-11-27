@@ -1,0 +1,187 @@
+{
+	"format": "amrtwin-kpi",
+	"format_version": 1,
+	"scenario": "e2__layout-layouts_w1_loop__robots-8__seed-3",
+	"layout": "w1_loop",
+	"robot": "amr_small",
+	"robots": 8,
+	"traffic": "on",
+	"lookahead_nodes": 2,
+	"seed": 3,
+	"saturate_queue": 8,
+	"sim_seconds": 3600,
+	"warmup_seconds": 300,
+	"measured_seconds": 3300,
+	"orders":
+	{
+		"created": 162,
+		"done": 135,
+		"failed": 0,
+		"queued_at_end": 8,
+		"throughput_per_hour": 147.27000000000001,
+		"throughput_per_robot_hour": 18.41,
+		"mean_cycle_s": 193.34999999999999,
+		"mean_queue_s": 192.53
+	},
+	"traffic_control":
+	{
+		"wait_s": 4597.3000000000002,
+		"wait_s_per_hour": 5015.3000000000002,
+		"wait_fraction": 0.1741,
+		"deadlocks": 0,
+		"deadlock_replans": 0,
+		"deadlock_evacuations": 0,
+		"deadlocks_unresolved": 0,
+		"stalls": 0,
+		"nudges": 0,
+		"collisions": 0
+	},
+	"utilization": 1,
+	"productive_fraction": 0.82589999999999997,
+	"safety":
+	{
+		"mode": "speed_linked",
+		"protective_stops": 0,
+		"protective_stops_per_hour": 0,
+		"protective_s": 0,
+		"warning_fraction": 0.00069999999999999999,
+		"interventions": 0,
+		"interventions_per_hour": 0,
+		"recover_s": 0,
+		"min_center_distance_m": 2.274
+	},
+	"workers":
+	{
+		"count": 0,
+		"protective_stops": 0,
+		"protective_stops_per_hour": 0,
+		"contacts": 0,
+		"close_calls": 0,
+		"close_calls_per_hour": 0,
+		"min_gap_m": -1
+	},
+	"driven_m": 16543.299999999999,
+	"per_robot": [
+		{
+			"name": "AMR-01",
+			"orders_done": 21,
+			"driven_m": 2249.5999999999999,
+			"wait_s": 550.70000000000005,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-02",
+			"orders_done": 18,
+			"driven_m": 2193.0999999999999,
+			"wait_s": 691.60000000000002,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-03",
+			"orders_done": 18,
+			"driven_m": 2304.5999999999999,
+			"wait_s": 573.10000000000002,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-04",
+			"orders_done": 17,
+			"driven_m": 2191.9000000000001,
+			"wait_s": 715.29999999999995,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-05",
+			"orders_done": 17,
+			"driven_m": 2266.5,
+			"wait_s": 658.39999999999998,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-06",
+			"orders_done": 19,
+			"driven_m": 2202.5999999999999,
+			"wait_s": 676.89999999999998,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-07",
+			"orders_done": 17,
+			"driven_m": 2386.1999999999998,
+			"wait_s": 516.60000000000002,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 0,
+			"interventions": 0
+		},
+		{
+			"name": "AMR-08",
+			"orders_done": 19,
+			"driven_m": 2291.9000000000001,
+			"wait_s": 564.20000000000005,
+			"busy_s": 3600,
+			"deadlocks": 0,
+			"protective_stops": 0,
+			"interventions": 0
+		}
+	],
+	"node_wait_s":
+	{
+		"W1": 1.3999999999999999,
+		"W2": 22.899999999999999,
+		"W4": 15.699999999999999,
+		"W5": 0.29999999999999999,
+		"W6": 22.100000000000001,
+		"W7": 5,
+		"W8": 45.600000000000001,
+		"E0": 59.5,
+		"E1": 499.19999999999999,
+		"E2": 179.90000000000001,
+		"E3": 672.29999999999995,
+		"E4": 468,
+		"E5": 593.89999999999998,
+		"E6": 69.799999999999997,
+		"E7": 215.5,
+		"E8": 44.799999999999997,
+		"C_NW": 167.30000000000001,
+		"C_SE": 221.19999999999999,
+		"NP0": 48.799999999999997,
+		"SP0": 78.900000000000006,
+		"A0_4": 34.700000000000003,
+		"A0_5": 328.69999999999999,
+		"A1_0": 8.1999999999999993,
+		"A1_1": 10.300000000000001,
+		"A1_4": 4.9000000000000004,
+		"A1_5": 0.10000000000000001,
+		"A2_0": 8,
+		"A2_1": 3.1000000000000001,
+		"A2_2": 10.199999999999999,
+		"A2_3": 51.200000000000003,
+		"A2_4": 188.19999999999999,
+		"A2_5": 452.60000000000002,
+		"A3_0": 5.2999999999999998,
+		"S0": 26.800000000000001,
+		"S1": 3.7999999999999998,
+		"S2": 25.800000000000001,
+		"S3": 3.5
+	},
+	"trajectory_hash": "5869f33198c01069"
+}

@@ -9,6 +9,7 @@ AMR을 현장에 투입하기 전에 **창고 레이아웃·로봇 대수·교�
 | 항목 | 결과 | 상세 |
 | :--- | :--- | :--- |
 | 대수 산정 (E1) | 교통 제어 on: **8대에서 157.8 ± 4.1 주문/h로 최대**, 그 이상은 감소. off: 약 78 주문/h에서 정체·수동 개입 급증 | [experiments.md](docs/experiments.md) |
+| 병목·레이아웃 개선 (E2) | 병목은 양방향 랙 통로 입구. 통로를 교대 일방통행으로 바꾸면 **12대 이상에서 처리량 +21~44%**, 정점 157.8 → 189.5 주문/h, 교착 0. 4대에서는 −19% (돌아가는 거리) | [experiments.md](docs/experiments.md#e2-병목과-레이아웃-개선) |
 | 안전-생산성 (E3) | 작업자 3~6명 → 처리량 −14~21%. 안전 필드가 작업자 접촉을 55~75% 줄임 | [safety.md](docs/safety.md) |
 | 외부 연동 | 모의 WMS → MQTT → 트윈: 주문 **12/12 완료**, 잘못된 주문 거절, 재전송 시 중복 0, ACK 왕복 **p50 4.0 ms** | [integration.md](docs/integration.md) |
 | 규모·성능 (P1) | 100대·배속 x8에서 프레임 5.5~6.4 ms. Unreal Insights로 찾은 UI 병목을 캐싱 → **게임 스레드 −30~40%** | [performance.md](docs/performance.md) |
@@ -83,7 +84,8 @@ docs/                  설계·실험 문서
   - 종단 시험 (주문 12건, x4): 12/12 완료, 잘못된 노드 거절, 같은 id 재전송 시 중복 주문 없음, ACK 왕복 p50 4.0 ms / p95 5.2 ms
 - **규모·성능 P1** ([docs/performance.md](docs/performance.md)): 대형 창고 `w2_large`(80 × 50 m)에서 25/50/100대 × x1/x8 프레임·스레드 시간. Insights 분석 → 관제 패널 `UInvalidationBox` 캐싱 → Slate 프리패스·페인트 −87%, 게임 스레드 −30~40%. 프레임은 렌더·GPU 상한이라 FPS 변화는 잡음 수준
   - 실행: `cd python && uv run python tools/perf_p1.py --ue-root <엔진 폴더> --label after` (`-AmrPerf`, `-trace=cpu,frame`)
-- 다음 단계: 모의 PLC 핸드셰이크, E2 병목 개선, 렌더 스레드(로봇 ISM화)
+- **E2 병목·레이아웃 개선** ([docs/experiments.md](docs/experiments.md#e2-병목과-레이아웃-개선)): 노드별 대기 지도로 `w1_base`의 병목(양방향 랙 통로 입구)을 찾고, 교대 일방통행 `w1_loop`와 비교. 12대 이상에서 처리량 +21~44%, 교착 0. 새 병목은 동쪽 레인 합류점
+- 다음 단계: 모의 PLC 핸드셰이크, E2 후속(합류점 우선순위), 렌더 스레드(로봇 ISM화)
 
 ### 레이아웃
 
