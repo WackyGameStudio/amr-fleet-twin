@@ -9,6 +9,7 @@
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
 #include "GameFramework/SpectatorPawn.h"
+#include "HAL/FileManager.h"
 #include "HAL/PlatformMisc.h"
 #include "ImageCore.h"
 #include "ImageUtils.h"
@@ -36,8 +37,18 @@ namespace
 		{
 		case EAmrView::Chase: return TEXT("chase");
 		case EAmrView::Free: return TEXT("free");
+		case EAmrView::Orbit: return TEXT("orbit");
 		default: return TEXT("top");
 		}
+	}
+
+	EAmrView ParseView(const FString& Name)
+	{
+		if (Name == TEXT("chase"))
+		{
+			return EAmrView::Chase;
+		}
+		return Name == TEXT("orbit") ? EAmrView::Orbit : EAmrView::Top;
 	}
 }
 
@@ -65,23 +76,71 @@ void AAmrFleetGameMode::StartPlay()
 		Perf.Reset();
 	}
 
+	const TCHAR* Cmd = FCommandLine::Get();
 	FString Shots;
-	if (FParse::Value(FCommandLine::Get(), TEXT("AmrShots="), Shots, false))
+	const bool bShots = FParse::Value(Cmd, TEXT("AmrShots="), Shots, false);
+	FParse::Value(Cmd, TEXT("AmrRecord="), RecordSeconds);
+	if (!bShots && RecordSeconds <= 0.0)
 	{
-		TArray<FString> Names;
-		Shots.ParseIntoArray(Names, TEXT(","));
-		for (const FString& Name : Names)
-		{
-			ShotViews.Add(Name == TEXT("chase") ? EAmrView::Chase : EAmrView::Top);
-		}
-		ShotDir = FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("Screenshots"), TEXT("Amr"));
-		FParse::Value(FCommandLine::Get(), TEXT("AmrShotDir="), ShotDir);
-		FParse::Value(FCommandLine::Get(), TEXT("AmrShotDelay="), ShotDelay);
-		bShotUI = FParse::Param(FCommandLine::Get(), TEXT("AmrShotUI"));
-		ShotDir = FPaths::ConvertRelativePathToFull(ShotDir);
-		ScreenshotHandle = UGameViewportClient::OnScreenshotCaptured().AddUObject(this, &AAmrFleetGameMode::HandleScreenshot);
-		UE_LOG(LogAmrFleetTwin, Log, TEXT("Capturing %d view(s) to %s after %.1f s"), ShotViews.Num(), *ShotDir, ShotDelay);
+		return;
 	}
+	ShotDir = FPaths::Combine(FPaths::ProjectSavedDir(), RecordSeconds > 0.0 ? TEXT("Recordings") : TEXT("Screenshots"), TEXT("Amr"));
+	FParse::Value(Cmd, TEXT("AmrShotDir="), ShotDir);
+	FParse::Value(Cmd, TEXT("AmrShotDelay="), ShotDelay);
+	bShotUI = FParse::Param(Cmd, TEXT("AmrShotUI"));
+	ShotDir = FPaths::ConvertRelativePathToFull(ShotDir);
+	ScreenshotHandle = UGameViewportClient::OnScreenshotCaptured().AddUObject(this, &AAmrFleetGameMode::HandleScreenshot);
+
+	if (RecordSeconds > 0.0)
+	{
+		FParse::Value(Cmd, TEXT("AmrRecordFps="), RecordFps);
+		RecordFps = FMath::Clamp(RecordFps, 1, 120);
+		FString ViewArg;
+		if (FParse::Value(Cmd, TEXT("AmrRecordView="), ViewArg))
+		{
+			RecordView = ParseView(ViewArg);
+		}
+		FParse::Value(Cmd, TEXT("AmrRecordTimeScale="), RecordTimeScale);
+		FParse::Value(Cmd, TEXT("AmrOrbitDegPerSec="), OrbitDegPerSec);
+		FParse::Value(Cmd, TEXT("AmrOrbitStart="), OrbitStartDeg);
+		FParse::Value(Cmd, TEXT("AmrOrbitPitch="), OrbitPitchDeg);
+		FParse::Value(Cmd, TEXT("AmrOrbitDistance="), OrbitDistance);
+		RecordFrames = FMath::Max(1, FMath::RoundToInt(RecordSeconds * RecordFps));
+		// Every rendered frame advances the fleet by exactly (1 / fps) * time scale, so the sequence plays back at the
+		// chosen speed however slowly the frames are rendered and written.
+		double Warmup = 0.0;
+		FParse::Value(Cmd, TEXT("AmrRecordWarmup="), Warmup);
+		if (UTwinFleetSubsystem* FleetSystem = Fleet())
+		{
+			FleetSystem->FixedTickSeconds = 1.0 / RecordFps;
+			if (Warmup > 0.0)
+			{
+				FleetSystem->Advance(Warmup);
+			}
+		}
+		// Old frames of an earlier recording in the same folder would be mixed into the sequence.
+		TArray<FString> OldFrames;
+		IFileManager::Get().FindFiles(OldFrames, *FPaths::Combine(ShotDir, TEXT("frame_*.png")), true, false);
+		for (const FString& Name : OldFrames)
+		{
+			IFileManager::Get().Delete(*FPaths::Combine(ShotDir, Name));
+		}
+		if (bShots)
+		{
+			UE_LOG(LogAmrFleetTwin, Warning, TEXT("-AmrRecord given: -AmrShots ignored"));
+		}
+		UE_LOG(LogAmrFleetTwin, Log, TEXT("Recording %d frames (%.1f s at %d fps, view %s) to %s after %.1f s"), RecordFrames, RecordSeconds,
+			RecordFps, ViewName(RecordView), *ShotDir, ShotDelay);
+		return;
+	}
+
+	TArray<FString> Names;
+	Shots.ParseIntoArray(Names, TEXT(","));
+	for (const FString& Name : Names)
+	{
+		ShotViews.Add(ParseView(Name));
+	}
+	UE_LOG(LogAmrFleetTwin, Log, TEXT("Capturing %d view(s) to %s after %.1f s"), ShotViews.Num(), *ShotDir, ShotDelay);
 }
 
 void AAmrFleetGameMode::SetupTwin()
@@ -135,8 +194,12 @@ void AAmrFleetGameMode::SetupTwin()
 	// floor is fitted into the free area between them (screen fractions).
 	const TCHAR* Cmd = FCommandLine::Get();
 	FString ShotList;
+	double RecordArg = 0.0;
+	const bool bCapture = FParse::Value(Cmd, TEXT("AmrShots="), ShotList) || FParse::Value(Cmd, TEXT("AmrRecord="), RecordArg);
 	const bool bPanelInView = !FParse::Param(Cmd, TEXT("AmrNoHUD")) && !FParse::Param(Cmd, TEXT("AmrTextHUD"))
-		&& (!FParse::Value(Cmd, TEXT("AmrShots="), ShotList) || FParse::Param(Cmd, TEXT("AmrShotUI")));
+		&& (!bCapture || FParse::Param(Cmd, TEXT("AmrShotUI")));
+	FloorCenter = Layout.Bounds.Center;
+	FloorSize = Layout.Bounds.Size;
 	const double InsetLeft = bPanelInView ? 0.17 : 0.0;
 	const double InsetRight = bPanelInView ? 0.26 : 0.0;
 	const double InsetTop = bPanelInView ? 0.06 : 0.0;
@@ -160,6 +223,9 @@ void AAmrFleetGameMode::SetupTwin()
 	ChaseCamera = GetWorld()->SpawnActor<ACameraActor>(ACameraActor::StaticClass(), FTransform::Identity, Params);
 	ChaseCamera->GetCameraComponent()->SetFieldOfView(70.0f);
 	ChaseCamera->GetCameraComponent()->bConstrainAspectRatio = false;
+	OrbitCamera = GetWorld()->SpawnActor<ACameraActor>(ACameraActor::StaticClass(), FTransform::Identity, Params);
+	OrbitCamera->GetCameraComponent()->SetFieldOfView(62.0f);
+	OrbitCamera->GetCameraComponent()->bConstrainAspectRatio = false;
 	SetView(EAmrView::Top);
 }
 
@@ -179,6 +245,10 @@ void AAmrFleetGameMode::SetView(EAmrView NewView)
 	case EAmrView::Chase:
 		UpdateChaseCamera();
 		PlayerController->SetViewTarget(ChaseCamera);
+		break;
+	case EAmrView::Orbit:
+		UpdateOrbitCamera(0.0);
+		PlayerController->SetViewTarget(OrbitCamera);
 		break;
 	default:
 		PlayerController->SetViewTarget(PlayerController->GetPawn());
@@ -217,6 +287,69 @@ void AAmrFleetGameMode::UpdateChaseCamera()
 	ChaseCamera->SetActorLocationAndRotation(Eye, (Target - Eye).Rotation());
 }
 
+void AAmrFleetGameMode::UpdateOrbitCamera(double Seconds)
+{
+	const UTwinFleetSubsystem* FleetSystem = Fleet();
+	if (!OrbitCamera || !FleetSystem)
+	{
+		return;
+	}
+	// Oblique view looking down at the floor centre, starting south-west of it and turning counter-clockwise.
+	const double Span = FMath::Max(FloorSize.X, FloorSize.Y);
+	const double Angle = FMath::DegreesToRadians(OrbitStartDeg + OrbitDegPerSec * Seconds);
+	const double Pitch = FMath::DegreesToRadians(OrbitPitchDeg);
+	const double Distance = OrbitDistance * Span;
+	const FVector2D Offset(FMath::Cos(Angle), FMath::Sin(Angle));
+	const FVector Eye = FleetSystem->LayoutToWorld(FloorCenter + Offset * (Distance * FMath::Cos(Pitch)), Distance * FMath::Sin(Pitch));
+	const FVector Target = FleetSystem->LayoutToWorld(FloorCenter, 0.0);
+	OrbitCamera->SetActorLocationAndRotation(Eye, (Target - Eye).Rotation());
+}
+
+void AAmrFleetGameMode::TickRecording()
+{
+	if (bShotPending)
+	{
+		return;
+	}
+	if (!bRecording)
+	{
+		if (GetWorld()->GetTimeSeconds() < ShotDelay || (GShaderCompilingManager && GShaderCompilingManager->IsCompiling()))
+		{
+			return;
+		}
+		if (FramesInView == 0)
+		{
+			SetView(RecordView);
+		}
+		if (++FramesInView < SettleFrames)
+		{
+			return;
+		}
+		bRecording = true;
+		RecordFrame = 0;
+		UTwinFleetSubsystem* FleetSystem = Fleet();
+		if (RecordTimeScale >= 0.0 && FleetSystem)
+		{
+			FleetSystem->TimeScale = RecordTimeScale;
+		}
+		UE_LOG(LogAmrFleetTwin, Log, TEXT("Recording started at sim time %.1f s"), FleetSystem ? FleetSystem->GetSim().GetSimTime() : -1.0);
+	}
+	if (RecordFrame >= RecordFrames)
+	{
+		UE_LOG(LogAmrFleetTwin, Log, TEXT("Recording done (%d frames) at sim time %.1f s, exiting"), RecordFrame,
+			Fleet() ? Fleet()->GetSim().GetSimTime() : -1.0);
+		RecordFrames = 0;
+		FPlatformMisc::RequestExit(false, TEXT("AmrRecord"));
+		return;
+	}
+	if (View == EAmrView::Orbit)
+	{
+		UpdateOrbitCamera(static_cast<double>(RecordFrame) / RecordFps);
+	}
+	bShotPending = true;
+	FScreenshotRequest::RequestScreenshot(bShotUI);
+}
+
 void AAmrFleetGameMode::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
@@ -227,6 +360,11 @@ void AAmrFleetGameMode::Tick(float DeltaSeconds)
 	if (View == EAmrView::Chase)
 	{
 		UpdateChaseCamera();
+	}
+	if (RecordFrames > 0)
+	{
+		TickRecording();
+		return;
 	}
 
 	if (ShotViews.Num() == 0 || bShotPending)
@@ -258,7 +396,7 @@ void AAmrFleetGameMode::Tick(float DeltaSeconds)
 
 void AAmrFleetGameMode::HandleScreenshot(int32 Width, int32 Height, const TArray<FColor>& Colors)
 {
-	if (!bShotPending || !ShotViews.IsValidIndex(ShotIndex))
+	if (!bShotPending || (!bRecording && !ShotViews.IsValidIndex(ShotIndex)))
 	{
 		return;
 	}
@@ -266,6 +404,21 @@ void AAmrFleetGameMode::HandleScreenshot(int32 Width, int32 Height, const TArray
 	for (FColor& Color : Opaque)
 	{
 		Color.A = 255;
+	}
+	if (bRecording)
+	{
+		const FString FramePath = FPaths::Combine(ShotDir, FString::Printf(TEXT("frame_%05d.png"), RecordFrame));
+		if (!FImageUtils::SaveImageByExtension(*FramePath, FImageView(Opaque.GetData(), Width, Height)))
+		{
+			UE_LOG(LogAmrFleetTwin, Error, TEXT("Frame %s (%dx%d): FAILED"), *FramePath, Width, Height);
+		}
+		else if (RecordFrame % 150 == 0)
+		{
+			UE_LOG(LogAmrFleetTwin, Log, TEXT("Frame %d / %d (%dx%d)"), RecordFrame, RecordFrames, Width, Height);
+		}
+		++RecordFrame;
+		bShotPending = false;
+		return;
 	}
 	const FString Path = FPaths::Combine(ShotDir, FString::Printf(TEXT("%s.png"), ViewName(ShotViews[ShotIndex])));
 	const bool bSaved = FImageUtils::SaveImageByExtension(*Path, FImageView(Opaque.GetData(), Width, Height));

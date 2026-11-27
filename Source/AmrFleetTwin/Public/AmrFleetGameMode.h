@@ -15,7 +15,9 @@ enum class EAmrView : uint8
 {
 	Top,
 	Chase,
-	Free
+	Free,
+	/** Oblique camera circling the floor (recordings only, not in the C key cycle). */
+	Orbit
 };
 
 /**
@@ -36,7 +38,17 @@ enum class EAmrView : uint8
  *   -AmrShots=top,chase         unattended screenshots in order, then exit
  *   -AmrShotDelay=<seconds>     game time before the first capture (default 3)
  *   -AmrShotDir=<dir>           output folder (default Saved/Screenshots/Amr)
- *   -AmrShotUI                  include the control panel in the screenshots
+ *   -AmrShotUI                  include the control panel in the screenshots (and recordings)
+ *   -AmrRecord=<seconds>        record a PNG frame sequence of this many video seconds after the shot delay, then exit.
+ *                               Each frame advances the fleet by exactly (1 / fps) * time scale, so the frames are evenly
+ *                               spaced in simulation time however long a frame takes to render and write.
+ *   -AmrRecordFps=<fps>         frames per video second (default 30)
+ *   -AmrRecordWarmup=<seconds>  simulated time stepped headless before the first frame (default 0)
+ *   -AmrRecordView=top|chase|orbit   camera while recording (default top)
+ *   -AmrRecordTimeScale=<x>     simulation speed-up from the first recorded frame (default: keep -AmrTimeScale)
+ *   -AmrOrbitDegPerSec=<deg>    orbit camera turn rate per video second (default 4)
+ *   -AmrOrbitStart=<deg> -AmrOrbitPitch=<deg> -AmrOrbitDistance=<x floor span>   orbit camera placement
+ *                               (defaults -115, 55, 1.05)
  *   -AmrPerf=<seconds>          performance run (frame and tick times), see AmrPerfRecorder.h
  */
 UCLASS()
@@ -62,6 +74,8 @@ public:
 private:
 	void SetupTwin();
 	void UpdateChaseCamera();
+	void UpdateOrbitCamera(double Seconds);
+	void TickRecording();
 	void HandleScreenshot(int32 Width, int32 Height, const TArray<FColor>& Colors);
 	UTwinFleetSubsystem* Fleet() const;
 
@@ -74,6 +88,13 @@ private:
 	UPROPERTY()
 	TObjectPtr<ACameraActor> ChaseCamera;
 
+	UPROPERTY()
+	TObjectPtr<ACameraActor> OrbitCamera;
+
+	/** Layout frame: floor centre and size (m), for the orbit camera. */
+	FVector2D FloorCenter = FVector2D::ZeroVector;
+	FVector2D FloorSize = FVector2D(40.0, 28.0);
+
 	EAmrView View = EAmrView::Top;
 	FString SetupError;
 	int32 ChaseRobot = 0;
@@ -85,6 +106,20 @@ private:
 	int32 FramesInView = 0;
 	bool bShotPending = false;
 	bool bShotUI = false;
+
+	// Frame-sequence recording (-AmrRecord)
+	double RecordSeconds = 0.0;
+	int32 RecordFps = 30;
+	EAmrView RecordView = EAmrView::Top;
+	double RecordTimeScale = -1.0;
+	double OrbitDegPerSec = 4.0;
+	double OrbitStartDeg = -115.0;
+	double OrbitPitchDeg = 55.0;
+	double OrbitDistance = 1.05;
+	int32 RecordFrame = 0;
+	int32 RecordFrames = 0;
+	bool bRecording = false;
+
 	FDelegateHandle ScreenshotHandle;
 	TSharedPtr<FAmrPerfRecorder> Perf;
 };

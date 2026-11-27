@@ -47,6 +47,10 @@ uv run python -m amr_fleet_twin.experiments summarize ../results/e1/<태그>    
 
 ![throughput](../results/e1/20261119/throughput.png)
 
+![traffic control off vs on, 12 robots](media/traffic_off_on.gif)
+
+12대, 같은 시드, 시뮬레이션 x8. 왼쪽(교통 제어 off)은 로봇이 단일 차로 통로에서 마주쳐 멈추고, 오른쪽(on)은 노드·통로 예약(링) 때문에 들어가기 전에 기다립니다.
+
 | 대수 | 교통 제어 | 주문/h | 로봇당 주문/h | 생산 시간 비율 | 교착 | 보호 정지/h | 수동 개입/h | 겹침 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2 | off | 52.0 ± 1.7 | 26.0 | 79% | 0 | 31 | 12.4 | 1.3 |
@@ -96,6 +100,14 @@ uv run python -m amr_fleet_twin.experiments summarize ../results/e1/<태그>    
 | 16 | 131.3 ± 4.1 | **189.5 ± 6.2** | +44% | 71% / 25.3 | 47% / 0 |
 
 ![throughput](../results/e2/20261127/throughput.png)
+
+| `w1_base` (양방향 랙 통로) | `w1_loop` (교대 일방통행) |
+| :---: | :---: |
+| ![w1_base](images/layout_w1_base.png) | ![w1_loop](images/layout_w1_loop.png) |
+
+![16 robots on both layouts](media/layout_base_vs_loop.gif)
+
+16대, 시뮬레이션 x8. 왼쪽은 통로 입구마다 대기(빨간 원), 오른쪽은 통로 안을 줄지어 지나갑니다.
 
 ![node wait](../results/e2/20261127/node_wait.png)
 

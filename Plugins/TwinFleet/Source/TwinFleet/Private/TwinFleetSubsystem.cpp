@@ -104,7 +104,7 @@ void UTwinFleetSubsystem::Tick(float DeltaTime)
 	const double T0 = FPlatformTime::Seconds();
 	PumpLinkInbound();
 	const double StepSeconds = Sim.GetStepSeconds();
-	TimeAccumulator += DeltaTime * TimeScale;
+	TimeAccumulator += (FixedTickSeconds > 0.0 ? FixedTickSeconds : DeltaTime) * TimeScale;
 	const int32 Steps = FMath::Min(FMath::FloorToInt(TimeAccumulator / StepSeconds), MaxStepsPerTick);
 	const double T1 = FPlatformTime::Seconds();
 	double T2 = T1;
@@ -129,6 +129,16 @@ void UTwinFleetSubsystem::Tick(float DeltaTime)
 	LastTiming.VisualsMs = (T3 - T2) * 1000.0;
 	LastTiming.DebugMs = (T5 - T4) * 1000.0;
 	LastTiming.Steps = Steps;
+}
+
+void UTwinFleetSubsystem::Advance(double SimSeconds)
+{
+	const int32 Steps = FMath::FloorToInt(SimSeconds / Sim.GetStepSeconds());
+	if (Steps > 0)
+	{
+		Sim.StepN(Steps);
+		ApplyVisuals();
+	}
 }
 
 FTwinRelayHub* UTwinFleetSubsystem::GetRelay() const

@@ -94,6 +94,13 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Twin|Fleet")
 	int32 MaxStepsPerTick = 2000;
 
+	/** When > 0, every frame advances the fleet by FixedTickSeconds * TimeScale instead of the frame's delta time
+	 *  (frame-sequence recordings: evenly spaced frames however long a frame takes to render and write). */
+	double FixedTickSeconds = 0.0;
+
+	/** Step the fleet by this much simulated time at once (headless pre-roll), then update the visuals. */
+	void Advance(double SimSeconds);
+
 private:
 	void SpawnVisual(int32 RobotId, TSubclassOf<AActor> VisualClass);
 	void ApplyVisuals() const;

@@ -53,3 +53,4 @@ docs/**/*.png -filter -diff -merge binary
 docs/**/*.jpg -filter -diff -merge binary
 docs/**/*.jpeg -filter -diff -merge binary
 docs/**/*.gif -filter -diff -merge binary
+docs/**/*.mp4 -filter -diff -merge binary
