@@ -54,6 +54,10 @@ UE5 트윈: 결정론 관제 계층(할당·예약 교통 제어·교착 해소)
 - **ROS 2 Jazzy 연동** ([ros2.md](docs/ros2.md)): Linux C++17 패키지(`amr_fleet_interfaces`, `amr_fleet_ros2`)가 MQTT 버스를 구독해 `/tf`, `/amr_<id>/odom`, `/amr_<id>/scan`(`-AmrPublishScans` 선택 옵션), `/fleet/kpi`, `/diagnostics`, `/fleet/dispatch_order` 서비스를 제공하고, Ubuntu 24.04 ROS 2 CI로 자동 검증 ([ADR](docs/adr.md))
 - **규모·성능** ([performance.md](docs/performance.md)): 대형 창고 `w2_large`(80 × 50 m), 25/50/100대 × x1/x8. Insights 분석 → 관제 패널 `UInvalidationBox` 캐싱 → Slate 프리패스·페인트 −87%
 
+| ROS 2 Jazzy 라이브 E2E 텔레메트리 (`/amr_<id>/odom` + `/amr_0/scan` + `/diagnostics`) |
+| :---: |
+| ![ROS 2 Jazzy Live E2E](docs/images/ros2_jazzy_e2e.png) |
+
 ```
 AmrFleetTwin.uproject
 Source/AmrFleetTwin/   프로젝트 전용 C++ (GameMode, 관제 UI, 녹화·성능 기록)

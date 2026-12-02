@@ -54,4 +54,6 @@ source ~/ros2_amr_ws/install/setup.bash
 ros2 launch amr_fleet_ros2 fleet_twin.launch.py
 ```
 
+![ROS 2 Jazzy Live E2E Telemetry](images/ros2_jazzy_e2e.png)
+
 Latest live E2E verification summary is recorded in [results/ros2/e2e_summary.md](../results/ros2/e2e_summary.md).
