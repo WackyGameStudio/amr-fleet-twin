@@ -51,6 +51,7 @@ UE5 Twin: deterministic fleet layer (dispatch · reservation traffic control · 
 - **Experiments** ([experiments.md](docs/experiments.md)): scenario JSON + experiment spec (parameter matrix · seeds) → Python runner executes UE commandlets in parallel → manifest (input hashes · git state · engine version) · summary tables · plots · bottleneck heatmaps
 - **Control UI** (UMG, built in C++ without widget assets): run controls, sim clock/speed, KPI tiles, robot table (click to chase), order queue, alert list. Alerts read from the fleet event log; replaying saved runs verifies that event logging does not alter simulation results
 - **External integration** ([integration.md](docs/integration.md)): Mock WMS (REST) → MQTT → gateway → twin → ACK · progress · fleet status · alerts. Reliability via `order_id` deduplication + WMS retries
+- **ROS 2 Jazzy bridge** ([ros2.md](docs/ros2.md)): Linux C++17 packages (`amr_fleet_interfaces`, `amr_fleet_ros2`) bridge the `amrtwin/v1` MQTT bus to `/tf`, `/amr_<id>/odom`, `/amr_<id>/scan` (opt-in `-AmrPublishScans`), `/fleet/kpi`, `/diagnostics`, and `/fleet/dispatch_order` service, verified in Ubuntu 24.04 ROS 2 CI ([ADRs](docs/adr.md))
 - **Scale & performance** ([performance.md](docs/performance.md)): large warehouse `w2_large` (80 × 50 m), 25/50/100 robots × x1/x8. Unreal Insights analysis → `UInvalidationBox` caching on the control panel → Slate prepass/paint −87%
 
 ```

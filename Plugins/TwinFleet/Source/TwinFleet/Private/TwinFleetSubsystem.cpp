@@ -20,6 +20,7 @@ void UTwinFleetSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 	FParse::Value(FCommandLine::Get(), TEXT("AmrTimeScale="), TimeScale);
 	TimeScale = FMath::Max(TimeScale, 0.0);
 	bLinkEnabled = !FParse::Param(FCommandLine::Get(), TEXT("AmrNoLink"));
+	bPublishScans = FParse::Param(FCommandLine::Get(), TEXT("AmrPublishScans"));
 }
 
 TStatId UTwinFleetSubsystem::GetStatId() const
@@ -38,7 +39,9 @@ bool UTwinFleetSubsystem::Setup(const FString& LayoutPath, const FString& RobotS
 {
 	Visuals.Reset();
 	TimeAccumulator = 0.0;
-	Link.Reset();
+	FTwinFleetLink::FSettings LinkSettings;
+	LinkSettings.bPublishScans = bPublishScans;
+	Link.Reset(LinkSettings);
 	return Sim.Setup(LayoutPath, RobotSpecPath, Config, OutError);
 }
 
@@ -46,7 +49,9 @@ bool UTwinFleetSubsystem::SetupScenario(const FTwinScenario& Scenario, TSubclass
 {
 	Visuals.Reset();
 	TimeAccumulator = 0.0;
-	Link.Reset();
+	FTwinFleetLink::FSettings LinkSettings;
+	LinkSettings.bPublishScans = bPublishScans;
+	Link.Reset(LinkSettings);
 	if (!Scenario.Instantiate(Sim, OutError))
 	{
 		return false;

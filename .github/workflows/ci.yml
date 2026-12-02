@@ -31,3 +31,24 @@ jobs:
           uv run python -m amr_fleet_twin.layout check
           uv run python -m amr_fleet_twin.layout gen
           git diff --exit-code -- ../layouts
+
+  ros2-jazzy:
+    runs-on: ubuntu-24.04
+    container:
+      image: osrf/ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: false
+      - name: Install system dependencies
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq libmosquitto-dev nlohmann-json3-dev
+      - name: Build and test ROS 2 packages
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          mkdir -p /tmp/ros2_ws
+          cd /tmp/ros2_ws
+          colcon build --base-paths "$GITHUB_WORKSPACE/ros2" --packages-select amr_fleet_interfaces amr_fleet_ros2 --cmake-args -DPython3_EXECUTABLE=/usr/bin/python3
+          colcon test --base-paths "$GITHUB_WORKSPACE/ros2" --packages-select amr_fleet_interfaces amr_fleet_ros2 --event-handlers console_direct+
+          colcon test-result --verbose

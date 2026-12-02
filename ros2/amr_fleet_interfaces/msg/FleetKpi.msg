@@ -1,0 +1,6 @@
+float64 sim_time
+int32 completed_orders
+float64 throughput_per_hour
+int32 deadlocks
+int32 protective_stops
+int32 manual_interventions

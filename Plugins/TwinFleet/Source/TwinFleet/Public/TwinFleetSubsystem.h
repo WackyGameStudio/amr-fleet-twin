@@ -29,7 +29,7 @@ struct TWINFLEET_API FTwinFleetTickTiming
  * (twin-core TwinBridge), so an MQTT broker reaches the fleet through the twin_common.relay gateway. Inbound
  * messages are handled before stepping, outbound ones are published after stepping, both on the game thread.
  *
- * Command line: -AmrTimeScale=<x> (default 1), -AmrNoLink (no external link).
+ * Command line: -AmrTimeScale=<x> (default 1), -AmrNoLink (no external link), -AmrPublishScans (emit 2D LaserScan telemetry).
  */
 UCLASS()
 class TWINFLEET_API UTwinFleetSubsystem : public UTickableWorldSubsystem
@@ -114,6 +114,7 @@ private:
 	FTwinFleetTickTiming LastTiming;
 	bool bLinkEnabled = true;
 	bool bLinkSubscribed = false;
+	bool bPublishScans = false;
 	TArray<TWeakObjectPtr<AActor>> Visuals;
 	TArray<TWeakObjectPtr<AActor>> WorkerVisuals;
 	FTransform FrameToWorld = FTransform::Identity;

@@ -192,4 +192,56 @@ bool FTwinFleetLinkProgressTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTwinFleetLinkScansTest, "AmrFleetTwin.TwinFleet.Link.OptionalScanTelemetry",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+bool FTwinFleetLinkScansTest::RunTest(const FString& Parameters)
+{
+	FTwinFleetSim Sim;
+	FString Error;
+	if (!TestTrue(TEXT("setup"), Sim.Setup(TEXT("layouts/w1_base.json"), TEXT("robots/amr_small.json"), FTwinFleetConfig(), Error)))
+	{
+		return false;
+	}
+	const FTwinLayout& Layout = Sim.GetLayout();
+	Sim.AddRobot(Layout.FindNode(TEXT("D0")));
+	Sim.SubmitTransport(Layout.FindNode(TEXT("A1_3")), Layout.FindNode(TEXT("S1")));
+
+	// Default: bPublishScans is false -> no fleet/scans topic, baseline unaffected.
+	FTwinFleetLink DefaultLink;
+	DefaultLink.Reset();
+	Sim.StepN(25);
+	TArray<FTwinLinkMessage> DefaultOut;
+	DefaultLink.Collect(Sim, DefaultOut);
+	TestNull(TEXT("scans disabled by default"), FindTopic(DefaultOut, TEXT("amrtwin/v1/fleet/scans")));
+
+	// Opt-in: emits LaserScan-compatible JSON with finite numbers or null for no-return beams.
+	FTwinFleetLink ScanLink;
+	FTwinFleetLink::FSettings Settings;
+	Settings.bPublishScans = true;
+	Settings.ScanHz = 2.0;
+	ScanLink.Reset(Settings);
+	TArray<FTwinLinkMessage> ScanOut;
+	ScanLink.Collect(Sim, ScanOut);
+	const FTwinLinkMessage* ScanMsg = FindTopic(ScanOut, TEXT("amrtwin/v1/fleet/scans"));
+	if (!TestNotNull(TEXT("scan message published"), ScanMsg))
+	{
+		return false;
+	}
+	TestEqual(TEXT("scan QoS 0"), ScanMsg->QoS, static_cast<uint8>(0));
+	const TSharedPtr<FJsonObject> Json = ParseJson(ScanMsg->Payload);
+	if (!TestTrue(TEXT("valid scan json"), Json.IsValid()))
+	{
+		return false;
+	}
+	const TArray<TSharedPtr<FJsonValue>>& Scans = Json->GetArrayField(TEXT("scans"));
+	if (TestEqual(TEXT("one robot scan"), Scans.Num(), 1))
+	{
+		const TSharedPtr<FJsonObject> Entry = Scans[0]->AsObject();
+		TestEqual(TEXT("frame_id"), Entry->GetStringField(TEXT("frame_id")), FString(TEXT("amr_0/laser_link")));
+		TestTrue(TEXT("ranges non-empty"), Entry->GetArrayField(TEXT("ranges")).Num() > 100);
+	}
+	return true;
+}
+
 #endif // WITH_DEV_AUTOMATION_TESTS

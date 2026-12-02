@@ -51,6 +51,7 @@ UE5 트윈: 결정론 관제 계층(할당·예약 교통 제어·교착 해소)
 - **실험** ([experiments.md](docs/experiments.md)): 시나리오 JSON + 실험 스펙(파라미터 행렬·시드) → Python 러너가 UE 커맨드릿을 병렬 실행 → 매니페스트(입력 해시·git 상태·엔진 버전)·요약 표·그래프·병목 지도
 - **관제 UI** (UMG, 위젯 에셋 없이 C++): 실행 설정·시계·배속, KPI 타일, 로봇 표(클릭하면 추적 카메라), 주문 대기열, 경보 목록. 경보는 관제 계층의 이벤트 로그에서 읽으며, 이벤트 기록이 시뮬레이션 결과를 바꾸지 않음을 저장된 실행 재현으로 확인
 - **외부 연동** ([integration.md](docs/integration.md)): 모의 WMS(REST) → MQTT → 게이트웨이 → 트윈 → ACK·진행 상태·플릿 상태·경보 회신. `order_id` 중복 제거 + WMS 재전송
+- **ROS 2 Jazzy 연동** ([ros2.md](docs/ros2.md)): Linux C++17 패키지(`amr_fleet_interfaces`, `amr_fleet_ros2`)가 MQTT 버스를 구독해 `/tf`, `/amr_<id>/odom`, `/amr_<id>/scan`(`-AmrPublishScans` 선택 옵션), `/fleet/kpi`, `/diagnostics`, `/fleet/dispatch_order` 서비스를 제공하고, Ubuntu 24.04 ROS 2 CI로 자동 검증 ([ADR](docs/adr.md))
 - **규모·성능** ([performance.md](docs/performance.md)): 대형 창고 `w2_large`(80 × 50 m), 25/50/100대 × x1/x8. Insights 분석 → 관제 패널 `UInvalidationBox` 캐싱 → Slate 프리패스·페인트 −87%
 
 ```

@@ -42,8 +42,12 @@ public:
 		double StateHz = 2.0;
 		/** KPI messages per simulated second. */
 		double KpiHz = 1.0;
+		/** 2D laser scan messages per simulated second (when bPublishScans is true). */
+		double ScanHz = 2.0;
 		/** Publish every fleet event on <prefix>/fleet/events (alarms are published either way). */
 		bool bPublishEvents = true;
+		/** Opt-in: publish each robot's latest 2D laser scan on <prefix>/fleet/scans (read-only telemetry). */
+		bool bPublishScans = false;
 	};
 
 	struct FStats
@@ -90,6 +94,7 @@ private:
 	int64 NextEventSeq = 0;
 	double NextStateTime = 0.0;
 	double NextKpiTime = 0.0;
+	double NextScanTime = 0.0;
 	/** Order id -> ack payload sent for it (resent on duplicates). */
 	TMap<FString, FTwinLinkMessage> Acks;
 	/** Sim order index -> external order id, for accepted orders. */

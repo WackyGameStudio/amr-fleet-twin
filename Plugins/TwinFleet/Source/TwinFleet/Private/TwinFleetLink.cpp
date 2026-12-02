@@ -67,6 +67,7 @@ void FTwinFleetLink::Reset(const FSettings& InSettings)
 	NextEventSeq = 0;
 	NextStateTime = 0.0;
 	NextKpiTime = 0.0;
+	NextScanTime = 0.0;
 	Acks.Reset();
 	External.Reset();
 }
@@ -316,6 +317,7 @@ void FTwinFleetLink::Collect(const FTwinFleetSim& Sim, TArray<FTwinLinkMessage>&
 		for (const FTwinFleetRobot& Robot : Sim.GetRobots())
 		{
 			TSharedRef<FJsonObject> Entry = MakeShared<FJsonObject>();
+			Entry->SetNumberField(TEXT("id"), Robot.Id);
 			Entry->SetStringField(TEXT("name"), Robot.Name);
 			Entry->SetNumberField(TEXT("x"), Round3(Robot.State.X));
 			Entry->SetNumberField(TEXT("y"), Round3(Robot.State.Y));
@@ -349,5 +351,54 @@ void FTwinFleetLink::Collect(const FTwinFleetSim& Sim, TArray<FTwinLinkMessage>&
 		Body->SetNumberField(TEXT("deadlocks"), Kpi.Deadlocks);
 		Body->SetNumberField(TEXT("collisions"), Kpi.Collisions);
 		Emit(Settings.Prefix + TEXT("/fleet/kpi"), Body, 0, Out);
+	}
+	if (Settings.bPublishScans && Settings.ScanHz > 0.0 && Now + 1e-9 >= NextScanTime)
+	{
+		NextScanTime = (FMath::FloorToDouble(Now * Settings.ScanHz + 1e-6) + 1.0) / Settings.ScanHz;
+		const FTwinScan2DParams& Scanner = Sim.GetRobotSpec().Safety.Scanner;
+		TSharedRef<FJsonObject> Body = Header(Sim);
+		TArray<TSharedPtr<FJsonValue>> Scans;
+		for (const FTwinFleetRobot& Robot : Sim.GetRobots())
+		{
+			const FTwinLaserScan& Scan = Robot.Safety.LastScan;
+			if (Scan.Ranges.Num() == 0)
+			{
+				continue;
+			}
+			TSharedRef<FJsonObject> Entry = MakeShared<FJsonObject>();
+			Entry->SetNumberField(TEXT("id"), Robot.Id);
+			Entry->SetStringField(TEXT("robot"), Robot.Name);
+			Entry->SetStringField(TEXT("frame_id"), FString::Printf(TEXT("amr_%d/laser_link"), Robot.Id));
+			TArray<TSharedPtr<FJsonValue>> Mount;
+			Mount.Add(MakeShared<FJsonValueNumber>(Round3(Scanner.MountPosition.X)));
+			Mount.Add(MakeShared<FJsonValueNumber>(Round3(Scanner.MountPosition.Y)));
+			Mount.Add(MakeShared<FJsonValueNumber>(Round3(FMath::DegreesToRadians(Scanner.MountYawDeg))));
+			Entry->SetArrayField(TEXT("mount"), Mount);
+			Entry->SetNumberField(TEXT("angle_min"), Scan.AngleMin);
+			Entry->SetNumberField(TEXT("angle_max"), Scan.AngleMax);
+			Entry->SetNumberField(TEXT("angle_increment"), Scan.AngleIncrement);
+			Entry->SetNumberField(TEXT("range_min"), Scan.RangeMin);
+			Entry->SetNumberField(TEXT("range_max"), Scan.RangeMax);
+			TArray<TSharedPtr<FJsonValue>> Ranges;
+			Ranges.Reserve(Scan.Ranges.Num());
+			for (const float R : Scan.Ranges)
+			{
+				if (FMath::IsFinite(R))
+				{
+					Ranges.Add(MakeShared<FJsonValueNumber>(Round3(R)));
+				}
+				else
+				{
+					Ranges.Add(MakeShared<FJsonValueNull>());
+				}
+			}
+			Entry->SetArrayField(TEXT("ranges"), Ranges);
+			Scans.Add(MakeShared<FJsonValueObject>(Entry));
+		}
+		if (Scans.Num() > 0)
+		{
+			Body->SetArrayField(TEXT("scans"), Scans);
+			Emit(Settings.Prefix + TEXT("/fleet/scans"), Body, 0, Out);
+		}
 	}
 }

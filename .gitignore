@@ -56,3 +56,10 @@ mlruns/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# ROS 2 colcon workspace artifacts
+ros2/build/
+ros2/install/
+ros2/log/
+results/ros2/*.mcap
+results/ros2/*.db3
