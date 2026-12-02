@@ -46,10 +46,13 @@ ATwinAmrActor::ATwinAmrActor()
 	Deck = MakePart(this, TEXT("Deck"), Cube.Object, Root);
 	Front = MakePart(this, TEXT("Front"), Cube.Object, Root);
 	Scanner = MakePart(this, TEXT("Scanner"), Cylinder.Object, Root);
-	for (UStaticMeshComponent* Part : {Body.Get(), Deck.Get(), Front.Get(), Scanner.Get()})
+	CargoBox = MakePart(this, TEXT("CargoBox"), Cube.Object, Root);
+	BatteryLed = MakePart(this, TEXT("BatteryLed"), Cube.Object, Root);
+	for (UStaticMeshComponent* Part : {Body.Get(), Deck.Get(), Front.Get(), Scanner.Get(), CargoBox.Get(), BatteryLed.Get()})
 	{
 		Part->SetMaterial(0, Material.Object);
 	}
+	CargoBox->SetVisibility(false);
 	SetFootprint(0.7, 0.5, 0.35);
 }
 
@@ -65,6 +68,8 @@ void ATwinAmrActor::BeginPlay()
 	DeckMaterial = Paint(this, Deck, AccentColor);
 	Paint(this, Front, FLinearColor(0.95f, 0.55f, 0.05f));
 	Paint(this, Scanner, FLinearColor(0.9f, 0.8f, 0.1f));
+	Paint(this, CargoBox, FLinearColor(0.74f, 0.52f, 0.28f));
+	BatteryLedMaterial = Paint(this, BatteryLed, FLinearColor(0.15f, 0.85f, 0.35f));
 }
 
 void ATwinAmrActor::SetFootprint(double LengthM, double WidthM, double HeightM)
@@ -79,6 +84,10 @@ void ATwinAmrActor::SetFootprint(double LengthM, double WidthM, double HeightM)
 	Front->SetRelativeScale3D(FVector(0.04, WidthM * 0.8, BodyHeight * 0.5));
 	Scanner->SetRelativeLocation(FVector(LengthM * 40.0, 0.0, HeightM * 100.0 + 4.0));
 	Scanner->SetRelativeScale3D(FVector(0.08, 0.08, 0.08));
+	CargoBox->SetRelativeLocation(FVector(-LengthM * 5.0, 0.0, HeightM * 100.0 + 14.0));
+	CargoBox->SetRelativeScale3D(FVector(LengthM * 0.6, WidthM * 0.65, 0.24));
+	BatteryLed->SetRelativeLocation(FVector(-LengthM * 36.0, 0.0, HeightM * 100.0 + 4.0));
+	BatteryLed->SetRelativeScale3D(FVector(0.08, WidthM * 0.55, 0.06));
 }
 
 void ATwinAmrActor::SetAccentColor(const FLinearColor& Color)
@@ -87,5 +96,30 @@ void ATwinAmrActor::SetAccentColor(const FLinearColor& Color)
 	if (DeckMaterial)
 	{
 		DeckMaterial->SetVectorParameterValue(TEXT("Color"), AccentColor);
+	}
+}
+
+void ATwinAmrActor::SetCarrying(bool bCarrying)
+{
+	if (CargoBox && CargoBox->IsVisible() != bCarrying)
+	{
+		CargoBox->SetVisibility(bCarrying);
+	}
+}
+
+void ATwinAmrActor::SetBatteryVisual(double Soc, bool bCharging, bool bFault)
+{
+	const FLinearColor Color = bFault
+		? FLinearColor(0.95f, 0.12f, 0.12f)
+		: (bCharging
+			? FLinearColor(0.12f, 0.75f, 0.98f)
+			: (Soc < 0.25 ? FLinearColor(0.95f, 0.55f, 0.10f) : FLinearColor(0.15f, 0.85f, 0.35f)));
+	if (!Color.Equals(LastLedColor, 0.01f))
+	{
+		LastLedColor = Color;
+		if (BatteryLedMaterial)
+		{
+			BatteryLedMaterial->SetVectorParameterValue(TEXT("Color"), Color);
+		}
 	}
 }

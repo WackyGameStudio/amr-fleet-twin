@@ -1,0 +1,2101 @@
+{
+  "format": "amrtwin-layout",
+  "format_version": 1,
+  "id": "f1_factory_warehouse",
+  "description": "Smart factory + warehouse composite site (80 x 50 m): west racks & docks, center free-space plaza & charging bay, 2 automatic doors, east CNC/ASM/QC/Packing production cells.",
+  "frame": "Right-handed, metres, x east, y north, z up (ROS REP 103), origin at the floor centre. Headings in degrees, counter-clockwise from +x.",
+  "generator": "amr_fleet_twin.layout.generate",
+  "params": {
+    "id": "f1_factory_warehouse",
+    "description": "Smart factory + warehouse composite site (80 x 50 m): west racks & docks, center free-space plaza & charging bay, 2 automatic doors, east CNC/ASM/QC/Packing production cells.",
+    "size_x": 80.0,
+    "size_y": 50.0,
+    "wall_height": 4.0,
+    "wall_thickness": 0.3,
+    "robot_half_width": 0.42,
+    "min_node_spacing": 1.5
+  },
+  "bounds": {
+    "center": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      80.0,
+      50.0
+    ]
+  },
+  "wall_height": 4.0,
+  "walls": [
+    {
+      "id": "wall_s",
+      "center": [
+        0.0,
+        -25.15
+      ],
+      "size": [
+        80.6,
+        0.3
+      ]
+    },
+    {
+      "id": "wall_n",
+      "center": [
+        0.0,
+        25.15
+      ],
+      "size": [
+        80.6,
+        0.3
+      ]
+    },
+    {
+      "id": "wall_w",
+      "center": [
+        -40.15,
+        0.0
+      ],
+      "size": [
+        0.3,
+        50.0
+      ]
+    },
+    {
+      "id": "wall_e",
+      "center": [
+        40.15,
+        0.0
+      ],
+      "size": [
+        0.3,
+        50.0
+      ]
+    },
+    {
+      "id": "part_wall_n",
+      "center": [
+        12.0,
+        18.25
+      ],
+      "size": [
+        0.4,
+        13.5
+      ]
+    },
+    {
+      "id": "part_wall_m",
+      "center": [
+        12.0,
+        0.0
+      ],
+      "size": [
+        0.4,
+        15.0
+      ]
+    },
+    {
+      "id": "part_wall_s",
+      "center": [
+        12.0,
+        -18.25
+      ],
+      "size": [
+        0.4,
+        13.5
+      ]
+    }
+  ],
+  "racks": [
+    {
+      "id": "wh_rack_0",
+      "kind": "rack",
+      "center": [
+        -22.0,
+        -12.0
+      ],
+      "size": [
+        16.0,
+        2.2
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "wh_rack_1",
+      "kind": "rack",
+      "center": [
+        -22.0,
+        -7.0
+      ],
+      "size": [
+        16.0,
+        2.2
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "wh_rack_2",
+      "kind": "rack",
+      "center": [
+        -22.0,
+        -2.0
+      ],
+      "size": [
+        16.0,
+        2.2
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "wh_rack_3",
+      "kind": "rack",
+      "center": [
+        -22.0,
+        3.0
+      ],
+      "size": [
+        16.0,
+        2.2
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "wh_rack_4",
+      "kind": "rack",
+      "center": [
+        -22.0,
+        8.0
+      ],
+      "size": [
+        16.0,
+        2.2
+      ],
+      "height": 3.0
+    },
+    {
+      "id": "machine_cnc_1",
+      "kind": "machine",
+      "center": [
+        20.6,
+        15.8
+      ],
+      "size": [
+        3.6,
+        2.6
+      ],
+      "height": 2.2
+    },
+    {
+      "id": "machine_cnc_2",
+      "kind": "machine",
+      "center": [
+        29.8,
+        15.8
+      ],
+      "size": [
+        3.6,
+        2.6
+      ],
+      "height": 2.2
+    },
+    {
+      "id": "machine_asm_1",
+      "kind": "machine",
+      "center": [
+        20.6,
+        6.4
+      ],
+      "size": [
+        3.6,
+        2.4
+      ],
+      "height": 1.9
+    },
+    {
+      "id": "machine_asm_2",
+      "kind": "machine",
+      "center": [
+        29.8,
+        6.4
+      ],
+      "size": [
+        3.6,
+        2.4
+      ],
+      "height": 1.9
+    },
+    {
+      "id": "machine_asm_3",
+      "kind": "machine",
+      "center": [
+        20.6,
+        -3.4
+      ],
+      "size": [
+        3.6,
+        2.4
+      ],
+      "height": 1.9
+    },
+    {
+      "id": "machine_qc_1",
+      "kind": "machine",
+      "center": [
+        29.8,
+        -3.4
+      ],
+      "size": [
+        3.6,
+        2.4
+      ],
+      "height": 2.0
+    },
+    {
+      "id": "pack_conv_1",
+      "kind": "conveyor",
+      "center": [
+        38.8,
+        -4.5
+      ],
+      "size": [
+        2.2,
+        4.2
+      ],
+      "height": 1.1
+    },
+    {
+      "id": "charger_box_1",
+      "kind": "charger",
+      "center": [
+        -7.0,
+        -24.1
+      ],
+      "size": [
+        1.4,
+        0.9
+      ],
+      "height": 1.3
+    },
+    {
+      "id": "charger_box_2",
+      "kind": "charger",
+      "center": [
+        -2.5,
+        -24.1
+      ],
+      "size": [
+        1.4,
+        0.9
+      ],
+      "height": 1.3
+    },
+    {
+      "id": "charger_box_3",
+      "kind": "charger",
+      "center": [
+        2.5,
+        -24.1
+      ],
+      "size": [
+        1.4,
+        0.9
+      ],
+      "height": 1.3
+    },
+    {
+      "id": "charger_box_4",
+      "kind": "charger",
+      "center": [
+        7.0,
+        -24.1
+      ],
+      "size": [
+        1.4,
+        0.9
+      ],
+      "height": 1.3
+    }
+  ],
+  "nodes": [
+    {
+      "id": "WH_W_190",
+      "x": -33.5,
+      "y": 19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "WH_W_140",
+      "x": -33.5,
+      "y": 14.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "WH_W_55",
+      "x": -33.5,
+      "y": 5.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "WH_W_5",
+      "x": -33.5,
+      "y": 0.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "WH_W_-45",
+      "x": -33.5,
+      "y": -4.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "WH_W_-95",
+      "x": -33.5,
+      "y": -9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "WH_W_-140",
+      "x": -33.5,
+      "y": -14.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "WH_W_-190",
+      "x": -33.5,
+      "y": -19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "REC_1",
+      "x": -37.2,
+      "y": 14.0,
+      "kind": "dock",
+      "heading_deg": 180.0
+    },
+    {
+      "id": "SHIP_1",
+      "x": -37.2,
+      "y": 0.5,
+      "kind": "dock",
+      "heading_deg": 180.0
+    },
+    {
+      "id": "SHIP_2",
+      "x": -37.2,
+      "y": -14.0,
+      "kind": "dock",
+      "heading_deg": 180.0
+    },
+    {
+      "id": "PLZ_W_190",
+      "x": -11.5,
+      "y": 19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PLZ_W_95",
+      "x": -11.5,
+      "y": 9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PLZ_W_55",
+      "x": -11.5,
+      "y": 5.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PLZ_W_5",
+      "x": -11.5,
+      "y": 0.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PLZ_W_-45",
+      "x": -11.5,
+      "y": -4.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PLZ_W_-95",
+      "x": -11.5,
+      "y": -9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PLZ_W_-190",
+      "x": -11.5,
+      "y": -19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "A1_0",
+      "x": -26.5,
+      "y": -9.5,
+      "kind": "pickup"
+    },
+    {
+      "id": "A1_1",
+      "x": -22.0,
+      "y": -9.5,
+      "kind": "pickup"
+    },
+    {
+      "id": "A1_2",
+      "x": -17.5,
+      "y": -9.5,
+      "kind": "pickup"
+    },
+    {
+      "id": "A2_0",
+      "x": -26.5,
+      "y": -4.5,
+      "kind": "pickup"
+    },
+    {
+      "id": "A2_1",
+      "x": -22.0,
+      "y": -4.5,
+      "kind": "pickup"
+    },
+    {
+      "id": "A2_2",
+      "x": -17.5,
+      "y": -4.5,
+      "kind": "pickup"
+    },
+    {
+      "id": "A3_0",
+      "x": -26.5,
+      "y": 0.5,
+      "kind": "pickup"
+    },
+    {
+      "id": "A3_1",
+      "x": -22.0,
+      "y": 0.5,
+      "kind": "pickup"
+    },
+    {
+      "id": "A3_2",
+      "x": -17.5,
+      "y": 0.5,
+      "kind": "pickup"
+    },
+    {
+      "id": "A4_0",
+      "x": -26.5,
+      "y": 5.5,
+      "kind": "pickup"
+    },
+    {
+      "id": "A4_1",
+      "x": -22.0,
+      "y": 5.5,
+      "kind": "pickup"
+    },
+    {
+      "id": "A4_2",
+      "x": -17.5,
+      "y": 5.5,
+      "kind": "pickup"
+    },
+    {
+      "id": "PLZ_C_190",
+      "x": 0.0,
+      "y": 19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PLZ_E_190",
+      "x": 8.5,
+      "y": 19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PLZ_C_95",
+      "x": 0.0,
+      "y": 9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PLZ_E_95",
+      "x": 8.5,
+      "y": 9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PLZ_C_5",
+      "x": 0.0,
+      "y": 0.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PLZ_E_5",
+      "x": 8.5,
+      "y": 0.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PLZ_C_-95",
+      "x": 0.0,
+      "y": -9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PLZ_E_-95",
+      "x": 8.5,
+      "y": -9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PLZ_C_-190",
+      "x": 0.0,
+      "y": -19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PLZ_E_-190",
+      "x": 8.5,
+      "y": -19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PLZ_CHG_J1",
+      "x": -7.0,
+      "y": -19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "CHG_1",
+      "x": -7.0,
+      "y": -22.2,
+      "kind": "dock",
+      "heading_deg": -90.0
+    },
+    {
+      "id": "PLZ_CHG_J2",
+      "x": -2.5,
+      "y": -19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "CHG_2",
+      "x": -2.5,
+      "y": -22.2,
+      "kind": "dock",
+      "heading_deg": -90.0
+    },
+    {
+      "id": "PLZ_CHG_J3",
+      "x": 2.5,
+      "y": -19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "CHG_3",
+      "x": 2.5,
+      "y": -22.2,
+      "kind": "dock",
+      "heading_deg": -90.0
+    },
+    {
+      "id": "PLZ_CHG_J4",
+      "x": 7.0,
+      "y": -19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "CHG_4",
+      "x": 7.0,
+      "y": -22.2,
+      "kind": "dock",
+      "heading_deg": -90.0
+    },
+    {
+      "id": "PLZ_PK_J1",
+      "x": -6.0,
+      "y": 19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PARK_1",
+      "x": -6.0,
+      "y": 22.2,
+      "kind": "park",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "PARK_2",
+      "x": 0.0,
+      "y": 22.2,
+      "kind": "park",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "PLZ_PK_J3",
+      "x": 6.0,
+      "y": 19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "PARK_3",
+      "x": 6.0,
+      "y": 22.2,
+      "kind": "park",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "FAC_0_0",
+      "x": 16.0,
+      "y": 19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_0_1",
+      "x": 16.0,
+      "y": 9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_0_2",
+      "x": 16.0,
+      "y": 0.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_0_3",
+      "x": 16.0,
+      "y": -9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_0_4",
+      "x": 16.0,
+      "y": -19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_1_0",
+      "x": 25.2,
+      "y": 19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_1_1",
+      "x": 25.2,
+      "y": 9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_1_2",
+      "x": 25.2,
+      "y": 0.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_1_3",
+      "x": 25.2,
+      "y": -9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_1_4",
+      "x": 25.2,
+      "y": -19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_2_0",
+      "x": 34.5,
+      "y": 19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_2_1",
+      "x": 34.5,
+      "y": 9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_2_2",
+      "x": 34.5,
+      "y": 0.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_2_3",
+      "x": 34.5,
+      "y": -9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_2_4",
+      "x": 34.5,
+      "y": -19.0,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_PACK_J",
+      "x": 34.5,
+      "y": -4.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_JL_1",
+      "x": 20.6,
+      "y": 9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_JR_1",
+      "x": 29.8,
+      "y": 9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_JL_2",
+      "x": 20.6,
+      "y": 0.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_JR_2",
+      "x": 29.8,
+      "y": 0.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_JL_3",
+      "x": 20.6,
+      "y": -9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "FAC_JR_3",
+      "x": 29.8,
+      "y": -9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "DOOR_N_NODE",
+      "x": 12.0,
+      "y": 9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "DOOR_S_NODE",
+      "x": 12.0,
+      "y": -9.5,
+      "kind": "waypoint"
+    },
+    {
+      "id": "CNC1_STN",
+      "x": 20.6,
+      "y": 12.8,
+      "kind": "station",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "CNC2_STN",
+      "x": 29.8,
+      "y": 12.8,
+      "kind": "station",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "ASM1_STN",
+      "x": 20.6,
+      "y": 3.6,
+      "kind": "station",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "ASM2_STN",
+      "x": 29.8,
+      "y": 3.6,
+      "kind": "station",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "ASM3_STN",
+      "x": 20.6,
+      "y": -6.2,
+      "kind": "station",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "QC1_STN",
+      "x": 29.8,
+      "y": -6.2,
+      "kind": "station",
+      "heading_deg": 90.0
+    },
+    {
+      "id": "PACK1_STN",
+      "x": 36.8,
+      "y": -4.5,
+      "kind": "station",
+      "heading_deg": 0.0
+    }
+  ],
+  "edges": [
+    {
+      "a": "WH_W_140",
+      "b": "WH_W_190",
+      "oneway": true,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 0.8
+    },
+    {
+      "a": "WH_W_55",
+      "b": "WH_W_140",
+      "oneway": true,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 0.8
+    },
+    {
+      "a": "WH_W_5",
+      "b": "WH_W_55",
+      "oneway": true,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 0.8
+    },
+    {
+      "a": "WH_W_-45",
+      "b": "WH_W_5",
+      "oneway": true,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 0.8
+    },
+    {
+      "a": "WH_W_-95",
+      "b": "WH_W_-45",
+      "oneway": true,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 0.8
+    },
+    {
+      "a": "WH_W_-140",
+      "b": "WH_W_-95",
+      "oneway": true,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 0.8
+    },
+    {
+      "a": "WH_W_-190",
+      "b": "WH_W_-140",
+      "oneway": true,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 0.8
+    },
+    {
+      "a": "WH_W_140",
+      "b": "REC_1",
+      "oneway": false,
+      "lane": "single",
+      "width": 3.2,
+      "corridor": "SPUR_REC1"
+    },
+    {
+      "a": "WH_W_5",
+      "b": "SHIP_1",
+      "oneway": false,
+      "lane": "single",
+      "width": 3.2,
+      "corridor": "SPUR_SHIP1"
+    },
+    {
+      "a": "WH_W_-140",
+      "b": "SHIP_2",
+      "oneway": false,
+      "lane": "single",
+      "width": 3.2,
+      "corridor": "SPUR_SHIP2"
+    },
+    {
+      "a": "WH_W_190",
+      "b": "PLZ_W_190",
+      "oneway": true,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "PLZ_W_-190",
+      "b": "WH_W_-190",
+      "oneway": true,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "PLZ_W_190",
+      "b": "PLZ_W_95",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.2,
+      "corridor_tolerance": 2.2
+    },
+    {
+      "a": "PLZ_W_95",
+      "b": "PLZ_W_55",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.2,
+      "corridor_tolerance": 2.2
+    },
+    {
+      "a": "PLZ_W_55",
+      "b": "PLZ_W_5",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.2,
+      "corridor_tolerance": 2.2
+    },
+    {
+      "a": "PLZ_W_5",
+      "b": "PLZ_W_-45",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.2,
+      "corridor_tolerance": 2.2
+    },
+    {
+      "a": "PLZ_W_-45",
+      "b": "PLZ_W_-95",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.2,
+      "corridor_tolerance": 2.2
+    },
+    {
+      "a": "PLZ_W_-95",
+      "b": "PLZ_W_-190",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.2,
+      "corridor_tolerance": 2.2
+    },
+    {
+      "a": "WH_W_-95",
+      "b": "A1_0",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1"
+    },
+    {
+      "a": "A1_0",
+      "b": "A1_1",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1"
+    },
+    {
+      "a": "A1_1",
+      "b": "A1_2",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1"
+    },
+    {
+      "a": "A1_2",
+      "b": "PLZ_W_-95",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A1"
+    },
+    {
+      "a": "WH_W_-45",
+      "b": "A2_0",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2"
+    },
+    {
+      "a": "A2_0",
+      "b": "A2_1",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2"
+    },
+    {
+      "a": "A2_1",
+      "b": "A2_2",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2"
+    },
+    {
+      "a": "A2_2",
+      "b": "PLZ_W_-45",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A2"
+    },
+    {
+      "a": "WH_W_5",
+      "b": "A3_0",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3"
+    },
+    {
+      "a": "A3_0",
+      "b": "A3_1",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3"
+    },
+    {
+      "a": "A3_1",
+      "b": "A3_2",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3"
+    },
+    {
+      "a": "A3_2",
+      "b": "PLZ_W_5",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A3"
+    },
+    {
+      "a": "WH_W_55",
+      "b": "A4_0",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4"
+    },
+    {
+      "a": "A4_0",
+      "b": "A4_1",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4"
+    },
+    {
+      "a": "A4_1",
+      "b": "A4_2",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4"
+    },
+    {
+      "a": "A4_2",
+      "b": "PLZ_W_55",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.2,
+      "corridor": "A4"
+    },
+    {
+      "a": "PLZ_C_190",
+      "b": "PLZ_C_95",
+      "oneway": false,
+      "lane": "double",
+      "width": 5.0,
+      "corridor_tolerance": 3.0
+    },
+    {
+      "a": "PLZ_E_190",
+      "b": "PLZ_E_95",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.5,
+      "corridor_tolerance": 2.5
+    },
+    {
+      "a": "PLZ_C_95",
+      "b": "PLZ_C_5",
+      "oneway": false,
+      "lane": "double",
+      "width": 5.0,
+      "corridor_tolerance": 3.0
+    },
+    {
+      "a": "PLZ_E_95",
+      "b": "PLZ_E_5",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.5,
+      "corridor_tolerance": 2.5
+    },
+    {
+      "a": "PLZ_C_5",
+      "b": "PLZ_C_-95",
+      "oneway": false,
+      "lane": "double",
+      "width": 5.0,
+      "corridor_tolerance": 3.0
+    },
+    {
+      "a": "PLZ_E_5",
+      "b": "PLZ_E_-95",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.5,
+      "corridor_tolerance": 2.5
+    },
+    {
+      "a": "PLZ_C_-95",
+      "b": "PLZ_C_-190",
+      "oneway": false,
+      "lane": "double",
+      "width": 5.0,
+      "corridor_tolerance": 3.0
+    },
+    {
+      "a": "PLZ_E_-95",
+      "b": "PLZ_E_-190",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.5,
+      "corridor_tolerance": 2.5
+    },
+    {
+      "a": "PLZ_W_95",
+      "b": "PLZ_C_95",
+      "oneway": false,
+      "lane": "double",
+      "width": 5.0,
+      "corridor_tolerance": 3.0
+    },
+    {
+      "a": "PLZ_C_95",
+      "b": "PLZ_E_95",
+      "oneway": false,
+      "lane": "double",
+      "width": 5.0,
+      "corridor_tolerance": 3.0
+    },
+    {
+      "a": "PLZ_W_5",
+      "b": "PLZ_C_5",
+      "oneway": false,
+      "lane": "double",
+      "width": 5.0,
+      "corridor_tolerance": 3.0
+    },
+    {
+      "a": "PLZ_C_5",
+      "b": "PLZ_E_5",
+      "oneway": false,
+      "lane": "double",
+      "width": 5.0,
+      "corridor_tolerance": 3.0
+    },
+    {
+      "a": "PLZ_W_-95",
+      "b": "PLZ_C_-95",
+      "oneway": false,
+      "lane": "double",
+      "width": 5.0,
+      "corridor_tolerance": 3.0
+    },
+    {
+      "a": "PLZ_C_-95",
+      "b": "PLZ_E_-95",
+      "oneway": false,
+      "lane": "double",
+      "width": 5.0,
+      "corridor_tolerance": 3.0
+    },
+    {
+      "a": "PLZ_CHG_J1",
+      "b": "CHG_1",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.8,
+      "corridor": "SPUR_CHG1"
+    },
+    {
+      "a": "PLZ_CHG_J2",
+      "b": "CHG_2",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.8,
+      "corridor": "SPUR_CHG2"
+    },
+    {
+      "a": "PLZ_CHG_J3",
+      "b": "CHG_3",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.8,
+      "corridor": "SPUR_CHG3"
+    },
+    {
+      "a": "PLZ_CHG_J4",
+      "b": "CHG_4",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.8,
+      "corridor": "SPUR_CHG4"
+    },
+    {
+      "a": "PLZ_W_-190",
+      "b": "PLZ_CHG_J1",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.2,
+      "corridor_tolerance": 1.5
+    },
+    {
+      "a": "PLZ_CHG_J1",
+      "b": "PLZ_CHG_J2",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.2,
+      "corridor_tolerance": 1.5
+    },
+    {
+      "a": "PLZ_CHG_J2",
+      "b": "PLZ_C_-190",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.2,
+      "corridor_tolerance": 1.5
+    },
+    {
+      "a": "PLZ_C_-190",
+      "b": "PLZ_CHG_J3",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.2,
+      "corridor_tolerance": 1.5
+    },
+    {
+      "a": "PLZ_CHG_J3",
+      "b": "PLZ_CHG_J4",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.2,
+      "corridor_tolerance": 1.5
+    },
+    {
+      "a": "PLZ_CHG_J4",
+      "b": "PLZ_E_-190",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.2,
+      "corridor_tolerance": 1.5
+    },
+    {
+      "a": "PLZ_PK_J1",
+      "b": "PARK_1",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.8,
+      "corridor": "SPUR_PARK1"
+    },
+    {
+      "a": "PLZ_C_190",
+      "b": "PARK_2",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.8,
+      "corridor": "SPUR_PARK2"
+    },
+    {
+      "a": "PLZ_PK_J3",
+      "b": "PARK_3",
+      "oneway": false,
+      "lane": "single",
+      "width": 2.8,
+      "corridor": "SPUR_PARK3"
+    },
+    {
+      "a": "PLZ_W_190",
+      "b": "PLZ_PK_J1",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.2,
+      "corridor_tolerance": 1.5
+    },
+    {
+      "a": "PLZ_PK_J1",
+      "b": "PLZ_C_190",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.2,
+      "corridor_tolerance": 1.5
+    },
+    {
+      "a": "PLZ_C_190",
+      "b": "PLZ_PK_J3",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.2,
+      "corridor_tolerance": 1.5
+    },
+    {
+      "a": "PLZ_PK_J3",
+      "b": "PLZ_E_190",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.2,
+      "corridor_tolerance": 1.5
+    },
+    {
+      "a": "FAC_0_0",
+      "b": "FAC_0_1",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.4
+    },
+    {
+      "a": "FAC_0_1",
+      "b": "FAC_0_2",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.4
+    },
+    {
+      "a": "FAC_0_2",
+      "b": "FAC_0_3",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.4
+    },
+    {
+      "a": "FAC_0_3",
+      "b": "FAC_0_4",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.4
+    },
+    {
+      "a": "FAC_1_0",
+      "b": "FAC_1_1",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_1_1",
+      "b": "FAC_1_2",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_1_2",
+      "b": "FAC_1_3",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_1_3",
+      "b": "FAC_1_4",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_2_0",
+      "b": "FAC_2_1",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.4
+    },
+    {
+      "a": "FAC_2_1",
+      "b": "FAC_2_2",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.4
+    },
+    {
+      "a": "FAC_2_2",
+      "b": "FAC_PACK_J",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.4
+    },
+    {
+      "a": "FAC_PACK_J",
+      "b": "FAC_2_3",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.4
+    },
+    {
+      "a": "FAC_2_3",
+      "b": "FAC_2_4",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.4
+    },
+    {
+      "a": "FAC_0_0",
+      "b": "FAC_1_0",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_1_0",
+      "b": "FAC_2_0",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_0_4",
+      "b": "FAC_1_4",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_1_4",
+      "b": "FAC_2_4",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_0_1",
+      "b": "FAC_JL_1",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_JL_1",
+      "b": "FAC_1_1",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_1_1",
+      "b": "FAC_JR_1",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_JR_1",
+      "b": "FAC_2_1",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_0_2",
+      "b": "FAC_JL_2",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_JL_2",
+      "b": "FAC_1_2",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_1_2",
+      "b": "FAC_JR_2",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_JR_2",
+      "b": "FAC_2_2",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_0_3",
+      "b": "FAC_JL_3",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_JL_3",
+      "b": "FAC_1_3",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_1_3",
+      "b": "FAC_JR_3",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "FAC_JR_3",
+      "b": "FAC_2_3",
+      "oneway": false,
+      "lane": "double",
+      "width": 4.0,
+      "corridor_tolerance": 1.2
+    },
+    {
+      "a": "PLZ_E_95",
+      "b": "DOOR_N_NODE",
+      "oneway": false,
+      "lane": "single",
+      "width": 3.4,
+      "speed_limit": 0.8,
+      "corridor": "DOOR_N"
+    },
+    {
+      "a": "DOOR_N_NODE",
+      "b": "FAC_0_1",
+      "oneway": false,
+      "lane": "single",
+      "width": 3.4,
+      "speed_limit": 0.8,
+      "corridor": "DOOR_N"
+    },
+    {
+      "a": "PLZ_E_-95",
+      "b": "DOOR_S_NODE",
+      "oneway": false,
+      "lane": "single",
+      "width": 3.4,
+      "speed_limit": 0.8,
+      "corridor": "DOOR_S"
+    },
+    {
+      "a": "DOOR_S_NODE",
+      "b": "FAC_0_3",
+      "oneway": false,
+      "lane": "single",
+      "width": 3.4,
+      "speed_limit": 0.8,
+      "corridor": "DOOR_S"
+    },
+    {
+      "a": "FAC_JL_1",
+      "b": "CNC1_STN",
+      "oneway": false,
+      "lane": "single",
+      "width": 3.2,
+      "corridor": "SPUR_CNC1"
+    },
+    {
+      "a": "FAC_JR_1",
+      "b": "CNC2_STN",
+      "oneway": false,
+      "lane": "single",
+      "width": 3.2,
+      "corridor": "SPUR_CNC2"
+    },
+    {
+      "a": "FAC_JL_2",
+      "b": "ASM1_STN",
+      "oneway": false,
+      "lane": "single",
+      "width": 3.2,
+      "corridor": "SPUR_ASM1"
+    },
+    {
+      "a": "FAC_JR_2",
+      "b": "ASM2_STN",
+      "oneway": false,
+      "lane": "single",
+      "width": 3.2,
+      "corridor": "SPUR_ASM2"
+    },
+    {
+      "a": "FAC_JL_3",
+      "b": "ASM3_STN",
+      "oneway": false,
+      "lane": "single",
+      "width": 3.2,
+      "corridor": "SPUR_ASM3"
+    },
+    {
+      "a": "FAC_JR_3",
+      "b": "QC1_STN",
+      "oneway": false,
+      "lane": "single",
+      "width": 3.2,
+      "corridor": "SPUR_QC1"
+    },
+    {
+      "a": "FAC_PACK_J",
+      "b": "PACK1_STN",
+      "oneway": false,
+      "lane": "single",
+      "width": 3.2,
+      "corridor": "SPUR_PACK1"
+    }
+  ],
+  "stations": [
+    {
+      "id": "CNC_1",
+      "node": "CNC1_STN",
+      "transfer_s": 5.0
+    },
+    {
+      "id": "CNC_2",
+      "node": "CNC2_STN",
+      "transfer_s": 5.0
+    },
+    {
+      "id": "ASM_1",
+      "node": "ASM1_STN",
+      "transfer_s": 5.0
+    },
+    {
+      "id": "ASM_2",
+      "node": "ASM2_STN",
+      "transfer_s": 5.0
+    },
+    {
+      "id": "ASM_3",
+      "node": "ASM3_STN",
+      "transfer_s": 5.0
+    },
+    {
+      "id": "QC_1",
+      "node": "QC1_STN",
+      "transfer_s": 4.0
+    },
+    {
+      "id": "PACK_1",
+      "node": "PACK1_STN",
+      "transfer_s": 6.0
+    }
+  ],
+  "docks": [
+    {
+      "id": "REC_1",
+      "node": "REC_1"
+    },
+    {
+      "id": "SHIP_1",
+      "node": "SHIP_1"
+    },
+    {
+      "id": "SHIP_2",
+      "node": "SHIP_2"
+    },
+    {
+      "id": "CHG_1",
+      "node": "CHG_1"
+    },
+    {
+      "id": "CHG_2",
+      "node": "CHG_2"
+    },
+    {
+      "id": "CHG_3",
+      "node": "CHG_3"
+    },
+    {
+      "id": "CHG_4",
+      "node": "CHG_4"
+    }
+  ],
+  "sectors": [
+    {
+      "id": "zone_warehouse",
+      "kind": "warehouse_zone",
+      "polygon": [
+        [
+          -39.5,
+          -24.5
+        ],
+        [
+          -12.5,
+          -24.5
+        ],
+        [
+          -12.5,
+          24.5
+        ],
+        [
+          -39.5,
+          24.5
+        ]
+      ]
+    },
+    {
+      "id": "plaza_freespace",
+      "kind": "free_space",
+      "polygon": [
+        [
+          -12.2,
+          -16.5
+        ],
+        [
+          10.8,
+          -16.5
+        ],
+        [
+          10.8,
+          17.5
+        ],
+        [
+          -12.2,
+          17.5
+        ]
+      ]
+    },
+    {
+      "id": "zone_charging",
+      "kind": "charging_zone",
+      "polygon": [
+        [
+          -10.0,
+          -24.6
+        ],
+        [
+          10.0,
+          -24.6
+        ],
+        [
+          10.0,
+          -20.2
+        ],
+        [
+          -10.0,
+          -20.2
+        ]
+      ]
+    },
+    {
+      "id": "zone_factory",
+      "kind": "factory_zone",
+      "polygon": [
+        [
+          12.6,
+          -24.5
+        ],
+        [
+          39.5,
+          -24.5
+        ],
+        [
+          39.5,
+          24.5
+        ],
+        [
+          12.6,
+          24.5
+        ]
+      ]
+    },
+    {
+      "id": "factory_speed",
+      "kind": "speed_limit",
+      "speed_limit": 0.9,
+      "polygon": [
+        [
+          18.0,
+          -10.5
+        ],
+        [
+          37.5,
+          -10.5
+        ],
+        [
+          37.5,
+          16.5
+        ],
+        [
+          18.0,
+          16.5
+        ]
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "id": "plaza_crosswalk_mid",
+      "points": [
+        [
+          -9.5,
+          4.8
+        ],
+        [
+          9.5,
+          4.8
+        ]
+      ],
+      "speed": 1.0,
+      "pause_s": 3.0,
+      "pause_at": "ends",
+      "loop": false
+    },
+    {
+      "id": "plaza_crosswalk_south",
+      "points": [
+        [
+          -6.0,
+          -14.0
+        ],
+        [
+          6.0,
+          -14.0
+        ]
+      ],
+      "speed": 1.1,
+      "pause_s": 3.0,
+      "pause_at": "ends",
+      "loop": false
+    },
+    {
+      "id": "picker_wh_a2",
+      "points": [
+        [
+          -26.5,
+          -3.7
+        ],
+        [
+          -22.0,
+          -3.7
+        ],
+        [
+          -17.5,
+          -3.7
+        ]
+      ],
+      "speed": 0.8,
+      "pause_s": 5.0,
+      "pause_at": "points",
+      "loop": false
+    },
+    {
+      "id": "picker_wh_a3",
+      "points": [
+        [
+          -26.5,
+          1.3
+        ],
+        [
+          -22.0,
+          1.3
+        ],
+        [
+          -17.5,
+          1.3
+        ]
+      ],
+      "speed": 0.8,
+      "pause_s": 5.0,
+      "pause_at": "points",
+      "loop": false
+    },
+    {
+      "id": "factory_cnc_tech",
+      "points": [
+        [
+          18.5,
+          11.5
+        ],
+        [
+          31.5,
+          11.5
+        ]
+      ],
+      "speed": 0.9,
+      "pause_s": 4.0,
+      "pause_at": "ends",
+      "loop": false
+    },
+    {
+      "id": "factory_asm_op",
+      "points": [
+        [
+          18.5,
+          -1.2
+        ],
+        [
+          31.5,
+          -1.2
+        ]
+      ],
+      "speed": 0.9,
+      "pause_s": 4.0,
+      "pause_at": "ends",
+      "loop": false
+    }
+  ],
+  "doors": [
+    {
+      "id": "DOOR_N",
+      "node": "DOOR_N_NODE",
+      "center": [
+        12.0,
+        9.5
+      ],
+      "size": [
+        0.35,
+        3.6
+      ],
+      "open_s": 1.2,
+      "hold_s": 3.5
+    },
+    {
+      "id": "DOOR_S",
+      "node": "DOOR_S_NODE",
+      "center": [
+        12.0,
+        -9.5
+      ],
+      "size": [
+        0.35,
+        3.6
+      ],
+      "open_s": 1.2,
+      "hold_s": 3.5
+    }
+  ],
+  "cells": [
+    {
+      "id": "CNC_1",
+      "kind": "machining",
+      "input_node": "CNC1_STN",
+      "output_node": "CNC1_STN",
+      "buffer_capacity": 6,
+      "initial_buffer": 4,
+      "consume_period_s": 55.0,
+      "low_threshold": 2
+    },
+    {
+      "id": "CNC_2",
+      "kind": "machining",
+      "input_node": "CNC2_STN",
+      "output_node": "CNC2_STN",
+      "buffer_capacity": 6,
+      "initial_buffer": 4,
+      "consume_period_s": 60.0,
+      "low_threshold": 2
+    },
+    {
+      "id": "ASM_1",
+      "kind": "assembly",
+      "input_node": "ASM1_STN",
+      "output_node": "ASM1_STN",
+      "buffer_capacity": 6,
+      "initial_buffer": 3,
+      "consume_period_s": 45.0,
+      "low_threshold": 2
+    },
+    {
+      "id": "ASM_2",
+      "kind": "assembly",
+      "input_node": "ASM2_STN",
+      "output_node": "ASM2_STN",
+      "buffer_capacity": 6,
+      "initial_buffer": 4,
+      "consume_period_s": 50.0,
+      "low_threshold": 2
+    },
+    {
+      "id": "ASM_3",
+      "kind": "assembly",
+      "input_node": "ASM3_STN",
+      "output_node": "ASM3_STN",
+      "buffer_capacity": 6,
+      "initial_buffer": 3,
+      "consume_period_s": 45.0,
+      "low_threshold": 2
+    },
+    {
+      "id": "QC_1",
+      "kind": "qc",
+      "input_node": "QC1_STN",
+      "output_node": "QC1_STN",
+      "buffer_capacity": 6,
+      "initial_buffer": 5,
+      "consume_period_s": 65.0,
+      "low_threshold": 2
+    }
+  ],
+  "dynamic_obstacles": [
+    {
+      "id": "TP_PLAZA_MID",
+      "center": [
+        -5.5,
+        0.5
+      ],
+      "size": [
+        1.3,
+        1.3
+      ],
+      "height": 1.0,
+      "active_from_s": 15.0,
+      "active_to_s": 1800.0
+    },
+    {
+      "id": "TP_PLAZA_NORTH",
+      "center": [
+        4.2,
+        9.5
+      ],
+      "size": [
+        1.3,
+        1.3
+      ],
+      "height": 1.0,
+      "active_from_s": 30.0,
+      "active_to_s": 1800.0
+    }
+  ]
+}

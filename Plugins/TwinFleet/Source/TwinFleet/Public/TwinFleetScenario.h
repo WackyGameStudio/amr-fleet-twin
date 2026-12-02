@@ -12,6 +12,8 @@ struct TWINFLEET_API FTwinScenarioOrder
 	int32 Priority = 0;
 	/** Robot index that must take the order ("robot": 0-based), INDEX_NONE = any. */
 	int32 Robot = INDEX_NONE;
+	/** Required robot capability ("tote" | "pallet"), empty = any. */
+	FString Capability;
 	/** "transport" (slots from / to) or empty for explicit tasks. */
 	FString Macro;
 	TMap<FString, FString> Slots;
@@ -47,6 +49,12 @@ struct TWINFLEET_API FTwinScenario
 	FString SourcePath;
 	FString LayoutPath = TEXT("layouts/w1_base.json");
 	FString RobotPath = TEXT("robots/amr_small.json");
+	struct FFleetGroup
+	{
+		FString RobotPath;
+		int32 Count = 0;
+	};
+	TArray<FFleetGroup> FleetGroups;
 	int32 NumRobots = 4;
 	TArray<FString> StartNodes;
 	double DurationSeconds = 3600.0;

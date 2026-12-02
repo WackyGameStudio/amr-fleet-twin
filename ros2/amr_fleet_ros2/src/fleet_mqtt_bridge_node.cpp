@@ -11,6 +11,8 @@
 
 #include "amr_fleet_interfaces/msg/fleet_kpi.hpp"
 #include "amr_fleet_interfaces/srv/dispatch_order.hpp"
+#include "amr_fleet_interfaces/srv/robot_command.hpp"
+#include "amr_fleet_interfaces/srv/zone_control.hpp"
 #include "amr_fleet_ros2/protocol_parser.hpp"
 #include "geometry_msgs/msg/pose_array.hpp"
 #include "nav_msgs/msg/odometry.hpp"
@@ -44,6 +46,12 @@ public:
     dispatch_srv_ = create_service<amr_fleet_interfaces::srv::DispatchOrder>(
       "/fleet/dispatch_order",
       std::bind(&FleetMqttBridgeNode::HandleDispatchOrder, this, std::placeholders::_1, std::placeholders::_2));
+    robot_cmd_srv_ = create_service<amr_fleet_interfaces::srv::RobotCommand>(
+      "/fleet/robot_command",
+      std::bind(&FleetMqttBridgeNode::HandleRobotCommand, this, std::placeholders::_1, std::placeholders::_2));
+    zone_ctrl_srv_ = create_service<amr_fleet_interfaces::srv::ZoneControl>(
+      "/fleet/zone_control",
+      std::bind(&FleetMqttBridgeNode::HandleZoneControl, this, std::placeholders::_1, std::placeholders::_2));
 
     mosquitto_lib_init();
     mosq_ = mosquitto_new("amr_fleet_ros2_bridge", true, this);
@@ -204,6 +212,16 @@ private:
         acks_[ack.order_id] = std::move(ack);
         ack_cv_.notify_all();
       }
+      return;
+    }
+
+    if (topic == topic_prefix_ + "/robot/command/ack" || topic == topic_prefix_ + "/zone/control/ack") {
+      amr_fleet_ros2::CommandAck ack;
+      if (amr_fleet_ros2::ParseCommandAckJson(payload, ack) && !ack.request_id.empty()) {
+        std::lock_guard<std::mutex> lock(ack_mutex_);
+        cmd_acks_[ack.request_id] = std::move(ack);
+        ack_cv_.notify_all();
+      }
     }
   }
 
@@ -253,10 +271,60 @@ private:
     res->reason = ack.reason;
   }
 
+  template<typename ResponseT>
+  void PublishCommandAndWaitAck(const std::string & topic, const std::string & request_id,
+    const std::string & body, ResponseT & res)
+  {
+    {
+      std::lock_guard<std::mutex> lock(ack_mutex_);
+      cmd_acks_.erase(request_id);
+    }
+    const int rc = mosquitto_publish(
+      mosq_, nullptr, topic.c_str(), static_cast<int>(body.size()), body.data(), 1, false);
+    if (rc != MOSQ_ERR_SUCCESS) {
+      res->accepted = false;
+      res->reason = std::string("MQTT publish failed: ") + mosquitto_strerror(rc);
+      return;
+    }
+    std::unique_lock<std::mutex> lock(ack_mutex_);
+    const auto deadline = std::chrono::steady_clock::now() +
+      std::chrono::duration<double>(ack_timeout_sec_);
+    const bool got = ack_cv_.wait_until(lock, deadline, [&]() {
+      return cmd_acks_.find(request_id) != cmd_acks_.end();
+    });
+    if (!got) {
+      res->accepted = false;
+      res->reason = "Timed out waiting for command ack";
+      return;
+    }
+    const auto & ack = cmd_acks_.at(request_id);
+    res->accepted = ack.accepted;
+    res->reason = ack.reason;
+  }
+
+  void HandleRobotCommand(
+    const std::shared_ptr<amr_fleet_interfaces::srv::RobotCommand::Request> req,
+    std::shared_ptr<amr_fleet_interfaces::srv::RobotCommand::Response> res)
+  {
+    const std::string req_id = "rcmd_" + std::to_string(++cmd_seq_);
+    PublishCommandAndWaitAck(topic_prefix_ + "/robot/command", req_id,
+      amr_fleet_ros2::SerializeRobotCommand(*req, req_id), res);
+  }
+
+  void HandleZoneControl(
+    const std::shared_ptr<amr_fleet_interfaces::srv::ZoneControl::Request> req,
+    std::shared_ptr<amr_fleet_interfaces::srv::ZoneControl::Response> res)
+  {
+    const std::string req_id = "zctrl_" + std::to_string(++cmd_seq_);
+    PublishCommandAndWaitAck(topic_prefix_ + "/zone/control", req_id,
+      amr_fleet_ros2::SerializeZoneControl(*req, req_id), res);
+  }
+
   std::string mqtt_host_;
   int mqtt_port_ = 1883;
   std::string topic_prefix_;
   double ack_timeout_sec_ = 5.0;
+  int64_t cmd_seq_ = 0;
 
   struct mosquitto * mosq_ = nullptr;
 
@@ -271,10 +339,13 @@ private:
   std::unique_ptr<tf2_ros::TransformBroadcaster> tf_broadcaster_;
   std::unique_ptr<tf2_ros::StaticTransformBroadcaster> static_tf_broadcaster_;
   rclcpp::Service<amr_fleet_interfaces::srv::DispatchOrder>::SharedPtr dispatch_srv_;
+  rclcpp::Service<amr_fleet_interfaces::srv::RobotCommand>::SharedPtr robot_cmd_srv_;
+  rclcpp::Service<amr_fleet_interfaces::srv::ZoneControl>::SharedPtr zone_ctrl_srv_;
 
   std::mutex ack_mutex_;
   std::condition_variable ack_cv_;
   std::map<std::string, amr_fleet_ros2::OrderAck> acks_;
+  std::map<std::string, amr_fleet_ros2::CommandAck> cmd_acks_;
 };
 
 }  // namespace

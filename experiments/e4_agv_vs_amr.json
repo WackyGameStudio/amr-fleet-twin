@@ -1,0 +1,16 @@
+{
+  "format": "amrtwin-experiment",
+  "format_version": 1,
+  "id": "e4_agv_vs_amr",
+  "title": "E4 AGV (rail) vs Hybrid AMR (ORCA + smooth corners + dynamic reroute) on f1_factory_warehouse",
+  "question": "How much does hybrid AMR navigation improve throughput and cut deadlocks/wait share vs rail AGV mode in a mixed factory-warehouse with dynamic obstacles and human workers?",
+  "base": "scenarios/factory_v2_amr.json",
+  "overrides": { "duration_s": 1800, "warmup_s": 180, "charge_policy": "off" },
+  "matrix": {
+    "nav_mode": ["rail", "amr"],
+    "workers.count": [0, 2]
+  },
+  "seeds": [1, 2, 3],
+  "table": ["throughput", "wait_fraction", "deadlocks", "detours", "reroutes", "protective_h", "collisions"],
+  "plot": { "x": "nav_mode", "series": "workers.count", "metrics": ["throughput", "deadlocks", "wait_fraction"] }
+}

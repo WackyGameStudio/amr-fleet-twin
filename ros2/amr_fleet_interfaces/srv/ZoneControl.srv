@@ -1,0 +1,6 @@
+string zone_id
+string kind
+bool active
+---
+bool accepted
+string reason

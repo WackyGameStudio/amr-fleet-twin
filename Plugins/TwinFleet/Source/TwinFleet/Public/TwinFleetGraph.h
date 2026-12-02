@@ -37,7 +37,8 @@ public:
 	 * Fastest path as a node sequence (From first, To last). Nodes in BlockedNodes are not entered (From and To are
 	 * always allowed). Returns false if To is unreachable.
 	 */
-	bool FindPath(int32 From, int32 To, TArray<int32>& OutNodes, double* OutSeconds = nullptr, const TSet<int32>* BlockedNodes = nullptr) const;
+	bool FindPath(int32 From, int32 To, TArray<int32>& OutNodes, double* OutSeconds = nullptr, const TSet<int32>* BlockedNodes = nullptr,
+		const TMap<int32, double>* EdgePenalties = nullptr, const TSet<int32>* BlockedEdges = nullptr) const;
 
 	/** Travel times without turn penalty from From to every node (Dijkstra), not entering Blocked nodes. Unreachable = max. */
 	void TravelTimes(int32 From, TArray<double>& OutSeconds, const TSet<int32>* BlockedNodes = nullptr) const;

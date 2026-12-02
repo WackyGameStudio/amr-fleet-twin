@@ -290,4 +290,52 @@ std::string SerializeDispatchOrder(
   return body.dump();
 }
 
+bool ParseCommandAckJson(
+  const std::string & payload,
+  CommandAck & out_ack)
+{
+  nlohmann::json root;
+  try {
+    root = nlohmann::json::parse(payload);
+  } catch (...) {
+    return false;
+  }
+  if (!root.is_object() || !root.contains("accepted")) {
+    return false;
+  }
+  out_ack.request_id = SafeNullableString(root, "request_id");
+  out_ack.accepted = root.value("accepted", false);
+  out_ack.reason = SafeNullableString(root, "reason");
+  return true;
+}
+
+std::string SerializeRobotCommand(
+  const amr_fleet_interfaces::srv::RobotCommand::Request & req,
+  const std::string & request_id)
+{
+  nlohmann::json body;
+  body["schema_version"] = 1;
+  if (!request_id.empty()) {
+    body["request_id"] = request_id;
+  }
+  body["robot"] = req.robot_id;
+  body["command"] = req.command;
+  return body.dump();
+}
+
+std::string SerializeZoneControl(
+  const amr_fleet_interfaces::srv::ZoneControl::Request & req,
+  const std::string & request_id)
+{
+  nlohmann::json body;
+  body["schema_version"] = 1;
+  if (!request_id.empty()) {
+    body["request_id"] = request_id;
+  }
+  body["zone_id"] = req.zone_id;
+  body["kind"] = req.kind.empty() ? "maintenance" : req.kind;
+  body["active"] = req.active;
+  return body.dump();
+}
+
 }  // namespace amr_fleet_ros2

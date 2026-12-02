@@ -73,6 +73,25 @@ void FTwinTrafficController::Build(const FTwinLayout& Layout, const FTwinFleetGr
 
 	NodeOwners.Init(INDEX_NONE, NumNodes);
 	CorridorOwners.Init(INDEX_NONE, CorridorNames.Num());
+	FreeSpaceTransitNodes.Reset();
+	TArray<bool> NodeIncidentStrict;
+	NodeIncidentStrict.Init(false, NumNodes);
+	for (const FTwinLayoutEdge& Edge : Layout.Edges)
+	{
+		if (Edge.CorridorTolerance < 0.8)
+		{
+			NodeIncidentStrict[Edge.A] = true;
+			NodeIncidentStrict[Edge.B] = true;
+		}
+	}
+	for (int32 NodeIdx = 0; NodeIdx < NumNodes; ++NodeIdx)
+	{
+		if (Layout.Nodes[NodeIdx].Kind == TEXT("waypoint") && NodeInterior[NodeIdx] == INDEX_NONE
+			&& (Layout.IsInFreeSpace(Positions[NodeIdx]) || !NodeIncidentStrict[NodeIdx]))
+		{
+			FreeSpaceTransitNodes.Add(NodeIdx);
+		}
+	}
 	Robots.Reset();
 }
 
@@ -199,7 +218,11 @@ int32 FTwinTrafficController::Advance(int32 Robot, const TArray<int32>& Path, in
 		Blockers.Reset();
 		for (int32 Index = Hold + 1; Index <= End; ++Index)
 		{
-			CollectNodeBlockers(Robot, Path[Index], Blockers);
+			const bool bSkipTransitNode = Settings.bAllowFreeSpaceTransit && Index < Last && FreeSpaceTransitNodes.Contains(Path[Index]);
+			if (!bSkipTransitNode)
+			{
+				CollectNodeBlockers(Robot, Path[Index], Blockers);
+			}
 			const int32 Corridor = CorridorOfArc(Path[Index - 1], Path[Index]);
 			if (Corridor != INDEX_NONE && CorridorOwners[Corridor] != INDEX_NONE && CorridorOwners[Corridor] != Robot)
 			{
@@ -214,7 +237,11 @@ int32 FTwinTrafficController::Advance(int32 Robot, const TArray<int32>& Path, in
 		}
 		for (int32 Index = Hold + 1; Index <= End; ++Index)
 		{
-			TakeNode(Robot, Path[Index]);
+			const bool bSkipTransitNode = Settings.bAllowFreeSpaceTransit && Index < Last && FreeSpaceTransitNodes.Contains(Path[Index]);
+			if (!bSkipTransitNode)
+			{
+				TakeNode(Robot, Path[Index]);
+			}
 			const int32 Corridor = CorridorOfArc(Path[Index - 1], Path[Index]);
 			if (Corridor != INDEX_NONE)
 			{

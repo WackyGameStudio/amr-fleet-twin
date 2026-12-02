@@ -12,6 +12,10 @@ struct TWINFLEET_API FTwinFollowerParams
 	double Lookahead = 0.8;
 	/** Turns sharper than this at a waypoint are taken by stopping and rotating in place (deg). */
 	double RotateInPlaceDeg = 35.0;
+	/** Smooth corner following in HybridAmr mode: corners gentler than SmoothRotateThresholdDeg are driven continuously. */
+	bool bSmoothCorners = false;
+	double SmoothRotateThresholdDeg = 115.0;
+	double MaxLateralAccel = 0.8;
 	/** Position tolerance at stop points (m). */
 	double GoalTolerance = 0.05;
 	/** Heading tolerance when rotating in place (deg). */
@@ -61,6 +65,9 @@ public:
 	bool IsHeld() const;
 
 	FTwinDiffDriveCommand Update(const FTwinDiffDriveState& State, const FTwinDiffDriveParams& Dynamics, const FTwinFollowerParams& Params);
+	/** Compute desired Pure-Pursuit target point and reference speed for local avoidance (without advancing internal Segment/Mode). */
+	bool ComputeGuidance(const FTwinDiffDriveState& State, const FTwinDiffDriveParams& Dynamics, const FTwinFollowerParams& Params,
+		FVector2D& OutTargetPoint, double& OutDesiredSpeed) const;
 
 	ETwinFollowerMode GetMode() const { return Mode; }
 	bool IsDone() const { return Mode == ETwinFollowerMode::Done; }

@@ -38,6 +38,45 @@ struct TWINFLEET_API FTwinLayoutEdge
 	double SpeedLimit = 0.0;
 	/** Single-lane corridor this edge belongs to (reserved as a whole by traffic control). Empty = none. */
 	FString Corridor;
+	/** Lateral detour tolerance (m) allowed around this edge in HybridAmr mode (0 = strict corridor). */
+	double CorridorTolerance = 0.0;
+};
+
+struct TWINFLEET_API FTwinLayoutDoor
+{
+	FString Id;
+	int32 Node = INDEX_NONE;
+	FVector2D Center = FVector2D::ZeroVector;
+	FVector2D Size = FVector2D(0.3, 3.0);
+	double OpenSeconds = 1.5;
+	double HoldSeconds = 4.0;
+};
+
+struct TWINFLEET_API FTwinLayoutCell
+{
+	FString Id;
+	FString Kind; // machining | assembly | qc | packing
+	int32 InputNode = INDEX_NONE;
+	int32 OutputNode = INDEX_NONE;
+	int32 BufferCapacity = 6;
+	int32 InitialBuffer = 4;
+	double ConsumePeriodSeconds = 45.0;
+	int32 LowThreshold = 2;
+};
+
+struct TWINFLEET_API FTwinLayoutDynamicObstacle
+{
+	FString Id;
+	FVector2D Center = FVector2D::ZeroVector;
+	FVector2D Size = FVector2D(1.0, 1.0);
+	double Height = 1.0;
+	double ActiveFromSeconds = -1.0;
+	double ActiveToSeconds = -1.0;
+
+	bool IsActiveAt(double SimTime) const
+	{
+		return ActiveFromSeconds >= 0.0 && SimTime >= ActiveFromSeconds && (ActiveToSeconds < 0.0 || SimTime < ActiveToSeconds);
+	}
 };
 
 struct TWINFLEET_API FTwinLayoutStation
@@ -90,9 +129,13 @@ struct TWINFLEET_API FTwinLayout
 	TArray<FTwinLayoutDock> Docks;
 	TArray<FTwinLayoutSector> Sectors;
 	TArray<FTwinLayoutWorkerRoute> Workers;
+	TArray<FTwinLayoutDoor> Doors;
+	TArray<FTwinLayoutCell> Cells;
+	TArray<FTwinLayoutDynamicObstacle> DynamicObstacles;
 
 	int32 FindNode(const FString& NodeId) const;
 	TArray<int32> NodesOfKind(const FString& Kind) const;
+	bool IsInFreeSpace(const FVector2D& Point) const;
 
 	/** Parse a layout. All problems are reported at once (one per line) in OutErrors. */
 	static bool Parse(const FString& Text, const FString& SourceName, FTwinLayout& Out, FString& OutErrors);

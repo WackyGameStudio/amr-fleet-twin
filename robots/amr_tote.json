@@ -1,0 +1,48 @@
+{
+  "format": "amrtwin-robot",
+  "format_version": 1,
+  "id": "amr_tote",
+  "capability": "tote",
+  "description": "Fast small tote AMR for warehouse-to-line-side JIT supply and empty return milkruns.",
+  "footprint": { "length": 0.65, "width": 0.48, "height": 0.34 },
+  "payload_kg": 80,
+  "battery": {
+    "capacity_wh": 240.0,
+    "drain_idle_w": 25.0,
+    "drain_drive_w": 110.0,
+    "drain_loaded_w": 150.0,
+    "charge_power_w": 600.0,
+    "critical_soc": 0.22,
+    "opportunity_soc": 0.55,
+    "resume_soc": 0.85
+  },
+  "dynamics": {
+    "model": "diff_drive",
+    "max_speed": 1.4,
+    "max_reverse_speed": 0.35,
+    "max_accel": 0.8,
+    "max_decel": 1.2,
+    "max_yaw_rate_deg_s": 110.0,
+    "max_yaw_accel_deg_s2": 220.0,
+    "step_hz": 50.0
+  },
+  "follower": {
+    "lookahead": 0.85,
+    "rotate_in_place_deg": 35.0,
+    "goal_tolerance": 0.05,
+    "heading_tolerance_deg": 3.0,
+    "corner_speed": 0.5,
+    "yaw_gain": 2.8
+  },
+  "safety": {
+    "scanner": { "x": 0.28, "y": 0.0, "yaw_deg": 0.0, "angle_min_deg": -135.0, "angle_max_deg": 135.0, "resolution_deg": 1.0, "range_min": 0.05, "range_max": 8.0, "rate_hz": 25.0 },
+    "reaction_s": 0.1,
+    "margin": 0.1,
+    "lateral_margin": 0.1,
+    "warning_s": 1.0,
+    "warning_min": 0.5,
+    "warning_speed": 0.35,
+    "restart_delay_s": 1.0,
+    "band_speeds": [0.25, 0.5, 0.75, 1.0, 1.2, 1.4]
+  }
+}

@@ -29,6 +29,13 @@ METRICS: list[tuple[str, str, str, str]] = [
     ("worker_contacts", "workers.contacts", "작업자 접촉", "{:.1f}"),
     ("worker_close_h", "workers.close_calls_per_hour", "근접(<0.3 m)/h", "{:.0f}"),
     ("worker_gap", "workers.min_gap_m", "작업자 최소 이격 m", "{:.2f}"),
+    ("detours", "traffic_control.local_detours", "국지 회피", "{:.1f}"),
+    ("reroutes", "traffic_control.dynamic_reroutes", "동적 재경로", "{:.1f}"),
+    ("charging_s", "battery.charging_s", "충전 시간 s", "{:.1f}"),
+    ("mean_soc", "battery.mean_soc", "평균 잔량", "{:.1%}"),
+    ("low_battery", "battery.low_battery_events", "저전력 경보", "{:.1f}"),
+    ("starvation_s", "factory.line_starvation_s", "라인 결품 s", "{:.1f}"),
+    ("door_wait_s", "factory.door_wait_s", "문 대기 s", "{:.1f}"),
 ]
 
 # Default table columns (the CSV always has every metric).
@@ -46,6 +53,13 @@ PLOT_LABELS = {
     "warning": "slowed time fraction",
     "wait_fraction": "traffic wait fraction",
     "deadlocks": "deadlocks per run",
+    "detours": "ORCA local detours",
+    "reroutes": "dynamic reroutes",
+    "charging_s": "total charging time (s)",
+    "mean_soc": "mean battery SoC",
+    "low_battery": "low-battery alarms",
+    "starvation_s": "line starvation time (s)",
+    "door_wait_s": "door interlock wait (s)",
 }
 
 

@@ -42,6 +42,9 @@ namespace
 		case ETwinRobotActivity::Work: return TEXT("working");
 		case ETwinRobotActivity::Return: return TEXT("returning");
 		case ETwinRobotActivity::Recover: return TEXT("recovering");
+		case ETwinRobotActivity::Charge: return TEXT("charging");
+		case ETwinRobotActivity::Paused: return TEXT("paused");
+		case ETwinRobotActivity::Fault: return TEXT("fault");
 		default: return TEXT("idle");
 		}
 	}
@@ -74,7 +77,15 @@ void FTwinFleetLink::Reset(const FSettings& InSettings)
 
 TArray<FString> FTwinFleetLink::SubscriptionFilters() const
 {
-	return {Settings.Prefix + TEXT("/orders/submit")};
+	TArray<FString> Filters{Settings.Prefix + TEXT("/orders/submit")};
+	if (Settings.bEnableControlTopics)
+	{
+		Filters.Add(Settings.Prefix + TEXT("/robot/command"));
+		Filters.Add(Settings.Prefix + TEXT("/zone/control"));
+		Filters.Add(TEXT("vda5050/v2/twinfleet/+/instantActions"));
+		Filters.Add(TEXT("vda5050/v2/twinfleet/+/order"));
+	}
+	return Filters;
 }
 
 TSharedRef<FJsonObject> FTwinFleetLink::Header(const FTwinFleetSim& Sim)
@@ -141,6 +152,213 @@ void FTwinFleetLink::Status(const FTwinFleetSim& Sim, const FTwinFleetEvent& Eve
 
 void FTwinFleetLink::HandleInbound(FTwinFleetSim& Sim, const FString& Topic, const FString& Payload, TArray<FTwinLinkMessage>& Out)
 {
+	auto FindRobotIdByName = [&Sim](const FString& Name) -> int32
+	{
+		for (const FTwinFleetRobot& R : Sim.GetRobots())
+		{
+			if (R.Name.Equals(Name, ESearchCase::IgnoreCase))
+			{
+				return R.Id;
+			}
+		}
+		return INDEX_NONE;
+	};
+	auto EmitVdaState = [&](const FTwinFleetRobot& R)
+	{
+		TSharedRef<FJsonObject> Body = Header(Sim);
+		Body->SetNumberField(TEXT("headerId"), static_cast<double>(NextSeq));
+		Body->SetStringField(TEXT("timestamp"), FDateTime::UtcNow().ToIso8601());
+		Body->SetStringField(TEXT("version"), TEXT("2.0.0"));
+		Body->SetStringField(TEXT("manufacturer"), TEXT("TwinFleet"));
+		Body->SetStringField(TEXT("serialNumber"), R.Name);
+		Body->SetStringField(TEXT("orderId"), Sim.GetOrders().IsValidIndex(R.Order) ? Sim.GetOrders()[R.Order].Id : TEXT(""));
+		Body->SetStringField(TEXT("lastNodeId"), NodeId(Sim, R.Node));
+		Body->SetBoolField(TEXT("driving"), R.State.Speed > 0.02);
+		Body->SetBoolField(TEXT("paused"), R.bPaused);
+		Body->SetBoolField(TEXT("operatingMode"), !R.bFaulted);
+		TSharedRef<FJsonObject> AgvPos = MakeShared<FJsonObject>();
+		AgvPos->SetNumberField(TEXT("x"), Round3(R.State.X));
+		AgvPos->SetNumberField(TEXT("y"), Round3(R.State.Y));
+		AgvPos->SetNumberField(TEXT("theta"), Round3(R.State.Yaw));
+		AgvPos->SetStringField(TEXT("mapId"), Sim.GetLayout().Id);
+		Body->SetObjectField(TEXT("agvPosition"), AgvPos);
+		TSharedRef<FJsonObject> Batt = MakeShared<FJsonObject>();
+		Batt->SetNumberField(TEXT("batteryCharge"), Round3(R.BatterySoc * 100.0));
+		Batt->SetBoolField(TEXT("charging"), R.Activity == ETwinRobotActivity::Charge);
+		Body->SetObjectField(TEXT("batteryState"), Batt);
+		Emit(TEXT("vda5050/v2/twinfleet/") + R.Name + TEXT("/state"), Body, 0, Out);
+	};
+
+	if (Topic == Settings.Prefix + TEXT("/robot/command"))
+	{
+		++Stats.Received;
+		TSharedPtr<FJsonObject> Root;
+		const TSharedRef<TJsonReader<TCHAR>> Reader = TJsonReaderFactory<TCHAR>::Create(Payload);
+		FString RobotName;
+		FString Cmd;
+		if (!FJsonSerializer::Deserialize(Reader, Root) || !Root.IsValid()
+			|| !Root->TryGetStringField(TEXT("robot"), RobotName) || !Root->TryGetStringField(TEXT("command"), Cmd))
+		{
+			++Stats.Malformed;
+			return;
+		}
+		const int32 RobotId = FindRobotIdByName(RobotName);
+		bool bOk = false;
+		FString Reason;
+		if (RobotId == INDEX_NONE)
+		{
+			Reason = FString::Printf(TEXT("unknown robot '%s'"), *RobotName);
+		}
+		else if (Cmd == TEXT("pause")) { bOk = Sim.SetRobotPaused(RobotId, true); }
+		else if (Cmd == TEXT("resume")) { bOk = Sim.SetRobotPaused(RobotId, false); }
+		else if (Cmd == TEXT("charge")) { bOk = Sim.SendRobotToCharge(RobotId); if (!bOk) { Reason = TEXT("no free charger reachable"); } }
+		else if (Cmd == TEXT("cancel")) { bOk = Sim.CancelRobotOrder(RobotId); if (!bOk) { Reason = TEXT("no active order"); } }
+		else if (Cmd == TEXT("fault")) { bOk = Sim.SetRobotFault(RobotId, true); }
+		else if (Cmd == TEXT("clear_fault")) { bOk = Sim.SetRobotFault(RobotId, false); }
+		else { Reason = FString::Printf(TEXT("unknown command '%s'"), *Cmd); }
+
+		TSharedRef<FJsonObject> AckBody = Header(Sim);
+		FString ReqId;
+		if (Root->TryGetStringField(TEXT("request_id"), ReqId))
+		{
+			AckBody->SetStringField(TEXT("request_id"), ReqId);
+		}
+		AckBody->SetStringField(TEXT("robot"), RobotName);
+		AckBody->SetStringField(TEXT("command"), Cmd);
+		AckBody->SetBoolField(TEXT("accepted"), bOk);
+		AckBody->SetStringField(TEXT("reason"), Reason);
+		Emit(Settings.Prefix + TEXT("/robot/command/ack"), AckBody, 1, Out);
+		return;
+	}
+
+	if (Topic == Settings.Prefix + TEXT("/zone/control"))
+	{
+		++Stats.Received;
+		TSharedPtr<FJsonObject> Root;
+		const TSharedRef<TJsonReader<TCHAR>> Reader = TJsonReaderFactory<TCHAR>::Create(Payload);
+		FString ZoneId;
+		if (!FJsonSerializer::Deserialize(Reader, Root) || !Root.IsValid() || !Root->TryGetStringField(TEXT("zone_id"), ZoneId))
+		{
+			++Stats.Malformed;
+			return;
+		}
+		FString Kind = TEXT("maintenance");
+		Root->TryGetStringField(TEXT("kind"), Kind);
+		bool bActive = true;
+		Root->TryGetBoolField(TEXT("active"), bActive);
+		bool bOk = false;
+		if (Kind == TEXT("obstacle")) { bOk = Sim.SetDynamicObstacleActive(ZoneId, bActive); }
+		else if (Kind == TEXT("jit")) { bOk = Sim.SubmitUrgentCellJit(ZoneId); }
+		else { bOk = Sim.SetMaintenanceZoneActive(ZoneId, bActive); }
+
+		TSharedRef<FJsonObject> AckBody = Header(Sim);
+		FString ReqId;
+		if (Root->TryGetStringField(TEXT("request_id"), ReqId))
+		{
+			AckBody->SetStringField(TEXT("request_id"), ReqId);
+		}
+		AckBody->SetStringField(TEXT("zone_id"), ZoneId);
+		AckBody->SetStringField(TEXT("kind"), Kind);
+		AckBody->SetBoolField(TEXT("active"), bActive);
+		AckBody->SetBoolField(TEXT("accepted"), bOk);
+		Emit(Settings.Prefix + TEXT("/zone/control/ack"), AckBody, 1, Out);
+		return;
+	}
+
+	if (Topic.StartsWith(TEXT("vda5050/v2/twinfleet/")) && Topic.EndsWith(TEXT("/instantActions")))
+	{
+		++Stats.Received;
+		FString Serial = Topic.Mid(21);
+		Serial.RemoveFromEnd(TEXT("/instantActions"));
+		const int32 RobotId = FindRobotIdByName(Serial);
+		if (RobotId == INDEX_NONE)
+		{
+			++Stats.Rejected;
+			return;
+		}
+		TSharedPtr<FJsonObject> Root;
+		const TSharedRef<TJsonReader<TCHAR>> Reader = TJsonReaderFactory<TCHAR>::Create(Payload);
+		const TArray<TSharedPtr<FJsonValue>>* Actions = nullptr;
+		if (!FJsonSerializer::Deserialize(Reader, Root) || !Root.IsValid() || !Root->TryGetArrayField(TEXT("actions"), Actions))
+		{
+			++Stats.Malformed;
+			return;
+		}
+		for (const TSharedPtr<FJsonValue>& Val : *Actions)
+		{
+			const TSharedPtr<FJsonObject>* ActObj = nullptr;
+			FString ActionType;
+			if (Val->TryGetObject(ActObj) && (*ActObj)->TryGetStringField(TEXT("actionType"), ActionType))
+			{
+				if (ActionType == TEXT("startPause")) { Sim.SetRobotPaused(RobotId, true); }
+				else if (ActionType == TEXT("stopPause")) { Sim.SetRobotPaused(RobotId, false); }
+				else if (ActionType == TEXT("cancelOrder")) { Sim.CancelRobotOrder(RobotId); }
+				else if (ActionType == TEXT("startCharging")) { Sim.SendRobotToCharge(RobotId); }
+				else if (ActionType == TEXT("clearFault")) { Sim.SetRobotFault(RobotId, false); }
+			}
+		}
+		EmitVdaState(Sim.GetRobots()[RobotId]);
+		return;
+	}
+
+	if (Topic.StartsWith(TEXT("vda5050/v2/twinfleet/")) && Topic.EndsWith(TEXT("/order")))
+	{
+		++Stats.Received;
+		FString Serial = Topic.Mid(21);
+		Serial.RemoveFromEnd(TEXT("/order"));
+		const int32 RobotId = Serial.Equals(TEXT("all"), ESearchCase::IgnoreCase) ? INDEX_NONE : FindRobotIdByName(Serial);
+		TSharedPtr<FJsonObject> Root;
+		const TSharedRef<TJsonReader<TCHAR>> Reader = TJsonReaderFactory<TCHAR>::Create(Payload);
+		FString VdaOrderId;
+		const TArray<TSharedPtr<FJsonValue>>* Nodes = nullptr;
+		if (!FJsonSerializer::Deserialize(Reader, Root) || !Root.IsValid()
+			|| !Root->TryGetStringField(TEXT("orderId"), VdaOrderId) || !Root->TryGetArrayField(TEXT("nodes"), Nodes) || Nodes->Num() == 0)
+		{
+			++Stats.Malformed;
+			return;
+		}
+		TArray<int32> NodeIndices;
+		for (const TSharedPtr<FJsonValue>& NVal : *Nodes)
+		{
+			const TSharedPtr<FJsonObject>* NObj = nullptr;
+			FString Nid;
+			if (NVal->TryGetObject(NObj) && (*NObj)->TryGetStringField(TEXT("nodeId"), Nid))
+			{
+				const int32 NodeIdx = Sim.GetLayout().FindNode(Nid);
+				if (NodeIdx != INDEX_NONE)
+				{
+					NodeIndices.Add(NodeIdx);
+				}
+			}
+		}
+		if (NodeIndices.Num() >= 2)
+		{
+			TArray<FTwinTask> Tasks;
+			FString Error;
+			FTwinMacro::Transport().Expand({{TEXT("from"), NodeIndices[0]}, {TEXT("to"), NodeIndices.Last()}}, Tasks, Error);
+			const int32 OrderIdx = Sim.GetOrders().Num();
+			External.Add(OrderIdx, VdaOrderId);
+			Sim.SubmitOrder(VdaOrderId, MoveTemp(Tasks), 1, TEXT("vda5050_transport"), RobotId);
+			++Stats.Accepted;
+		}
+		else if (NodeIndices.Num() == 1)
+		{
+			TArray<FTwinTask> Tasks;
+			FTwinTask& Move = Tasks.AddDefaulted_GetRef();
+			Move.Kind = ETwinTaskKind::Move;
+			Move.Node = NodeIndices[0];
+			const int32 OrderIdx = Sim.GetOrders().Num();
+			External.Add(OrderIdx, VdaOrderId);
+			Sim.SubmitOrder(VdaOrderId, MoveTemp(Tasks), 1, TEXT("vda5050_move"), RobotId);
+			++Stats.Accepted;
+		}
+		if (Sim.GetRobots().IsValidIndex(RobotId))
+		{
+			EmitVdaState(Sim.GetRobots()[RobotId]);
+		}
+		return;
+	}
+
 	if (Topic != Settings.Prefix + TEXT("/orders/submit"))
 	{
 		return;
@@ -314,15 +532,22 @@ void FTwinFleetLink::Collect(const FTwinFleetSim& Sim, TArray<FTwinLinkMessage>&
 		Body->SetStringField(TEXT("layout"), Sim.GetLayout().Id);
 		Body->SetNumberField(TEXT("queued"), Sim.NumQueued());
 		TArray<TSharedPtr<FJsonValue>> Robots;
+		double SocSum = 0.0;
 		for (const FTwinFleetRobot& Robot : Sim.GetRobots())
 		{
+			const FTwinRobotSpec& Spec = Sim.GetRobotSpec(Robot.Id);
+			SocSum += Robot.BatterySoc;
 			TSharedRef<FJsonObject> Entry = MakeShared<FJsonObject>();
 			Entry->SetNumberField(TEXT("id"), Robot.Id);
 			Entry->SetStringField(TEXT("name"), Robot.Name);
+			Entry->SetStringField(TEXT("spec"), Spec.Id);
+			Entry->SetStringField(TEXT("capability"), Spec.Capability);
 			Entry->SetNumberField(TEXT("x"), Round3(Robot.State.X));
 			Entry->SetNumberField(TEXT("y"), Round3(Robot.State.Y));
 			Entry->SetNumberField(TEXT("yaw"), Round3(Robot.State.Yaw));
 			Entry->SetNumberField(TEXT("speed"), Round3(Robot.State.Speed));
+			Entry->SetNumberField(TEXT("soc"), Round3(Robot.BatterySoc));
+			Entry->SetBoolField(TEXT("carrying"), Robot.bCarryingPayload);
 			Entry->SetStringField(TEXT("mode"), RobotMode(Sim, Robot));
 			SetNullableString(Entry, TEXT("node"), NodeId(Sim, Robot.Node));
 			SetNullableString(Entry, TEXT("goal"), NodeId(Sim, Robot.DetourNode != INDEX_NONE ? Robot.DetourNode : Robot.GoalNode));
@@ -337,7 +562,13 @@ void FTwinFleetLink::Collect(const FTwinFleetSim& Sim, TArray<FTwinLinkMessage>&
 		NextKpiTime = (FMath::FloorToDouble(Now * Settings.KpiHz + 1e-6) + 1.0) / Settings.KpiHz;
 		const FTwinFleetKpi& Kpi = Sim.GetKpi();
 		const double Hours = Kpi.MeasuredSeconds / 3600.0;
-		const double RobotSeconds = Kpi.MeasuredSeconds * Sim.GetRobots().Num();
+		const int32 NumRobots = Sim.GetRobots().Num();
+		const double RobotSeconds = Kpi.MeasuredSeconds * NumRobots;
+		double SocSum = 0.0;
+		for (const FTwinFleetRobot& R : Sim.GetRobots())
+		{
+			SocSum += R.BatterySoc;
+		}
 		TSharedRef<FJsonObject> Body = Header(Sim);
 		Body->SetNumberField(TEXT("measured_s"), Round3(Kpi.MeasuredSeconds));
 		Body->SetNumberField(TEXT("orders_done"), Kpi.OrdersDone);
@@ -350,6 +581,9 @@ void FTwinFleetLink::Collect(const FTwinFleetSim& Sim, TArray<FTwinLinkMessage>&
 		Body->SetNumberField(TEXT("interventions"), Kpi.Interventions);
 		Body->SetNumberField(TEXT("deadlocks"), Kpi.Deadlocks);
 		Body->SetNumberField(TEXT("collisions"), Kpi.Collisions);
+		Body->SetNumberField(TEXT("charging_s"), Round3(Kpi.ChargingSeconds));
+		Body->SetNumberField(TEXT("starvation_s"), Round3(Kpi.LineStarvationSeconds));
+		Body->SetNumberField(TEXT("mean_soc"), NumRobots > 0 ? Round3(SocSum / NumRobots) : 1.0);
 		Emit(Settings.Prefix + TEXT("/fleet/kpi"), Body, 0, Out);
 	}
 	if (Settings.bPublishScans && Settings.ScanHz > 0.0 && Now + 1e-9 >= NextScanTime)

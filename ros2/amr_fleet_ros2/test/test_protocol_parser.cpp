@@ -11,8 +11,10 @@
 namespace
 {
 using amr_fleet_ros2::AlarmRecord;
+using amr_fleet_ros2::CommandAck;
 using amr_fleet_ros2::OrderAck;
 using amr_fleet_ros2::ParseAlarmJson;
+using amr_fleet_ros2::ParseCommandAckJson;
 using amr_fleet_ros2::ParseFleetKpiJson;
 using amr_fleet_ros2::ParseFleetScansJson;
 using amr_fleet_ros2::ParseFleetStateJson;
@@ -21,6 +23,8 @@ using amr_fleet_ros2::ResolveRobotId;
 using amr_fleet_ros2::RobotOdomSample;
 using amr_fleet_ros2::ScanSample;
 using amr_fleet_ros2::SerializeDispatchOrder;
+using amr_fleet_ros2::SerializeRobotCommand;
+using amr_fleet_ros2::SerializeZoneControl;
 }  // namespace
 
 TEST(ProtocolParserTest, ResolveRobotIdHandlesExplicitAndNamedIds)
@@ -171,4 +175,30 @@ TEST(ProtocolParserTest, ParsesAlarmAndAckAndSerializesOrder)
   EXPECT_EQ(serialized["to"], "S1");
   EXPECT_EQ(serialized["priority"], 3);
   EXPECT_EQ(serialized["robot"], "AMR-02");
+}
+
+TEST(ProtocolParserTest, SerializesRobotCommandAndZoneControlAndParsesCommandAck)
+{
+  amr_fleet_interfaces::srv::RobotCommand::Request rcmd;
+  rcmd.robot_id = "AMR-03";
+  rcmd.command = "pause";
+  const auto rcmd_json = nlohmann::json::parse(SerializeRobotCommand(rcmd, "rcmd_7"));
+  EXPECT_EQ(rcmd_json["request_id"], "rcmd_7");
+  EXPECT_EQ(rcmd_json["robot"], "AMR-03");
+  EXPECT_EQ(rcmd_json["command"], "pause");
+
+  amr_fleet_interfaces::srv::ZoneControl::Request zreq;
+  zreq.zone_id = "maint_north";
+  zreq.kind = "maintenance";
+  zreq.active = true;
+  const auto zreq_json = nlohmann::json::parse(SerializeZoneControl(zreq, "zctrl_2"));
+  EXPECT_EQ(zreq_json["request_id"], "zctrl_2");
+  EXPECT_EQ(zreq_json["zone_id"], "maint_north");
+  EXPECT_EQ(zreq_json["kind"], "maintenance");
+  EXPECT_TRUE(zreq_json["active"].get<bool>());
+
+  CommandAck cack;
+  ASSERT_TRUE(ParseCommandAckJson(R"({"request_id": "rcmd_7", "accepted": true, "reason": ""})", cack));
+  EXPECT_EQ(cack.request_id, "rcmd_7");
+  EXPECT_TRUE(cack.accepted);
 }

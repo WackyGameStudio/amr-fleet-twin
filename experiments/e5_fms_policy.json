@@ -1,0 +1,16 @@
+{
+  "format": "amrtwin-experiment",
+  "format_version": 1,
+  "id": "e5_fms_policy",
+  "title": "E5 FMS Dispatch & Battery Management Policy on f1_factory_warehouse",
+  "question": "Does SmartFMS (congestion + SoC + aging + capability dispatch) combined with opportunity charging reduce line starvation and sustain higher battery SoC than greedy FIFO + critical-only charging?",
+  "base": "scenarios/factory_v2_amr.json",
+  "overrides": { "duration_s": 1800, "warmup_s": 180, "battery_drain_scale": 6.0 },
+  "matrix": {
+    "dispatch_policy": ["greedy", "smart"],
+    "charge_policy": ["critical", "opportunity"]
+  },
+  "seeds": [1, 2, 3],
+  "table": ["throughput", "starvation_s", "mean_soc", "low_battery", "charging_s", "wait_fraction", "deadlocks"],
+  "plot": { "x": "dispatch_policy", "series": "charge_policy", "metrics": ["throughput", "starvation_s", "mean_soc"] }
+}

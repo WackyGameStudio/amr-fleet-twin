@@ -16,6 +16,13 @@ namespace TwinWarehouseColors
 	const FLinearColor RackBeam(0.85f, 0.35f, 0.05f);
 	const FLinearColor Conveyor(0.10f, 0.10f, 0.11f);
 	const FLinearColor ConveyorBelt(0.35f, 0.35f, 0.33f);
+	const FLinearColor Machine(0.16f, 0.21f, 0.26f);
+	const FLinearColor MachineTrim(0.92f, 0.68f, 0.08f);
+	const FLinearColor ChargerPad(0.06f, 0.55f, 0.42f);
+	const FLinearColor FreeSpaceSector(0.18f, 0.45f, 0.62f);
+	const FLinearColor FactorySector(0.24f, 0.30f, 0.26f);
+	const FLinearColor WarehouseSector(0.26f, 0.27f, 0.32f);
+	const FLinearColor ChargingSector(0.14f, 0.40f, 0.28f);
 	const FLinearColor SpeedSector(0.75f, 0.60f, 0.10f);
 	const FLinearColor WorkerZone(0.95f, 0.45f, 0.05f);
 	const FLinearColor Forbidden(0.65f, 0.08f, 0.08f);
@@ -112,12 +119,28 @@ void ATwinWarehouseActor::Build(const FTwinLayout& Layout)
 	UInstancedStaticMeshComponent* Beams = Layer(TEXT("RackBeams"), CubeMesh, RackBeam);
 	UInstancedStaticMeshComponent* Conveyors = Layer(TEXT("Conveyors"), CubeMesh, Conveyor);
 	UInstancedStaticMeshComponent* Belts = Layer(TEXT("ConveyorBelts"), CubeMesh, ConveyorBelt);
+	UInstancedStaticMeshComponent* Machines = Layer(TEXT("Machines"), CubeMesh, Machine);
+	UInstancedStaticMeshComponent* MachineTrims = Layer(TEXT("MachineTrims"), CubeMesh, MachineTrim);
+	UInstancedStaticMeshComponent* ChargerPads = Layer(TEXT("ChargerPads"), CubeMesh, ChargerPad);
 	for (const FTwinLayoutBox& Box : Layout.Racks)
 	{
 		if (Box.Kind == TEXT("conveyor"))
 		{
 			AddBox(Conveyors, Box.Center, Box.Size, 0.0, Box.Height - 0.05);
 			AddBox(Belts, Box.Center, Box.Size - FVector2D(0.1, 0.2), Box.Height - 0.05, 0.05);
+			continue;
+		}
+		if (Box.Kind == TEXT("machine"))
+		{
+			AddBox(MachineTrims, Box.Center, Box.Size, 0.0, 0.18);
+			AddBox(Machines, Box.Center, Box.Size - FVector2D(0.18), 0.18, Box.Height - 0.36);
+			AddBox(MachineTrims, Box.Center, FVector2D(0.35, 0.35), Box.Height - 0.18, 0.18);
+			continue;
+		}
+		if (Box.Kind == TEXT("charger"))
+		{
+			AddBox(ChargerPads, Box.Center, Box.Size, 0.0, 0.06);
+			AddBox(Machines, Box.Center, FVector2D(FMath::Min(Box.Size.X, 0.6), FMath::Min(Box.Size.Y, 0.6)), 0.06, Box.Height - 0.06);
 			continue;
 		}
 		AddBox(Racks, Box.Center, Box.Size - FVector2D(0.1), 0.0, Box.Height);
@@ -146,6 +169,10 @@ void ATwinWarehouseActor::Build(const FTwinLayout& Layout)
 	UInstancedStaticMeshComponent* SpeedLayer = Layer(TEXT("SpeedSectors"), CubeMesh, SpeedSector);
 	UInstancedStaticMeshComponent* ForbiddenLayer = Layer(TEXT("ForbiddenSectors"), CubeMesh, Forbidden);
 	UInstancedStaticMeshComponent* WorkerLayer = Layer(TEXT("WorkerZones"), CubeMesh, WorkerZone);
+	UInstancedStaticMeshComponent* FreeSpaceLayer = Layer(TEXT("FreeSpaceZones"), CubeMesh, FreeSpaceSector);
+	UInstancedStaticMeshComponent* FactoryLayer = Layer(TEXT("FactoryZones"), CubeMesh, FactorySector);
+	UInstancedStaticMeshComponent* WarehouseLayer = Layer(TEXT("WarehouseZones"), CubeMesh, WarehouseSector);
+	UInstancedStaticMeshComponent* ChargingLayer = Layer(TEXT("ChargingZones"), CubeMesh, ChargingSector);
 	for (const FTwinLayoutSector& Sector : Layout.Sectors)
 	{
 		const FBox2D Bounds = Sector.Bounds();
@@ -158,7 +185,33 @@ void ATwinWarehouseActor::Build(const FTwinLayout& Layout)
 			}
 			continue;
 		}
-		AddBox(Sector.Kind == TEXT("forbidden") ? ForbiddenLayer : SpeedLayer, Bounds.GetCenter(), Bounds.GetSize(), 0.0, 0.003);
+		UInstancedStaticMeshComponent* TargetLayer = SpeedLayer;
+		double ZHeight = 0.003;
+		if (Sector.Kind == TEXT("forbidden"))
+		{
+			TargetLayer = ForbiddenLayer;
+		}
+		else if (Sector.Kind == TEXT("free_space"))
+		{
+			TargetLayer = FreeSpaceLayer;
+			ZHeight = 0.002;
+		}
+		else if (Sector.Kind == TEXT("factory_zone"))
+		{
+			TargetLayer = FactoryLayer;
+			ZHeight = 0.001;
+		}
+		else if (Sector.Kind == TEXT("warehouse_zone"))
+		{
+			TargetLayer = WarehouseLayer;
+			ZHeight = 0.001;
+		}
+		else if (Sector.Kind == TEXT("charging_zone"))
+		{
+			TargetLayer = ChargingLayer;
+			ZHeight = 0.002;
+		}
+		AddBox(TargetLayer, Bounds.GetCenter(), Bounds.GetSize(), 0.0, ZHeight);
 	}
 
 	// Travel graph: lane lines and node markers

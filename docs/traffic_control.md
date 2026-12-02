@@ -37,7 +37,22 @@
 2. 청크는 전부 얻거나 하나도 얻지 않습니다.
 3. 마지막으로 지난 노드보다 2개 앞(`LookaheadNodes`)까지 청크를 계속 얻습니다.
 4. 경로 추종기는 마지막으로 예약한 노드(hold point)에서 멈추고, 다음 구간 방향으로 미리 회전해 둡니다.
-5. 지나온 노드는 로봇 중심이 1.06 m(풋프린트 대각선 + 0.2 m) 멀어지면 해제합니다. corridor 잠금은 로봇이 corridor를 빠져나가고 그 안에 예약한 것이 없을 때 해제합니다.
+- **해제:** 지난 노드는 로봇 중심이 1.06 m 멀어지면 해제합니다. corridor 잠금은 로봇이 corridor를 빠져나가고 그 안에 예약한 것이 없을 때 해제합니다.
+
+## v2.0 확장: 하이브리드 AMR 내비게이션 · SmartFMS · 설비 인터록
+
+`NavMode = HybridAmr`(`-AmrNav=amr`), `DispatchPolicy = SmartFms`(`-AmrDispatch=smart`), `ChargePolicy = Opportunity`(`-AmrCharge=opportunity`)에서는 v1.0 결정론 예약 계층 위에 다음 AMR/ACS 기능을 결합합니다 (`NavMode = Rail` 기본값은 v1.0과 비트 단위 호환 유지).
+
+### 1. 하이브리드 내비게이션 (`FTwinLocalAvoidance` + `TwinPathFollower` + `TryDynamicReroute`)
+- **자유 공간·광폭 구간 비독점 통행:** `free_space` 섹터 내부의 중계 노드(`PLZ_*`)는 `TrafficController`에서 통과 즉시 해제되며, 엣지별 `corridor_tolerance` 범위 내에서만 2D ORCA/VO + `(v, ω)` 궤적 샘플러로 상호 양보 및 임시 적재물 회피를 수행합니다.
+- **ORCA 호버 락 방지 및 동적 재경로:** ORCA 정체 시간이 `AvoidStuckSeconds > 5.0 s`를 넘으면 기본 경로 추종+안전 필드로 복귀하고, 8 s 쿨다운으로 점유 페널티(`+20.0`)·활성 임시 장애물·유지보수 구역(`ActiveMaintenanceZones`)을 반영해 A* 우회 경로를 재탐색합니다.
+- **스무스 코너링 및 Nav2형 후진 복구:** `bSmoothCorners` 활성 시 횡가속도 제한 기반 코너 속도를 유지하고, 좁은 통로 회전 중 정적 장애물 보호 정지에 걸리면 `BackUpLeft = 1.2 s` 후진 후 우회합니다.
+
+### 2. SmartFMS 배차 · 이기종 · 배터리 · 생산 셀 · 자동문 인터록
+- **이기종 Capability 매칭:** `amr_tote`(`tote`)와 `amr_pallet`(`pallet`) 사양을 혼합 배치(`Scenario.FleetGroups`)하며, `RequiredCapability`와 일치하는 로봇만 배정합니다.
+- **SmartFMS 목적 함수:** `Score = ETA + 4.0 * 경로_혼잡도 - 6.0 * (SoC - 0.35) + Capability_보너스`, 주문 대기 에이징(`Priority * 40 + WaitSec * 0.5`) 적용.
+- **기회 충전 예약:** `ChargePolicy = Opportunity`에서는 주문 사이 유휴·공차 상태(`!bCarryingPayload && SoC < OpportunitySoc`)인 로봇을 최대 `min(충전기수, 로봇수/3)`대까지 충전기로 사전 배분(`ResumeSoc 78%` 목표)하여 임계 저전력 경보를 줄입니다.
+- **생산 셀 JIT & 자동문 인터록:** `CNC/ASM/QC/PACK` 셀 버퍼 소진 시 `LowThreshold` 이하에서 `jit` 보충 주문을 자동 생성하고, `Buffer == 0`이면 `LineStarvation` 경보를 발생시킵니다. 자동문(`DOOR_N/S`)은 5.5 m 이내 접근 시 개방(`Opening → Open`)하고 미개방 시 `DoorWaitSeconds`로 인터록 정지합니다.
 
 ## 교착 처리
 

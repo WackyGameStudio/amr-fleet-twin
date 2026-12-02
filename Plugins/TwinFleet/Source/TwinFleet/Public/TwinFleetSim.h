@@ -7,9 +7,81 @@
 #include "TwinFleetRobot.h"
 #include "TwinFleetWorkers.h"
 #include "TwinLayout.h"
+#include "TwinLocalAvoidance.h"
 #include "TwinSafetyField.h"
 #include "TwinScan2D.h"
 #include "TwinTrafficController.h"
+
+enum class ETwinNavMode : uint8
+{
+	/** v1 deterministic corridor/node rail follower with stop-at-corner and safety-stop only. */
+	Rail,
+	/** v2 hybrid AMR navigation: strict corridors + smooth corners + ORCA/local detour + dynamic rerouting. */
+	HybridAmr
+};
+
+enum class ETwinChargePolicy : uint8
+{
+	/** Battery simulation disabled (v1 compatibility). */
+	Off,
+	/** Charge only when SoC drops below CriticalSoc. */
+	CriticalOnly,
+	/** Charge when idle below OpportunitySoc, or force charge below CriticalSoc. */
+	Opportunity
+};
+
+enum class ETwinDispatchPolicy : uint8
+{
+	/** v1 priority -> FIFO closest A* idle robot. */
+	Greedy,
+	/** v2 multi-criteria ACS: ETA + route congestion - order aging + battery margin + capability affinity. */
+	SmartFms
+};
+
+enum class ETwinDoorState : uint8
+{
+	Closed,
+	Opening,
+	Open,
+	Closing
+};
+
+struct TWINFLEET_API FTwinDoorRuntime
+{
+	FString Id;
+	int32 Node = INDEX_NONE;
+	FVector2D Center = FVector2D::ZeroVector;
+	FVector2D Size = FVector2D(0.35, 3.6);
+	double OpenSeconds = 1.2;
+	double HoldSeconds = 3.5;
+	ETwinDoorState State = ETwinDoorState::Closed;
+	/** 0.0 = fully closed, 1.0 = fully open. */
+	double Progress = 0.0;
+	double HoldLeft = 0.0;
+};
+
+struct TWINFLEET_API FTwinCellRuntime
+{
+	FString Id;
+	FString Kind;
+	int32 InputNode = INDEX_NONE;
+	int32 OutputNode = INDEX_NONE;
+	int32 Capacity = 6;
+	int32 Buffer = 4;
+	int32 LowThreshold = 2;
+	double ConsumePeriodSeconds = 45.0;
+	double ConsumeTimer = 45.0;
+	bool bReplenishQueued = false;
+	bool bStarving = false;
+	double StarveSeconds = 0.0;
+};
+
+TWINFLEET_API const TCHAR* LexToString(ETwinNavMode Mode);
+TWINFLEET_API bool ParseNavMode(const FString& Text, ETwinNavMode& Out);
+TWINFLEET_API const TCHAR* LexToString(ETwinChargePolicy Policy);
+TWINFLEET_API bool ParseChargePolicy(const FString& Text, ETwinChargePolicy& Out);
+TWINFLEET_API const TCHAR* LexToString(ETwinDispatchPolicy Policy);
+TWINFLEET_API bool ParseDispatchPolicy(const FString& Text, ETwinDispatchPolicy& Out);
 
 struct TWINFLEET_API FTwinFleetConfig
 {
@@ -28,6 +100,16 @@ struct TWINFLEET_API FTwinFleetConfig
 	int32 Seed = 1;
 	/** Safety scanner fields (robot spec "safety" block). Off = robots do not see each other. */
 	ETwinSafetyMode SafetyMode = ETwinSafetyMode::SpeedLinked;
+	/** Navigation mode: Rail (v1 AGV-style) vs HybridAmr (v2 ORCA + local detour + smooth corners + reroute). */
+	ETwinNavMode NavMode = ETwinNavMode::Rail;
+	/** v2 ACS battery & charging policy (Off = v1 compatibility). */
+	ETwinChargePolicy ChargePolicy = ETwinChargePolicy::Off;
+	/** Battery drain multiplier (1.0 = real Watt-hour rate; >1 accelerates charge cycles for bench scenarios). */
+	double BatteryDrainScale = 1.0;
+	/** v2 ACS dispatcher policy. */
+	ETwinDispatchPolicy DispatchPolicy = ETwinDispatchPolicy::Greedy;
+	/** Generate factory JIT / WIP / milkrun demand when layout has production cells. */
+	bool bFactoryJitDemand = false;
 	/** A robot in a protective stop this long is moved aside by an operator (counted as an intervention) (s). */
 	double InterventionSeconds = 30.0;
 	/** Time an intervention costs before the robot resumes (s). */
@@ -78,6 +160,16 @@ struct TWINFLEET_API FTwinFleetKpi
 	double MinWorkerGap = TNumericLimits<double>::Max();
 	/** Robot-seconds waiting per node (traffic heat map). */
 	TArray<double> NodeWaitSeconds;
+	/** v2 Hybrid AMR metrics. */
+	double LocalAvoidanceSeconds = 0.0;
+	int32 LocalDetours = 0;
+	int32 DynamicReroutes = 0;
+	/** v2 ACS Battery, Production Cell, and Facility Interlock metrics. */
+	double ChargingSeconds = 0.0;
+	int32 LowBatteryEvents = 0;
+	double LineStarvationSeconds = 0.0;
+	int32 LineStarvationEvents = 0;
+	double DoorWaitSeconds = 0.0;
 };
 
 /** Something that happened in the fleet (control UI alarm list, external status messages). */
@@ -98,7 +190,13 @@ enum class ETwinFleetEventKind : uint8
 	/** Two robot footprints started touching. */
 	Collision,
 	/** A worker body and a robot footprint started touching. */
-	WorkerContact
+	WorkerContact,
+	/** A production cell buffer hit zero (Line Starvation). */
+	LineStarvation,
+	/** A robot dropped below critical battery threshold. */
+	LowBattery,
+	/** Operator or VDA 5050 command/zone control applied. */
+	OperatorAction
 };
 
 enum class ETwinFleetSeverity : uint8
@@ -148,21 +246,24 @@ class TWINFLEET_API FTwinFleetSim
 {
 public:
 	bool Setup(const FString& LayoutPath, const FString& RobotSpecPath, const FTwinFleetConfig& InConfig, FString& OutError);
+	bool Setup(const FString& LayoutPath, const TArray<FString>& RobotSpecPaths, const FTwinFleetConfig& InConfig, FString& OutError);
 	void Setup(const FTwinLayout& InLayout, const FTwinRobotSpec& InSpec, const FTwinFleetConfig& InConfig);
+	void Setup(const FTwinLayout& InLayout, const TArray<FTwinRobotSpec>& InSpecs, const FTwinFleetConfig& InConfig);
 
 	/** Default start nodes: docks, parking spots, then lane nodes spread over the floor. */
 	TArray<int32> StartNodes(int32 Count) const;
 
 	/** Add a robot standing on a node (facing the node heading). Returns its id, INDEX_NONE if the node is taken. */
-	int32 AddRobot(int32 StartNode);
+	int32 AddRobot(int32 StartNode, int32 SpecIndex = 0);
 
 	/** Queue an order (optionally for one robot only). Returns its index in GetOrders(). */
-	int32 SubmitOrder(const FString& Id, TArray<FTwinTask> Tasks, int32 Priority = 0, const FString& Macro = FString(), int32 RequiredRobot = INDEX_NONE);
+	int32 SubmitOrder(const FString& Id, TArray<FTwinTask> Tasks, int32 Priority = 0, const FString& Macro = FString(),
+		int32 RequiredRobot = INDEX_NONE, const FString& RequiredCapability = FString());
 	/** Queue a transport (pickup at From, drop at To). */
 	int32 SubmitTransport(int32 FromNode, int32 ToNode, int32 Priority = 0);
 	/** Queue an order once the sim time reaches AtSeconds (scenario files). */
 	void ScheduleOrder(double AtSeconds, const FString& Id, TArray<FTwinTask> Tasks, int32 Priority = 0, const FString& Macro = FString(),
-		int32 RequiredRobot = INDEX_NONE);
+		int32 RequiredRobot = INDEX_NONE, const FString& RequiredCapability = FString());
 
 	void Step();
 	void StepN(int32 NumSteps);
@@ -170,9 +271,23 @@ public:
 	const FTwinLayout& GetLayout() const { return Layout; }
 	const FTwinFleetGraph& GetGraph() const { return Graph; }
 	const FTwinRobotSpec& GetRobotSpec() const { return RobotSpec; }
+	const FTwinRobotSpec& GetRobotSpec(int32 RobotId) const;
+	const TArray<FTwinRobotSpec>& GetRobotSpecs() const { return RobotSpecs; }
 	const FTwinTrafficController& GetTraffic() const { return Traffic; }
 	const FTwinFleetConfig& GetConfig() const { return Config; }
 	const TArray<FTwinFleetRobot>& GetRobots() const { return Robots; }
+	const TArray<FTwinDoorRuntime>& GetDoors() const { return Doors; }
+	const TArray<FTwinCellRuntime>& GetCells() const { return Cells; }
+	bool IsMaintenanceZoneActive(const FString& ZoneId) const { return ActiveMaintenanceZones.Contains(ZoneId); }
+
+	// Live ACS / VDA 5050 operator controls
+	bool SetRobotPaused(int32 RobotId, bool bPaused);
+	bool SendRobotToCharge(int32 RobotId);
+	bool CancelRobotOrder(int32 RobotId);
+	bool SetRobotFault(int32 RobotId, bool bFault);
+	bool SetDynamicObstacleActive(const FString& ObstacleId, bool bActive);
+	bool SetMaintenanceZoneActive(const FString& ZoneId, bool bActive);
+	bool SubmitUrgentCellJit(const FString& CellId);
 	const TArray<FTwinOrder>& GetOrders() const { return Orders; }
 	const FTwinFleetKpi& GetKpi() const { return Kpi; }
 	int32 NumQueued() const { return Queue.Num(); }
@@ -194,6 +309,9 @@ public:
 	/** KPI report, format "amrtwin-kpi" v1. */
 	FString KpiJson() const;
 
+	const TArray<FTwinScanObstacle>& GetActiveStaticBoxes() const { return ActiveStaticBoxes; }
+	bool IsDynamicObstacleActive(int32 Index) const;
+
 	/**
 	 * Recent events, oldest first (the log keeps at least the last MaxEvents / 2). Consumers remember the Seq of the
 	 * last event they handled and read the ones after it. Recording events does not change the simulation.
@@ -211,7 +329,20 @@ private:
 	void FeedDemand();
 	void Dispatch();
 	void StepRobot(FTwinFleetRobot& Robot, bool bMeasure);
-	bool NavigateTo(FTwinFleetRobot& Robot, int32 Goal, const TSet<int32>* Avoid = nullptr);
+	bool NavigateTo(FTwinFleetRobot& Robot, int32 Goal, const TSet<int32>* Avoid = nullptr,
+		const TMap<int32, double>* EdgePenalties = nullptr, const TSet<int32>* BlockedEdges = nullptr);
+	double EdgeLateralTolerance(int32 RobotIndex, int32 FromNode, int32 ToNode, const FVector2D& Pos, const FVector2D& Target) const;
+	bool TryDynamicReroute(FTwinFleetRobot& Robot);
+	void BuildDynamicStaticObstacles();
+	void StepDoors();
+	void StepCells(bool bMeasure);
+	void StepBattery(FTwinFleetRobot& Robot, bool bMeasure);
+	int32 ReserveFreeCharger(int32 RobotId);
+	void ReleaseCharger(int32 RobotId);
+	void OnCellDelivery(int32 NodeIndex);
+	bool IsDoorBlocked(const FTwinFleetRobot& Robot) const;
+	bool RobotMatchesOrder(const FTwinFleetRobot& Robot, const FTwinOrder& Order) const;
+	TSet<int32> DynamicBlockedEdges() const;
 	void OnArrived(FTwinFleetRobot& Robot);
 	void StartTask(FTwinFleetRobot& Robot, const TSet<int32>* Avoid = nullptr);
 	void BeginWork(FTwinFleetRobot& Robot);
@@ -238,6 +369,7 @@ private:
 	FTwinLayout Layout;
 	FTwinFleetGraph Graph;
 	FTwinRobotSpec RobotSpec;
+	TArray<FTwinRobotSpec> RobotSpecs;
 	FTwinFleetConfig Config;
 	FTwinTrafficController Traffic;
 	TArray<FTwinFleetRobot> Robots;
@@ -251,6 +383,7 @@ private:
 		int32 Priority = 0;
 		FString Macro;
 		int32 RequiredRobot = INDEX_NONE;
+		FString RequiredCapability;
 	};
 	/** Sorted by time (stable). */
 	TArray<FScheduled> Scheduled;
@@ -258,6 +391,11 @@ private:
 	FRandomStream Random;
 	TArray<int32> PickupNodes;
 	TArray<int32> StationNodes;
+	TArray<int32> ChargerNodes;
+	TMap<int32, int32> ChargerOwners;
+	TArray<FTwinDoorRuntime> Doors;
+	TArray<FTwinCellRuntime> Cells;
+	TSet<FString> ActiveMaintenanceZones;
 	TMap<int32, double> StationSeconds;
 	TSet<uint64> Overlapping;
 	FTwinSafetyFieldSet SafetyFields;
@@ -266,6 +404,10 @@ private:
 	TSet<int64> WorkerClosePairs;
 	/** Walls, racks, conveyors; robot footprints are appended each step. */
 	TArray<FTwinScanObstacle> StaticObstacles;
+	/** Walls, racks, conveyors, plus currently active dynamic obstacles/closed doors. */
+	TArray<FTwinScanObstacle> ActiveStaticBoxes;
+	TMap<FString, bool> DynamicObstacleOverrides;
+	TArray<FTwinAvoidAgent> MovingAgents;
 	TArray<FTwinScanObstacle> Obstacles;
 	TArray<FTwinFleetEvent> Events;
 	int64 NextEventSeq = 0;

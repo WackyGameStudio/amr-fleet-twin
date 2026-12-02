@@ -48,6 +48,10 @@ public:
 		bool bPublishEvents = true;
 		/** Opt-in: publish each robot's latest 2D laser scan on <prefix>/fleet/scans (read-only telemetry). */
 		bool bPublishScans = false;
+		/** Opt-in: subscribe to v2 ACS operator command, zone control, and VDA 5050 v2 topics. */
+		bool bEnableControlTopics = false;
+		/** Opt-in: emit VDA 5050 v2 state telemetry on vda5050/v2/twinfleet/<robot>/state. */
+		bool bPublishVda5050 = false;
 	};
 
 	struct FStats

@@ -41,7 +41,26 @@ bool FTwinScenario::Parse(const FString& Text, const FString& SourceName, FTwinS
 	S.Description = R.String(Root, TEXT("description"), TEXT("$"), FString());
 	S.LayoutPath = R.String(Root, TEXT("layout"), TEXT("$"), S.LayoutPath);
 	S.RobotPath = R.String(Root, TEXT("robot"), TEXT("$"), S.RobotPath);
-	S.NumRobots = R.Integer(Root, TEXT("robots"), TEXT("$"));
+	if (R.Has(Root, TEXT("fleet")))
+	{
+		int32 Total = 0;
+		const TArray<TSharedPtr<FJsonValue>> FleetArr = R.Array(Root, TEXT("fleet"), TEXT("$"));
+		for (int32 Index = 0; Index < FleetArr.Num(); ++Index)
+		{
+			const FString Where = FString::Printf(TEXT("$.fleet[%d]"), Index);
+			const TSharedPtr<FJsonObject> Obj = R.AsObject(FleetArr[Index], Where);
+			FTwinScenario::FFleetGroup Group;
+			Group.RobotPath = R.String(Obj, TEXT("robot"), Where);
+			Group.Count = FMath::Max(static_cast<int32>(R.Number(Obj, TEXT("count"), Where, 1.0)), 1);
+			Total += Group.Count;
+			S.FleetGroups.Add(MoveTemp(Group));
+		}
+		S.NumRobots = R.Has(Root, TEXT("robots")) ? R.Integer(Root, TEXT("robots"), TEXT("$")) : Total;
+	}
+	else
+	{
+		S.NumRobots = R.Integer(Root, TEXT("robots"), TEXT("$"));
+	}
 	if (S.NumRobots < 1)
 	{
 		R.Error(TEXT("$.robots"), TEXT("must be >= 1"));
@@ -61,6 +80,31 @@ bool FTwinScenario::Parse(const FString& Text, const FString& SourceName, FTwinS
 	S.DurationSeconds = R.Positive(Root, TEXT("duration_s"), TEXT("$"), S.DurationSeconds);
 	S.Config.WarmupSeconds = R.Number(Root, TEXT("warmup_s"), TEXT("$"), 0.0);
 	S.Config.Seed = static_cast<int32>(R.Number(Root, TEXT("seed"), TEXT("$"), 1.0));
+	if (R.Has(Root, TEXT("nav_mode")))
+	{
+		const FString ModeText = R.String(Root, TEXT("nav_mode"), TEXT("$"), TEXT("rail"));
+		if (!ParseNavMode(ModeText, S.Config.NavMode))
+		{
+			R.Error(TEXT("$.nav_mode"), FString::Printf(TEXT("'%s' is not rail | amr"), *ModeText));
+		}
+	}
+	if (R.Has(Root, TEXT("charge_policy")))
+	{
+		const FString ChargeText = R.String(Root, TEXT("charge_policy"), TEXT("$"), TEXT("off"));
+		if (!ParseChargePolicy(ChargeText, S.Config.ChargePolicy))
+		{
+			R.Error(TEXT("$.charge_policy"), FString::Printf(TEXT("'%s' is not off | critical | opportunity"), *ChargeText));
+		}
+	}
+	S.Config.BatteryDrainScale = R.Positive(Root, TEXT("battery_drain_scale"), TEXT("$"), S.Config.BatteryDrainScale);
+	if (R.Has(Root, TEXT("dispatch_policy")))
+	{
+		const FString DispText = R.String(Root, TEXT("dispatch_policy"), TEXT("$"), TEXT("greedy"));
+		if (!ParseDispatchPolicy(DispText, S.Config.DispatchPolicy))
+		{
+			R.Error(TEXT("$.dispatch_policy"), FString::Printf(TEXT("'%s' is not greedy | smart"), *DispText));
+		}
+	}
 
 	if (R.Has(Root, TEXT("traffic")))
 	{
@@ -96,11 +140,12 @@ bool FTwinScenario::Parse(const FString& Text, const FString& SourceName, FTwinS
 	{
 		const TSharedPtr<FJsonObject> Demand = R.Object(Root, TEXT("demand"), TEXT("$"));
 		const FString Mode = R.String(Demand, TEXT("mode"), TEXT("$.demand"), TEXT("saturate"));
-		if (Mode != TEXT("saturate") && Mode != TEXT("none"))
+		if (Mode != TEXT("saturate") && Mode != TEXT("none") && Mode != TEXT("factory_jit"))
 		{
-			R.Error(TEXT("$.demand.mode"), FString::Printf(TEXT("'%s' is not saturate | none"), *Mode));
+			R.Error(TEXT("$.demand.mode"), FString::Printf(TEXT("'%s' is not saturate | none | factory_jit"), *Mode));
 		}
-		S.bSaturate = Mode == TEXT("saturate");
+		S.bSaturate = Mode == TEXT("saturate") || Mode == TEXT("factory_jit");
+		S.Config.bFactoryJitDemand = Mode == TEXT("factory_jit");
 		S.QueueLength = static_cast<int32>(R.Number(Demand, TEXT("queue"), TEXT("$.demand"), 0.0));
 		S.Config.PickSeconds = R.Number(Demand, TEXT("pick_s"), TEXT("$.demand"), S.Config.PickSeconds);
 		S.Config.DropSeconds = R.Number(Demand, TEXT("drop_s"), TEXT("$.demand"), S.Config.DropSeconds);
@@ -120,6 +165,7 @@ bool FTwinScenario::Parse(const FString& Text, const FString& SourceName, FTwinS
 		Order.AtSeconds = R.Number(Object, TEXT("at_s"), Where, 0.0);
 		Order.Priority = static_cast<int32>(R.Number(Object, TEXT("priority"), Where, 0.0));
 		Order.Robot = static_cast<int32>(R.Number(Object, TEXT("robot"), Where, -1.0));
+		Order.Capability = R.String(Object, TEXT("capability"), Where, TEXT(""));
 		if (R.Has(Object, TEXT("macro")))
 		{
 			Order.Macro = R.String(Object, TEXT("macro"), Where);
@@ -206,6 +252,21 @@ bool FTwinScenario::ApplyCommandLine(const TCHAR* CommandLine, const TCHAR* Pref
 		OutError = FString::Printf(TEXT("Safety=%s: expected off | speed_linked | fixed_large"), *Text);
 		return false;
 	}
+	if (FParse::Value(CommandLine, *Key(TEXT("Nav")), Text) && !ParseNavMode(Text, Config.NavMode))
+	{
+		OutError = FString::Printf(TEXT("Nav=%s: expected rail | amr"), *Text);
+		return false;
+	}
+	if (FParse::Value(CommandLine, *Key(TEXT("Charge")), Text) && !ParseChargePolicy(Text, Config.ChargePolicy))
+	{
+		OutError = FString::Printf(TEXT("Charge=%s: expected off | critical | opportunity"), *Text);
+		return false;
+	}
+	if (FParse::Value(CommandLine, *Key(TEXT("Dispatch")), Text) && !ParseDispatchPolicy(Text, Config.DispatchPolicy))
+	{
+		OutError = FString::Printf(TEXT("Dispatch=%s: expected greedy | smart"), *Text);
+		return false;
+	}
 	FParse::Value(CommandLine, *Key(TEXT("Seed")), Config.Seed);
 	FParse::Value(CommandLine, *Key(TEXT("Seconds")), DurationSeconds);
 	FParse::Value(CommandLine, *Key(TEXT("Warmup")), Config.WarmupSeconds);
@@ -226,7 +287,29 @@ bool FTwinScenario::Instantiate(FTwinFleetSim& Sim, FString& OutError) const
 	FTwinFleetConfig RunConfig = Config;
 	RunConfig.ScenarioId = Id;
 	RunConfig.SaturateQueue = bSaturate ? (QueueLength > 0 ? QueueLength : NumRobots) : 0;
-	if (!Sim.Setup(LayoutPath, RobotPath, RunConfig, OutError))
+	TArray<FString> SpecPaths;
+	TArray<int32> PerRobotSpecIndex;
+	if (FleetGroups.Num() > 0)
+	{
+		for (int32 G = 0; G < FleetGroups.Num(); ++G)
+		{
+			SpecPaths.Add(FleetGroups[G].RobotPath);
+			for (int32 K = 0; K < FleetGroups[G].Count && PerRobotSpecIndex.Num() < NumRobots; ++K)
+			{
+				PerRobotSpecIndex.Add(G);
+			}
+		}
+		while (PerRobotSpecIndex.Num() < NumRobots)
+		{
+			PerRobotSpecIndex.Add(0);
+		}
+	}
+	else
+	{
+		SpecPaths.Add(RobotPath);
+		PerRobotSpecIndex.Init(0, NumRobots);
+	}
+	if (!Sim.Setup(LayoutPath, SpecPaths, RunConfig, OutError))
 	{
 		return false;
 	}
@@ -256,7 +339,7 @@ bool FTwinScenario::Instantiate(FTwinFleetSim& Sim, FString& OutError) const
 	}
 	for (int32 Index = 0; Index < NumRobots; ++Index)
 	{
-		if (Sim.AddRobot(Starts[Index]) == INDEX_NONE)
+		if (Sim.AddRobot(Starts[Index], PerRobotSpecIndex[Index]) == INDEX_NONE)
 		{
 			OutError = FString::Printf(TEXT("%s: start node %s is taken"), *Id, *Layout.Nodes[Starts[Index]].Id);
 			return false;
@@ -301,7 +384,7 @@ bool FTwinScenario::Instantiate(FTwinFleetSim& Sim, FString& OutError) const
 			OutError = FString::Printf(TEXT("%s: order %s: robot %d does not exist"), *Id, *Order.Id, Order.Robot);
 			return false;
 		}
-		Sim.ScheduleOrder(Order.AtSeconds, Order.Id, MoveTemp(Tasks), Order.Priority, Order.Macro, Order.Robot >= 0 ? Order.Robot : INDEX_NONE);
+		Sim.ScheduleOrder(Order.AtSeconds, Order.Id, MoveTemp(Tasks), Order.Priority, Order.Macro, Order.Robot >= 0 ? Order.Robot : INDEX_NONE, Order.Capability);
 	}
 	return true;
 }

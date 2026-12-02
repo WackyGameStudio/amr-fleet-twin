@@ -1,0 +1,48 @@
+{
+  "format": "amrtwin-robot",
+  "format_version": 1,
+  "id": "amr_pallet",
+  "capability": "pallet",
+  "description": "Heavy pallet AMR for receiving, shipping, and bulk WIP cell transfers.",
+  "footprint": { "length": 1.10, "width": 0.76, "height": 0.42 },
+  "payload_kg": 600,
+  "battery": {
+    "capacity_wh": 480.0,
+    "drain_idle_w": 40.0,
+    "drain_drive_w": 220.0,
+    "drain_loaded_w": 320.0,
+    "charge_power_w": 900.0,
+    "critical_soc": 0.22,
+    "opportunity_soc": 0.55,
+    "resume_soc": 0.85
+  },
+  "dynamics": {
+    "model": "diff_drive",
+    "max_speed": 0.95,
+    "max_reverse_speed": 0.25,
+    "max_accel": 0.5,
+    "max_decel": 0.9,
+    "max_yaw_rate_deg_s": 75.0,
+    "max_yaw_accel_deg_s2": 150.0,
+    "step_hz": 50.0
+  },
+  "follower": {
+    "lookahead": 0.95,
+    "rotate_in_place_deg": 30.0,
+    "goal_tolerance": 0.06,
+    "heading_tolerance_deg": 3.0,
+    "corner_speed": 0.35,
+    "yaw_gain": 2.2
+  },
+  "safety": {
+    "scanner": { "x": 0.48, "y": 0.0, "yaw_deg": 0.0, "angle_min_deg": -135.0, "angle_max_deg": 135.0, "resolution_deg": 1.0, "range_min": 0.05, "range_max": 8.0, "rate_hz": 25.0 },
+    "reaction_s": 0.12,
+    "margin": 0.12,
+    "lateral_margin": 0.12,
+    "warning_s": 1.1,
+    "warning_min": 0.6,
+    "warning_speed": 0.25,
+    "restart_delay_s": 1.0,
+    "band_speeds": [0.2, 0.4, 0.6, 0.8, 0.95]
+  }
+}

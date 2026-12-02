@@ -16,6 +16,7 @@ bool FTwinRobotSpec::Parse(const FString& Text, const FString& SourceName, FTwin
 	FTwinRobotSpec Spec;
 	R.Header(Root, TEXT("amrtwin-robot"), 1);
 	Spec.Id = R.String(Root, TEXT("id"), TEXT("$"));
+	Spec.Capability = R.String(Root, TEXT("capability"), TEXT("$"), TEXT("tote"));
 	const TSharedPtr<FJsonObject> Footprint = R.Object(Root, TEXT("footprint"), TEXT("$"));
 	Spec.Length = R.Positive(Footprint, TEXT("length"), TEXT("$.footprint"));
 	Spec.Width = R.Positive(Footprint, TEXT("width"), TEXT("$.footprint"));
@@ -28,6 +29,18 @@ bool FTwinRobotSpec::Parse(const FString& Text, const FString& SourceName, FTwin
 	if (R.Has(Root, TEXT("safety")))
 	{
 		Spec.Safety.ReadJson(R, R.Object(Root, TEXT("safety"), TEXT("$")), TEXT("$.safety"));
+	}
+	if (R.Has(Root, TEXT("battery")))
+	{
+		const TSharedPtr<FJsonObject> Bat = R.Object(Root, TEXT("battery"), TEXT("$"));
+		Spec.Battery.CapacityWh = R.Positive(Bat, TEXT("capacity_wh"), TEXT("$.battery"), Spec.Battery.CapacityWh);
+		Spec.Battery.DrainIdleW = R.Number(Bat, TEXT("drain_idle_w"), TEXT("$.battery"), Spec.Battery.DrainIdleW);
+		Spec.Battery.DrainDriveW = R.Number(Bat, TEXT("drain_drive_w"), TEXT("$.battery"), Spec.Battery.DrainDriveW);
+		Spec.Battery.DrainLoadedW = R.Number(Bat, TEXT("drain_loaded_w"), TEXT("$.battery"), Spec.Battery.DrainLoadedW);
+		Spec.Battery.ChargePowerW = R.Positive(Bat, TEXT("charge_power_w"), TEXT("$.battery"), Spec.Battery.ChargePowerW);
+		Spec.Battery.CriticalSoc = R.Number(Bat, TEXT("critical_soc"), TEXT("$.battery"), Spec.Battery.CriticalSoc);
+		Spec.Battery.OpportunitySoc = R.Number(Bat, TEXT("opportunity_soc"), TEXT("$.battery"), Spec.Battery.OpportunitySoc);
+		Spec.Battery.ResumeSoc = R.Number(Bat, TEXT("resume_soc"), TEXT("$.battery"), Spec.Battery.ResumeSoc);
 	}
 	if (R.HasErrors())
 	{
@@ -57,6 +70,9 @@ const TCHAR* LexToString(ETwinRobotActivity Activity)
 	case ETwinRobotActivity::Work: return TEXT("work");
 	case ETwinRobotActivity::Return: return TEXT("return");
 	case ETwinRobotActivity::Recover: return TEXT("recover");
+	case ETwinRobotActivity::Charge: return TEXT("charge");
+	case ETwinRobotActivity::Paused: return TEXT("paused");
+	case ETwinRobotActivity::Fault: return TEXT("fault");
 	default: return TEXT("idle");
 	}
 }

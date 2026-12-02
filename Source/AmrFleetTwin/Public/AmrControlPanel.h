@@ -61,6 +61,7 @@ class AMRFLEETTWIN_API UAmrControlPanel : public UUserWidget
 	GENERATED_BODY()
 
 public:
+	void SelectRobot(int32 RobotId);
 	void FollowRobot(int32 RobotId);
 
 protected:
@@ -71,11 +72,19 @@ private:
 	struct FRobotRow
 	{
 		UButton* Button = nullptr;
+		UTextBlock* CapSoc = nullptr;
+		UTextBlock* Cargo = nullptr;
 		UBorder* Badge = nullptr;
 		UTextBlock* State = nullptr;
 		UTextBlock* Task = nullptr;
 		UTextBlock* Speed = nullptr;
 		UTextBlock* Done = nullptr;
+	};
+
+	struct FCellBadge
+	{
+		UBorder* Panel = nullptr;
+		UTextBlock* Text = nullptr;
 	};
 
 	struct FOrderRow
@@ -111,6 +120,30 @@ private:
 	void HandleFaster();
 	UFUNCTION()
 	void HandleView();
+	UFUNCTION()
+	void HandleToggleHeat();
+	UFUNCTION()
+	void HandleToggleAvoid();
+	UFUNCTION()
+	void HandleToggleZone();
+	UFUNCTION()
+	void HandleToggleSafe();
+	UFUNCTION()
+	void HandleSelFollow();
+	UFUNCTION()
+	void HandleSelPause();
+	UFUNCTION()
+	void HandleSelCharge();
+	UFUNCTION()
+	void HandleSelCancel();
+	UFUNCTION()
+	void HandleSelFault();
+	UFUNCTION()
+	void HandleDemoJit();
+	UFUNCTION()
+	void HandleDemoObstacle();
+	UFUNCTION()
+	void HandleDemoZone();
 
 	void Refresh();
 	void BuildRobotRows(const FTwinFleetSim& Sim);
@@ -123,6 +156,7 @@ private:
 	/** Wraps a top-level panel in an invalidation box (cached layout and paint between refreshes). */
 	UWidget* Cached(UWidget* Content);
 	UButton* MakeButton(const FString& Label, float Width);
+	UButton* MakeTintButton(const FString& Label);
 	UWidget* MakeTableRow(TArrayView<UWidget* const> Cells, TArrayView<const float> Widths);
 	FKpiTile AddKpiTile(class UUniformGridPanel* Grid, const FString& Label, int32 Index);
 
@@ -133,14 +167,26 @@ private:
 	UTextBlock* Clock = nullptr;
 	UTextBlock* PauseLabel = nullptr;
 	UTextBlock* ViewLabel = nullptr;
+	UButton* HeatBtn = nullptr;
+	UButton* AvoidBtn = nullptr;
+	UButton* ZoneBtn = nullptr;
+	UButton* SafeBtn = nullptr;
 	UTextBlock* QueueHeader = nullptr;
 	UTextBlock* AlarmHeader = nullptr;
 	UTextBlock* Status = nullptr;
+	UTextBlock* SelInfo = nullptr;
+	UTextBlock* SelPauseLabel = nullptr;
+	UTextBlock* SelFaultLabel = nullptr;
+	UWidget* CellSection = nullptr;
+	UButton* DemoObstacleBtn = nullptr;
+	UButton* DemoZoneBtn = nullptr;
 	UVerticalBox* RobotList = nullptr;
 	TArray<FRobotRow> RobotRows;
+	TArray<FCellBadge> CellBadges;
 	TArray<FOrderRow> OrderRows;
 	TArray<FAlarmRow> AlarmRows;
 	TArray<FKpiTile> Tiles;
+	int32 SelectedRobotId = 0;
 
 	struct FAlarmEntry
 	{

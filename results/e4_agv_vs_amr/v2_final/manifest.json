@@ -1,0 +1,263 @@
+{
+  "format": "amrtwin-experiment-manifest",
+  "format_version": 1,
+  "experiment": {
+    "format": "amrtwin-experiment",
+    "format_version": 1,
+    "id": "e4_agv_vs_amr",
+    "title": "E4 AGV (rail) vs Hybrid AMR (ORCA + smooth corners + dynamic reroute) on f1_factory_warehouse",
+    "question": "How much does hybrid AMR navigation improve throughput and cut deadlocks/wait share vs rail AGV mode in a mixed factory-warehouse with dynamic obstacles and human workers?",
+    "base": "scenarios/factory_v2_amr.json",
+    "overrides": {
+      "duration_s": 1800,
+      "warmup_s": 180,
+      "charge_policy": "off"
+    },
+    "matrix": {
+      "nav_mode": [
+        "rail",
+        "amr"
+      ],
+      "workers.count": [
+        0,
+        2
+      ]
+    },
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "table": [
+      "throughput",
+      "wait_fraction",
+      "deadlocks",
+      "detours",
+      "reroutes",
+      "protective_h",
+      "collisions"
+    ],
+    "plot": {
+      "x": "nav_mode",
+      "series": "workers.count",
+      "metrics": [
+        "throughput",
+        "deadlocks",
+        "wait_fraction"
+      ]
+    }
+  },
+  "spec": "experiments/e4_agv_vs_amr.json",
+  "spec_sha256": "990cf996a24a17f7592e1705eabde9c43ab2e0579c64c27e06684b6e327a4658",
+  "base_scenario": "scenarios/factory_v2_amr.json",
+  "base_scenario_sha256": "2c5d6ea789a115d126d75d57b139247c5aae8ca369000bedaf88dfe54f59ba9c",
+  "tag": "v2_final",
+  "created_utc": "2026-12-02T06:10:43+00:00",
+  "git": {
+    "amr-fleet-twin": {
+      "commit": "eb94b43b6da68b2a2b3d65ea3369c8d18cf7a4fa",
+      "dirty": true
+    },
+    "twin-core": {
+      "commit": "77f00bb0a9ded41e8d10ecadfcec2453feab4f52",
+      "dirty": false
+    }
+  },
+  "engine": {
+    "version": "5.8.4",
+    "commandlet": "TwinFleetSim"
+  },
+  "inputs": {
+    "layouts/f1_factory_warehouse.json": "928ca6a430cb9fad1e7f6baabe2fde79dbc550c5ea1e7436ac72a46a9ee5d144",
+    "robots/amr_tote.json": "f5a69383df3aa7aa1bedb5811c67c65540e357cbc083f50f65861184a941e8ad"
+  },
+  "runs": [
+    {
+      "run_id": "nav_mode-amr__workers_count-0__seed-1",
+      "params": {
+        "nav_mode": "amr",
+        "workers.count": 0
+      },
+      "seed": 1,
+      "worker": 2,
+      "scenario": "results/e4_agv_vs_amr/v2_final/scenarios/nav_mode-amr__workers_count-0__seed-1.json",
+      "scenario_sha256": "fbdc4af5b660d1974c3184f159708bc6a2b0ad50b9d2de7a7218829bd851126f",
+      "kpi": "results/e4_agv_vs_amr/v2_final/kpi/nav_mode-amr__workers_count-0__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "nav_mode-amr__workers_count-0__seed-2",
+      "params": {
+        "nav_mode": "amr",
+        "workers.count": 0
+      },
+      "seed": 2,
+      "worker": 3,
+      "scenario": "results/e4_agv_vs_amr/v2_final/scenarios/nav_mode-amr__workers_count-0__seed-2.json",
+      "scenario_sha256": "f25eac243313c62c544aed0347305128eb31c6ead7d5cbd24b4061e4846df9f2",
+      "kpi": "results/e4_agv_vs_amr/v2_final/kpi/nav_mode-amr__workers_count-0__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "nav_mode-amr__workers_count-0__seed-3",
+      "params": {
+        "nav_mode": "amr",
+        "workers.count": 0
+      },
+      "seed": 3,
+      "worker": 0,
+      "scenario": "results/e4_agv_vs_amr/v2_final/scenarios/nav_mode-amr__workers_count-0__seed-3.json",
+      "scenario_sha256": "0d03f1a3d4ffe1843493e3a5171ec2d0676ca7f7fe36891b0452395df2dce78c",
+      "kpi": "results/e4_agv_vs_amr/v2_final/kpi/nav_mode-amr__workers_count-0__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "nav_mode-amr__workers_count-2__seed-1",
+      "params": {
+        "nav_mode": "amr",
+        "workers.count": 2
+      },
+      "seed": 1,
+      "worker": 1,
+      "scenario": "results/e4_agv_vs_amr/v2_final/scenarios/nav_mode-amr__workers_count-2__seed-1.json",
+      "scenario_sha256": "f9d17a1b5aadc0f67d5b8a52cfa025d298da43f303ee8256ce5b7971519ebbc7",
+      "kpi": "results/e4_agv_vs_amr/v2_final/kpi/nav_mode-amr__workers_count-2__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "nav_mode-amr__workers_count-2__seed-2",
+      "params": {
+        "nav_mode": "amr",
+        "workers.count": 2
+      },
+      "seed": 2,
+      "worker": 2,
+      "scenario": "results/e4_agv_vs_amr/v2_final/scenarios/nav_mode-amr__workers_count-2__seed-2.json",
+      "scenario_sha256": "8f22298fd9724d39307e41decc8aec22df1c8dd4ff9b446dda7041ba5fbf2e79",
+      "kpi": "results/e4_agv_vs_amr/v2_final/kpi/nav_mode-amr__workers_count-2__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "nav_mode-amr__workers_count-2__seed-3",
+      "params": {
+        "nav_mode": "amr",
+        "workers.count": 2
+      },
+      "seed": 3,
+      "worker": 3,
+      "scenario": "results/e4_agv_vs_amr/v2_final/scenarios/nav_mode-amr__workers_count-2__seed-3.json",
+      "scenario_sha256": "baf9cbc7a657cad3c31fb946a6383cf9f0a93ddda0f409d28ea323c7e77479d3",
+      "kpi": "results/e4_agv_vs_amr/v2_final/kpi/nav_mode-amr__workers_count-2__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "nav_mode-rail__workers_count-0__seed-1",
+      "params": {
+        "nav_mode": "rail",
+        "workers.count": 0
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e4_agv_vs_amr/v2_final/scenarios/nav_mode-rail__workers_count-0__seed-1.json",
+      "scenario_sha256": "9dff3ec2ba3fba44801723c7d0d04d7abdac9283de5d6f4ba5d6cb2b4a3fe2c0",
+      "kpi": "results/e4_agv_vs_amr/v2_final/kpi/nav_mode-rail__workers_count-0__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "nav_mode-rail__workers_count-0__seed-2",
+      "params": {
+        "nav_mode": "rail",
+        "workers.count": 0
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e4_agv_vs_amr/v2_final/scenarios/nav_mode-rail__workers_count-0__seed-2.json",
+      "scenario_sha256": "3ed57699e41d15c42adfb115a4e4f7730e638b0394aa6331fad80843b8e5758e",
+      "kpi": "results/e4_agv_vs_amr/v2_final/kpi/nav_mode-rail__workers_count-0__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "nav_mode-rail__workers_count-0__seed-3",
+      "params": {
+        "nav_mode": "rail",
+        "workers.count": 0
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e4_agv_vs_amr/v2_final/scenarios/nav_mode-rail__workers_count-0__seed-3.json",
+      "scenario_sha256": "9b5fc0dcd0dbb06ceffdd47e33bde0a8d3b0bc52073e03b0da01677365a00486",
+      "kpi": "results/e4_agv_vs_amr/v2_final/kpi/nav_mode-rail__workers_count-0__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "nav_mode-rail__workers_count-2__seed-1",
+      "params": {
+        "nav_mode": "rail",
+        "workers.count": 2
+      },
+      "seed": 1,
+      "worker": 3,
+      "scenario": "results/e4_agv_vs_amr/v2_final/scenarios/nav_mode-rail__workers_count-2__seed-1.json",
+      "scenario_sha256": "1fec5d3ea19a32a67a0f04fea8349d36e7f029826b5a8aaf596a21a5aa324fb6",
+      "kpi": "results/e4_agv_vs_amr/v2_final/kpi/nav_mode-rail__workers_count-2__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "nav_mode-rail__workers_count-2__seed-2",
+      "params": {
+        "nav_mode": "rail",
+        "workers.count": 2
+      },
+      "seed": 2,
+      "worker": 0,
+      "scenario": "results/e4_agv_vs_amr/v2_final/scenarios/nav_mode-rail__workers_count-2__seed-2.json",
+      "scenario_sha256": "500bf901b978b7289d6c344d14a8cb2c9c628e5b21e94257f5ec8444e8727bfe",
+      "kpi": "results/e4_agv_vs_amr/v2_final/kpi/nav_mode-rail__workers_count-2__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "nav_mode-rail__workers_count-2__seed-3",
+      "params": {
+        "nav_mode": "rail",
+        "workers.count": 2
+      },
+      "seed": 3,
+      "worker": 1,
+      "scenario": "results/e4_agv_vs_amr/v2_final/scenarios/nav_mode-rail__workers_count-2__seed-3.json",
+      "scenario_sha256": "6ffac821e31bb86a29ac61ba367043c8f18822a26a851229a6aea04efc2a5895",
+      "kpi": "results/e4_agv_vs_amr/v2_final/kpi/nav_mode-rail__workers_count-2__seed-3.json",
+      "status": "ok"
+    }
+  ],
+  "batches": [
+    {
+      "worker": 0,
+      "runs": 3,
+      "exit_code": 0,
+      "wall_s": 42.1,
+      "log": "results/e4_agv_vs_amr/v2_final/logs/worker0.log"
+    },
+    {
+      "worker": 1,
+      "runs": 3,
+      "exit_code": 0,
+      "wall_s": 42.1,
+      "log": "results/e4_agv_vs_amr/v2_final/logs/worker1.log"
+    },
+    {
+      "worker": 2,
+      "runs": 3,
+      "exit_code": 0,
+      "wall_s": 56.9,
+      "log": "results/e4_agv_vs_amr/v2_final/logs/worker2.log"
+    },
+    {
+      "worker": 3,
+      "runs": 3,
+      "exit_code": 0,
+      "wall_s": 59.2,
+      "log": "results/e4_agv_vs_amr/v2_final/logs/worker3.log"
+    }
+  ],
+  "wall_s": 59.5
+}

@@ -1,0 +1,263 @@
+{
+  "format": "amrtwin-experiment-manifest",
+  "format_version": 1,
+  "experiment": {
+    "format": "amrtwin-experiment",
+    "format_version": 1,
+    "id": "e5_fms_policy",
+    "title": "E5 FMS Dispatch & Battery Management Policy on f1_factory_warehouse",
+    "question": "Does SmartFMS (congestion + SoC + aging + capability dispatch) combined with opportunity charging reduce line starvation and sustain higher battery SoC than greedy FIFO + critical-only charging?",
+    "base": "scenarios/factory_v2_amr.json",
+    "overrides": {
+      "duration_s": 1800,
+      "warmup_s": 180,
+      "battery_drain_scale": 6.0
+    },
+    "matrix": {
+      "dispatch_policy": [
+        "greedy",
+        "smart"
+      ],
+      "charge_policy": [
+        "critical",
+        "opportunity"
+      ]
+    },
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "table": [
+      "throughput",
+      "starvation_s",
+      "mean_soc",
+      "low_battery",
+      "charging_s",
+      "wait_fraction",
+      "deadlocks"
+    ],
+    "plot": {
+      "x": "dispatch_policy",
+      "series": "charge_policy",
+      "metrics": [
+        "throughput",
+        "starvation_s",
+        "mean_soc"
+      ]
+    }
+  },
+  "spec": "experiments/e5_fms_policy.json",
+  "spec_sha256": "fe9848a41477e9e92a9ee79d739001250d282a0d8ac8474407634728cc315062",
+  "base_scenario": "scenarios/factory_v2_amr.json",
+  "base_scenario_sha256": "2c5d6ea789a115d126d75d57b139247c5aae8ca369000bedaf88dfe54f59ba9c",
+  "tag": "v2_final",
+  "created_utc": "2026-12-02T06:11:59+00:00",
+  "git": {
+    "amr-fleet-twin": {
+      "commit": "eb94b43b6da68b2a2b3d65ea3369c8d18cf7a4fa",
+      "dirty": true
+    },
+    "twin-core": {
+      "commit": "77f00bb0a9ded41e8d10ecadfcec2453feab4f52",
+      "dirty": false
+    }
+  },
+  "engine": {
+    "version": "5.8.4",
+    "commandlet": "TwinFleetSim"
+  },
+  "inputs": {
+    "layouts/f1_factory_warehouse.json": "928ca6a430cb9fad1e7f6baabe2fde79dbc550c5ea1e7436ac72a46a9ee5d144",
+    "robots/amr_tote.json": "f5a69383df3aa7aa1bedb5811c67c65540e357cbc083f50f65861184a941e8ad"
+  },
+  "runs": [
+    {
+      "run_id": "dispatch_policy-greedy__charge_policy-critical__seed-1",
+      "params": {
+        "dispatch_policy": "greedy",
+        "charge_policy": "critical"
+      },
+      "seed": 1,
+      "worker": 0,
+      "scenario": "results/e5_fms_policy/v2_final/scenarios/dispatch_policy-greedy__charge_policy-critical__seed-1.json",
+      "scenario_sha256": "49cb97e20cc8cfbe0de615025794f98cfde63165867137fcfa084396c9c6bbc0",
+      "kpi": "results/e5_fms_policy/v2_final/kpi/dispatch_policy-greedy__charge_policy-critical__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "dispatch_policy-greedy__charge_policy-critical__seed-2",
+      "params": {
+        "dispatch_policy": "greedy",
+        "charge_policy": "critical"
+      },
+      "seed": 2,
+      "worker": 1,
+      "scenario": "results/e5_fms_policy/v2_final/scenarios/dispatch_policy-greedy__charge_policy-critical__seed-2.json",
+      "scenario_sha256": "e98e837786ac628dbbb2a2c2d6232db6a1f6a178ea8f3b2f67244056f9574603",
+      "kpi": "results/e5_fms_policy/v2_final/kpi/dispatch_policy-greedy__charge_policy-critical__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "dispatch_policy-greedy__charge_policy-critical__seed-3",
+      "params": {
+        "dispatch_policy": "greedy",
+        "charge_policy": "critical"
+      },
+      "seed": 3,
+      "worker": 2,
+      "scenario": "results/e5_fms_policy/v2_final/scenarios/dispatch_policy-greedy__charge_policy-critical__seed-3.json",
+      "scenario_sha256": "48387151cb4e462ebe813c45020d220b60067e94c5248fff43d537a11b8f4c95",
+      "kpi": "results/e5_fms_policy/v2_final/kpi/dispatch_policy-greedy__charge_policy-critical__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "dispatch_policy-greedy__charge_policy-opportunity__seed-1",
+      "params": {
+        "dispatch_policy": "greedy",
+        "charge_policy": "opportunity"
+      },
+      "seed": 1,
+      "worker": 3,
+      "scenario": "results/e5_fms_policy/v2_final/scenarios/dispatch_policy-greedy__charge_policy-opportunity__seed-1.json",
+      "scenario_sha256": "7b2df5abba50ebf95c85da7755661c56b0ba40c2e74e40a3076332c8c8cd68ae",
+      "kpi": "results/e5_fms_policy/v2_final/kpi/dispatch_policy-greedy__charge_policy-opportunity__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "dispatch_policy-greedy__charge_policy-opportunity__seed-2",
+      "params": {
+        "dispatch_policy": "greedy",
+        "charge_policy": "opportunity"
+      },
+      "seed": 2,
+      "worker": 0,
+      "scenario": "results/e5_fms_policy/v2_final/scenarios/dispatch_policy-greedy__charge_policy-opportunity__seed-2.json",
+      "scenario_sha256": "8da2d86bd79207641dfc64c442e168531947d930ee5437b361e3651a365f3b19",
+      "kpi": "results/e5_fms_policy/v2_final/kpi/dispatch_policy-greedy__charge_policy-opportunity__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "dispatch_policy-greedy__charge_policy-opportunity__seed-3",
+      "params": {
+        "dispatch_policy": "greedy",
+        "charge_policy": "opportunity"
+      },
+      "seed": 3,
+      "worker": 1,
+      "scenario": "results/e5_fms_policy/v2_final/scenarios/dispatch_policy-greedy__charge_policy-opportunity__seed-3.json",
+      "scenario_sha256": "b434bd542b37e9cf17419d082c082f292f071c74eea3228cadc2e715b5e933ee",
+      "kpi": "results/e5_fms_policy/v2_final/kpi/dispatch_policy-greedy__charge_policy-opportunity__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "dispatch_policy-smart__charge_policy-critical__seed-1",
+      "params": {
+        "dispatch_policy": "smart",
+        "charge_policy": "critical"
+      },
+      "seed": 1,
+      "worker": 2,
+      "scenario": "results/e5_fms_policy/v2_final/scenarios/dispatch_policy-smart__charge_policy-critical__seed-1.json",
+      "scenario_sha256": "99ab10aed484966340934b897768d5d60ec0e5687fc32afb3b750cef24b376ce",
+      "kpi": "results/e5_fms_policy/v2_final/kpi/dispatch_policy-smart__charge_policy-critical__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "dispatch_policy-smart__charge_policy-critical__seed-2",
+      "params": {
+        "dispatch_policy": "smart",
+        "charge_policy": "critical"
+      },
+      "seed": 2,
+      "worker": 3,
+      "scenario": "results/e5_fms_policy/v2_final/scenarios/dispatch_policy-smart__charge_policy-critical__seed-2.json",
+      "scenario_sha256": "736ab9a65da1ea30a38235d36f07cf4d80bd4c01657f9abfad7c1fee00406914",
+      "kpi": "results/e5_fms_policy/v2_final/kpi/dispatch_policy-smart__charge_policy-critical__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "dispatch_policy-smart__charge_policy-critical__seed-3",
+      "params": {
+        "dispatch_policy": "smart",
+        "charge_policy": "critical"
+      },
+      "seed": 3,
+      "worker": 0,
+      "scenario": "results/e5_fms_policy/v2_final/scenarios/dispatch_policy-smart__charge_policy-critical__seed-3.json",
+      "scenario_sha256": "2925e3b0615c2ed7d67b6b426d3c5c45a86b267822530e309598b1fee1d56d55",
+      "kpi": "results/e5_fms_policy/v2_final/kpi/dispatch_policy-smart__charge_policy-critical__seed-3.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "dispatch_policy-smart__charge_policy-opportunity__seed-1",
+      "params": {
+        "dispatch_policy": "smart",
+        "charge_policy": "opportunity"
+      },
+      "seed": 1,
+      "worker": 1,
+      "scenario": "results/e5_fms_policy/v2_final/scenarios/dispatch_policy-smart__charge_policy-opportunity__seed-1.json",
+      "scenario_sha256": "b0377ecff6ab3fca65a6cb0a825bf42afa3041e22179adf4ebc76b88b304f0e9",
+      "kpi": "results/e5_fms_policy/v2_final/kpi/dispatch_policy-smart__charge_policy-opportunity__seed-1.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "dispatch_policy-smart__charge_policy-opportunity__seed-2",
+      "params": {
+        "dispatch_policy": "smart",
+        "charge_policy": "opportunity"
+      },
+      "seed": 2,
+      "worker": 2,
+      "scenario": "results/e5_fms_policy/v2_final/scenarios/dispatch_policy-smart__charge_policy-opportunity__seed-2.json",
+      "scenario_sha256": "b182b5ad18abe488d26791ae7ebba1c2b79ebaeee036eedd18ceb36717bb6135",
+      "kpi": "results/e5_fms_policy/v2_final/kpi/dispatch_policy-smart__charge_policy-opportunity__seed-2.json",
+      "status": "ok"
+    },
+    {
+      "run_id": "dispatch_policy-smart__charge_policy-opportunity__seed-3",
+      "params": {
+        "dispatch_policy": "smart",
+        "charge_policy": "opportunity"
+      },
+      "seed": 3,
+      "worker": 3,
+      "scenario": "results/e5_fms_policy/v2_final/scenarios/dispatch_policy-smart__charge_policy-opportunity__seed-3.json",
+      "scenario_sha256": "5ff28aec5d182406d4aa3d02fbbf200b550e5a72ab6eafe254c7e122b05f15d8",
+      "kpi": "results/e5_fms_policy/v2_final/kpi/dispatch_policy-smart__charge_policy-opportunity__seed-3.json",
+      "status": "ok"
+    }
+  ],
+  "batches": [
+    {
+      "worker": 0,
+      "runs": 3,
+      "exit_code": 0,
+      "wall_s": 64.0,
+      "log": "results/e5_fms_policy/v2_final/logs/worker0.log"
+    },
+    {
+      "worker": 1,
+      "runs": 3,
+      "exit_code": 0,
+      "wall_s": 64.0,
+      "log": "results/e5_fms_policy/v2_final/logs/worker1.log"
+    },
+    {
+      "worker": 2,
+      "runs": 3,
+      "exit_code": 0,
+      "wall_s": 66.2,
+      "log": "results/e5_fms_policy/v2_final/logs/worker2.log"
+    },
+    {
+      "worker": 3,
+      "runs": 3,
+      "exit_code": 0,
+      "wall_s": 66.2,
+      "log": "results/e5_fms_policy/v2_final/logs/worker3.log"
+    }
+  ],
+  "wall_s": 66.6
+}

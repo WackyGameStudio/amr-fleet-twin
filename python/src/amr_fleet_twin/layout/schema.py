@@ -21,9 +21,9 @@ LAYOUT_FORMAT = "amrtwin-layout"
 FORMAT_VERSION = 1
 
 NODE_KINDS = ("waypoint", "pickup", "station", "dock", "park")
-OBSTACLE_KINDS = ("rack", "conveyor")
+OBSTACLE_KINDS = ("rack", "conveyor", "machine", "charger")
 LANES = ("double", "single")
-SECTOR_KINDS = ("forbidden", "speed_limit", "worker_zone")
+SECTOR_KINDS = ("forbidden", "speed_limit", "worker_zone", "free_space", "warehouse_zone", "factory_zone", "charging_zone")
 
 
 class LayoutFormatError(ValueError):
@@ -80,6 +80,43 @@ class Edge:
     width: float = 3.0
     speed_limit: float | None = None
     corridor: str | None = None
+    corridor_tolerance: float = 0.0
+
+
+@dataclass(frozen=True)
+class Door:
+    id: str
+    node: str
+    cx: float
+    cy: float
+    sx: float
+    sy: float
+    open_s: float = 1.5
+    hold_s: float = 4.0
+
+
+@dataclass(frozen=True)
+class ProductionCell:
+    id: str
+    kind: str
+    input_node: str
+    output_node: str
+    buffer_capacity: int = 6
+    initial_buffer: int = 4
+    consume_period_s: float = 45.0
+    low_threshold: int = 2
+
+
+@dataclass(frozen=True)
+class DynamicObstacle:
+    id: str
+    cx: float
+    cy: float
+    sx: float
+    sy: float
+    height: float = 1.0
+    active_from_s: float = -1.0
+    active_to_s: float = -1.0
 
 
 @dataclass(frozen=True)
@@ -143,6 +180,9 @@ class Layout:
     docks: tuple[Dock, ...]
     sectors: tuple[Sector, ...]
     workers: tuple[WorkerRoute, ...]
+    doors: tuple[Door, ...] = ()
+    cells: tuple[ProductionCell, ...] = ()
+    dynamic_obstacles: tuple[DynamicObstacle, ...] = ()
     params: dict[str, Any] = field(default_factory=dict)
     source_sha256: str = ""
 
@@ -242,6 +282,7 @@ def parse_layout(data: dict, source_sha256: str = "") -> Layout:
                 float(_get(e, "width", where, (int, float), 3.0)),
                 float(speed) if speed is not None else None,
                 _get(e, "corridor", where, str, None),
+                float(_get(e, "corridor_tolerance", where, (int, float), 0.0)),
             )
         )
 
@@ -280,6 +321,65 @@ def parse_layout(data: dict, source_sha256: str = "") -> Layout:
         for i, w in enumerate(_get(data, "workers", "$", list, []))
     )
 
+    doors = []
+    for i, d in enumerate(_get(data, "doors", "$", list, [])):
+        where = f"$.doors[{i}]"
+        node_ref = _get(d, "node", where, str)
+        if node_ref not in nodes:
+            raise LayoutFormatError(f"{where}.node: unknown node '{node_ref}'")
+        c = _get(d, "center", where, list)
+        s = _get(d, "size", where, list)
+        doors.append(
+            Door(
+                _get(d, "id", where, str),
+                node_ref,
+                float(c[0]),
+                float(c[1]),
+                float(s[0]),
+                float(s[1]),
+                float(_get(d, "open_s", where, (int, float), 1.5)),
+                float(_get(d, "hold_s", where, (int, float), 4.0)),
+            )
+        )
+
+    cells = []
+    for i, c in enumerate(_get(data, "cells", "$", list, [])):
+        where = f"$.cells[{i}]"
+        in_node = _get(c, "input_node", where, str)
+        out_node = _get(c, "output_node", where, str, in_node)
+        for n in (in_node, out_node):
+            if n not in nodes:
+                raise LayoutFormatError(f"{where}: unknown node '{n}'")
+        cells.append(
+            ProductionCell(
+                _get(c, "id", where, str),
+                _get(c, "kind", where, str, "assembly"),
+                in_node,
+                out_node,
+                int(_get(c, "buffer_capacity", where, (int, float), 6)),
+                int(_get(c, "initial_buffer", where, (int, float), 4)),
+                float(_get(c, "consume_period_s", where, (int, float), 45.0)),
+                int(_get(c, "low_threshold", where, (int, float), 2)),
+            )
+        )
+
+    dyn_obs = []
+    for i, o in enumerate(_get(data, "dynamic_obstacles", "$", list, [])):
+        where = f"$.dynamic_obstacles[{i}]"
+        b = _box({**o, "kind": "rack"}, where, 1.0)
+        dyn_obs.append(
+            DynamicObstacle(
+                b.id,
+                b.cx,
+                b.cy,
+                b.sx,
+                b.sy,
+                b.height,
+                float(_get(o, "active_from_s", where, (int, float), -1.0)),
+                float(_get(o, "active_to_s", where, (int, float), -1.0)),
+            )
+        )
+
     return Layout(
         id=_get(data, "id", "$", str),
         description=_get(data, "description", "$", str, ""),
@@ -293,6 +393,9 @@ def parse_layout(data: dict, source_sha256: str = "") -> Layout:
         docks=docks,
         sectors=tuple(sectors),
         workers=workers,
+        doors=tuple(doors),
+        cells=tuple(cells),
+        dynamic_obstacles=tuple(dyn_obs),
         params=_get(data, "params", "$", dict, {}),
         source_sha256=source_sha256,
     )

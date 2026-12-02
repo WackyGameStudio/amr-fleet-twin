@@ -41,6 +41,8 @@ struct TWINFLEET_API FTwinOrder
 	int32 Priority = 0;
 	/** Only this robot may take the order (INDEX_NONE = any idle robot). */
 	int32 RequiredRobot = INDEX_NONE;
+	/** Required capability ("tote" | "pallet"), empty matches any robot. */
+	FString RequiredCapability;
 	TArray<FTwinTask> Tasks;
 
 	ETwinOrderState State = ETwinOrderState::Queued;

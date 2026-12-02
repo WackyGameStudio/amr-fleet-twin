@@ -19,6 +19,8 @@ struct TWINFLEET_API FTwinTrafficSettings
 	double DeadlockConfirmSeconds = 1.0;
 	/** A robot waiting this long outside a cycle is a stall and gets the same resolution (s). */
 	double StallSeconds = 120.0;
+	/** HybridAmr mode: allow multiple robots to transit free-space waypoints concurrently (only locking corridors/goals). */
+	bool bAllowFreeSpaceTransit = false;
 };
 
 /** Reservations of one robot. */
@@ -118,5 +120,6 @@ private:
 	TArray<TArray<int32>> Members;
 	TArray<int32> CorridorOwners;
 	TMap<uint64, int32> ArcCorridor;
+	TSet<int32> FreeSpaceTransitNodes;
 	TArray<FTwinTrafficRobot> Robots;
 };

@@ -84,7 +84,8 @@ double FTwinPathFollower::TurnAngleAt(int32 PointIndex) const
 
 bool FTwinPathFollower::IsStopPoint(int32 PointIndex, const FTwinFollowerParams& Params) const
 {
-	return PointIndex >= Points.Num() - 1 || PointIndex == Hold || TurnAngleAt(PointIndex) > FMath::DegreesToRadians(Params.RotateInPlaceDeg);
+	const double ThresholdDeg = Params.bSmoothCorners ? FMath::Max(Params.RotateInPlaceDeg, Params.SmoothRotateThresholdDeg) : Params.RotateInPlaceDeg;
+	return PointIndex >= Points.Num() - 1 || PointIndex == Hold || TurnAngleAt(PointIndex) > FMath::DegreesToRadians(ThresholdDeg);
 }
 
 int32 FTwinPathFollower::NextStopPoint(int32 FromSegment, const FTwinFollowerParams& Params) const
@@ -252,9 +253,17 @@ FTwinDiffDriveCommand FTwinPathFollower::Update(const FTwinDiffDriveState& State
 	for (int32 PointIndex = Segment + 1; PointIndex < Stop; ++PointIndex)
 	{
 		Speed = FMath::Min(Speed, ProfileSpeed(Limit(PointIndex), DistanceToPoint, Dynamics.MaxDecel));
-		if (TurnAngleAt(PointIndex) > FMath::DegreesToRadians(GentleCornerDeg))
+		const double TurnRad = TurnAngleAt(PointIndex);
+		if (TurnRad > FMath::DegreesToRadians(GentleCornerDeg))
 		{
-			Speed = FMath::Min(Speed, ProfileSpeed(Params.CornerSpeed, DistanceToPoint, Dynamics.MaxDecel));
+			double TargetCornerSpeed = Params.CornerSpeed;
+			if (Params.bSmoothCorners && TurnRad > FMath::DegreesToRadians(Params.RotateInPlaceDeg))
+			{
+				// Decelerate proportionally more for 90 deg smooth arcs so lateral accel stays bounded.
+				const double ApproxCurv = FMath::Max(TurnRad / FMath::Max(Params.Lookahead, 0.5), 0.2);
+				TargetCornerSpeed = FMath::Min(TargetCornerSpeed, FMath::Sqrt(Params.MaxLateralAccel / ApproxCurv));
+			}
+			Speed = FMath::Min(Speed, ProfileSpeed(TargetCornerSpeed, DistanceToPoint, Dynamics.MaxDecel));
 		}
 		DistanceToPoint += FVector2D::Distance(Points[PointIndex], Points[PointIndex + 1]);
 	}
@@ -273,4 +282,56 @@ FTwinDiffDriveCommand FTwinPathFollower::Update(const FTwinDiffDriveState& State
 	Command.Speed = Speed;
 	Command.YawRate = YawRate;
 	return Command;
+}
+
+bool FTwinPathFollower::ComputeGuidance(const FTwinDiffDriveState& State, const FTwinDiffDriveParams& Dynamics, const FTwinFollowerParams& Params,
+	FVector2D& OutTargetPoint, double& OutDesiredSpeed) const
+{
+	OutTargetPoint = FVector2D::ZeroVector;
+	OutDesiredSpeed = 0.0;
+	if (Mode != ETwinFollowerMode::Drive || (Hold != INDEX_NONE && Hold <= Segment) || Points.Num() < 2)
+	{
+		return false;
+	}
+	const FVector2D Position(State.X, State.Y);
+	const int32 Stop = NextStopPoint(Segment, Params);
+	const double StopDistance = PathDistance(Segment, Position, Stop);
+	if (StopDistance <= Params.GoalTolerance)
+	{
+		return false;
+	}
+	const double LookDistance = FMath::Min(FMath::Max(Params.Lookahead * 2.4, 2.0), StopDistance);
+	double Left = LookDistance;
+	const FVector2D A = Points[Segment];
+	const FVector2D B = Points[Segment + 1];
+	const double Length = FVector2D::Distance(A, B);
+	const FVector2D Dir = Length > 1e-9 ? (B - A) / Length : FVector2D::ZeroVector;
+	const double Along = FMath::Clamp(FVector2D::DotProduct(Position - A, Dir), 0.0, Length);
+	FVector2D Cursor = A + Dir * Along;
+	double SegmentLeft = Length - Along;
+	int32 Index = Segment;
+	OutTargetPoint = Points[Stop];
+	while (true)
+	{
+		if (Left <= SegmentLeft || Index + 1 >= Stop)
+		{
+			const FVector2D SegDir = (Points[Index + 1] - Points[Index]).GetSafeNormal();
+			OutTargetPoint = Cursor + SegDir * FMath::Min(Left, SegmentLeft);
+			break;
+		}
+		Left -= SegmentLeft;
+		++Index;
+		Cursor = Points[Index];
+		SegmentLeft = FVector2D::Distance(Points[Index], Points[Index + 1]);
+	}
+	auto Limit = [&](int32 SegmentIndex)
+	{
+		const double SegmentLimit = SegmentSpeedLimits[SegmentIndex];
+		return SegmentLimit > 0.0 ? FMath::Min(SegmentLimit, Dynamics.MaxSpeed) : Dynamics.MaxSpeed;
+	};
+	double Speed = Limit(Segment);
+	const double ArrivalSpeed = ProfileSpeed(0.0, StopDistance - 0.5 * Params.GoalTolerance, Dynamics.MaxDecel);
+	Speed = FMath::Min(Speed, FMath::Max(ArrivalSpeed, FMath::Min(CreepSpeed, Speed)));
+	OutDesiredSpeed = Speed;
+	return true;
 }

@@ -14,9 +14,17 @@ COLORS = {
     "wall": (60, 60, 60),
     "rack": (90, 120, 170),
     "conveyor": (120, 120, 120),
+    "machine": (75, 95, 110),
+    "charger": (40, 165, 110),
+    "door": (220, 160, 40),
+    "temp_pallet": (180, 125, 65),
     "forbidden": (230, 120, 120),
     "speed_limit": (250, 220, 150),
     "worker_zone": (250, 200, 120),
+    "free_space": (175, 225, 245),
+    "warehouse_zone": (210, 215, 230),
+    "factory_zone": (215, 230, 215),
+    "charging_zone": (180, 235, 200),
     "double": (70, 70, 70),
     "single": (40, 140, 90),
     "oneway": (200, 90, 30),
@@ -51,6 +59,14 @@ def render(layout: Layout, px_per_m: float = 24.0, margin_m: float = 1.0) -> Ima
         rect(wall, COLORS["wall"])
     for box in layout.racks:
         rect(box, COLORS[box.kind], outline=(40, 40, 40))
+    for obs in layout.dynamic_obstacles:
+        x0, y0 = px(obs.cx - obs.sx / 2, obs.cy + obs.sy / 2)
+        x1, y1 = px(obs.cx + obs.sx / 2, obs.cy - obs.sy / 2)
+        draw.rectangle([x0, y0, x1, y1], fill=COLORS["temp_pallet"], outline=(120, 70, 20))
+    for door in layout.doors:
+        x0, y0 = px(door.cx - door.sx / 2, door.cy + door.sy / 2)
+        x1, y1 = px(door.cx + door.sx / 2, door.cy - door.sy / 2)
+        draw.rectangle([x0, y0, x1, y1], fill=COLORS["door"], outline=(140, 80, 0))
 
     for edge in layout.edges:
         a, c = layout.nodes[edge.a], layout.nodes[edge.b]

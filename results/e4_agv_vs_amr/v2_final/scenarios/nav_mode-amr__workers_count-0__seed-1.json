@@ -1,0 +1,49 @@
+{
+  "format": "amrtwin-scenario",
+  "format_version": 1,
+  "id": "e4_agv_vs_amr__nav_mode-amr__workers_count-0__seed-1",
+  "description": "Smart Factory + Warehouse composite operation with 12 heterogeneous AMRs (8 tote + 4 pallet), ORCA mutual avoidance, SmartFMS dispatch, opportunity charging, JIT production cells, and dynamic obstacles.",
+  "layout": "layouts/f1_factory_warehouse.json",
+  "robot": "robots/amr_tote.json",
+  "robots": 12,
+  "fleet": [
+    {
+      "robot": "robots/amr_tote.json",
+      "count": 8
+    },
+    {
+      "robot": "robots/amr_pallet.json",
+      "count": 4
+    }
+  ],
+  "nav_mode": "amr",
+  "charge_policy": "off",
+  "battery_drain_scale": 8.0,
+  "dispatch_policy": "smart",
+  "duration_s": 1800,
+  "warmup_s": 180,
+  "seed": 1,
+  "traffic": {
+    "enabled": true,
+    "lookahead_nodes": 2,
+    "stall_s": 120
+  },
+  "safety": {
+    "mode": "speed_linked",
+    "intervention_s": 30,
+    "intervention_penalty_s": 60
+  },
+  "workers": {
+    "count": 0,
+    "radius": 0.25,
+    "pause_jitter": 0.5,
+    "turn_around_s": 3
+  },
+  "demand": {
+    "mode": "factory_jit",
+    "queue": 4,
+    "pick_s": 4.0,
+    "drop_s": 3.0
+  },
+  "orders": []
+}

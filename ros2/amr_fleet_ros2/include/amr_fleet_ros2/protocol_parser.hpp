@@ -5,6 +5,8 @@
 
 #include "amr_fleet_interfaces/msg/fleet_kpi.hpp"
 #include "amr_fleet_interfaces/srv/dispatch_order.hpp"
+#include "amr_fleet_interfaces/srv/robot_command.hpp"
+#include "amr_fleet_interfaces/srv/zone_control.hpp"
 #include "geometry_msgs/msg/pose.hpp"
 #include "geometry_msgs/msg/pose_array.hpp"
 #include "geometry_msgs/msg/transform_stamped.hpp"
@@ -52,6 +54,13 @@ struct OrderAck
   std::string reason;
 };
 
+struct CommandAck
+{
+  std::string request_id;
+  bool accepted = false;
+  std::string reason;
+};
+
 /** Extract zero-based robot id from explicit id or "AMR-01" style name. Returns -1 if unparseable. */
 int ResolveRobotId(int explicit_id, const std::string & robot_name);
 
@@ -86,5 +95,20 @@ bool ParseOrderAckJson(
 /** Serialize a DispatchOrder service request into amrtwin/v1/orders/submit JSON. */
 std::string SerializeDispatchOrder(
   const amr_fleet_interfaces::srv::DispatchOrder::Request & req);
+
+/** Parse amrtwin/v1/robot/command/ack or zone/control/ack JSON into CommandAck. */
+bool ParseCommandAckJson(
+  const std::string & payload,
+  CommandAck & out_ack);
+
+/** Serialize a RobotCommand service request into amrtwin/v1/robot/command JSON. */
+std::string SerializeRobotCommand(
+  const amr_fleet_interfaces::srv::RobotCommand::Request & req,
+  const std::string & request_id = "");
+
+/** Serialize a ZoneControl service request into amrtwin/v1/zone/control JSON. */
+std::string SerializeZoneControl(
+  const amr_fleet_interfaces::srv::ZoneControl::Request & req,
+  const std::string & request_id = "");
 
 }  // namespace amr_fleet_ros2

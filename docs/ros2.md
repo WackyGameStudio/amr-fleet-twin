@@ -30,6 +30,15 @@ ROS 2 Jazzy (Ubuntu 24.04)
 | `/fleet/kpi` | `amr_fleet_interfaces/FleetKpi` | Reliable (10) | `sim_time`, `completed_orders`, `throughput_per_hour`, `deadlocks`, `protective_stops`, `manual_interventions` |
 | `/diagnostics` | `diagnostic_msgs/DiagnosticArray` | Reliable (10) | Heartbeat freshness (`OK`/`WARN`/`STALE`) & safety/traffic state |
 | `/fleet/dispatch_order` | `amr_fleet_interfaces/srv/DispatchOrder` | Service | Validates & dispatches order to UE over `amrtwin/v1/orders/submit` and awaits ACK |
+| `/fleet/robot_command` | `amr_fleet_interfaces/srv/RobotCommand` | Service | Sends `pause`/`resume`/`charge`/`cancel`/`fault`/`clear_fault` to `amrtwin/v1/robot/command` |
+| `/fleet/zone_control` | `amr_fleet_interfaces/srv/ZoneControl` | Service | Toggles `maintenance`/`obstacle`/`jit` on `amrtwin/v1/zone/control` and awaits ACK |
+
+### VDA 5050 v2.0 Topics (`FTwinFleetLink`)
+
+When `FSettings::bEnableControlTopics = true` (enabled by default in `UTwinFleetSubsystem`), `FTwinFleetLink` additionally handles:
+- `vda5050/v2/twinfleet/<serial>/instantActions` (`startPause`, `stopPause`, `cancelOrder`, `startCharging`, `clearFault`)
+- `vda5050/v2/twinfleet/<serial>/order` (`orderId`, `nodes` -> transport/move dispatch)
+- Emits VDA 5050 v2.0 `vda5050/v2/twinfleet/<serial>/state` acknowledgements alongside `amrtwin/v1/*` telemetry (`soc`, `carrying`, `capability`, `charging_s`, `starvation_s`).
 
 ## Build & Test (Ubuntu 24.04 / ROS 2 Jazzy)
 

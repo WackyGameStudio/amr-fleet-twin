@@ -90,6 +90,18 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Twin|Fleet")
 	bool bDrawSafety = true;
 
+	/** Draw live congestion/wait bottleneck heatmap on nodes (-AmrHeatmap). */
+	UPROPERTY(EditAnywhere, Category = "Twin|Fleet")
+	bool bShowHeatmap = false;
+
+	/** Draw real-time ORCA avoidance vectors (-AmrShowAvoidance). */
+	UPROPERTY(EditAnywhere, Category = "Twin|Fleet")
+	bool bShowAvoidance = false;
+
+	/** Draw live dynamic obstacles, doors, and runtime zones. */
+	UPROPERTY(EditAnywhere, Category = "Twin|Fleet")
+	bool bDrawZones = true;
+
 	/** Upper bound on fixed steps per frame, so a hitch cannot stall the game thread. */
 	UPROPERTY(EditAnywhere, Category = "Twin|Fleet")
 	int32 MaxStepsPerTick = 2000;

@@ -21,6 +21,8 @@ void UTwinFleetSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 	TimeScale = FMath::Max(TimeScale, 0.0);
 	bLinkEnabled = !FParse::Param(FCommandLine::Get(), TEXT("AmrNoLink"));
 	bPublishScans = FParse::Param(FCommandLine::Get(), TEXT("AmrPublishScans"));
+	bShowHeatmap = FParse::Param(FCommandLine::Get(), TEXT("AmrHeatmap"));
+	bShowAvoidance = FParse::Param(FCommandLine::Get(), TEXT("AmrShowAvoidance"));
 }
 
 TStatId UTwinFleetSubsystem::GetStatId() const
@@ -41,6 +43,7 @@ bool UTwinFleetSubsystem::Setup(const FString& LayoutPath, const FString& RobotS
 	TimeAccumulator = 0.0;
 	FTwinFleetLink::FSettings LinkSettings;
 	LinkSettings.bPublishScans = bPublishScans;
+	LinkSettings.bEnableControlTopics = true;
 	Link.Reset(LinkSettings);
 	return Sim.Setup(LayoutPath, RobotSpecPath, Config, OutError);
 }
@@ -51,6 +54,7 @@ bool UTwinFleetSubsystem::SetupScenario(const FTwinScenario& Scenario, TSubclass
 	TimeAccumulator = 0.0;
 	FTwinFleetLink::FSettings LinkSettings;
 	LinkSettings.bPublishScans = bPublishScans;
+	LinkSettings.bEnableControlTopics = true;
 	Link.Reset(LinkSettings);
 	if (!Scenario.Instantiate(Sim, OutError))
 	{
@@ -98,6 +102,8 @@ void UTwinFleetSubsystem::SpawnVisual(int32 RobotId, TSubclassOf<AActor> VisualC
 	AActor* Visual = GetWorld()->SpawnActor<AActor>(VisualClass, RobotWorldTransform(Sim.GetRobots()[RobotId]), Params);
 	if (ATwinAmrActor* Amr = Cast<ATwinAmrActor>(Visual))
 	{
+		const FTwinRobotSpec& Spec = Sim.GetRobotSpec(RobotId);
+		Amr->SetFootprint(Spec.Length, Spec.Width, Spec.Height);
 		Amr->SetAccentColor(RobotColor(RobotId));
 	}
 	Visuals[RobotId] = Visual;
@@ -230,6 +236,13 @@ void UTwinFleetSubsystem::ApplyVisuals() const
 		{
 			const FTransform World = RobotWorldTransform(Robots[Index]);
 			Visual->SetActorLocationAndRotation(World.GetLocation(), World.GetRotation(), false, nullptr, ETeleportType::TeleportPhysics);
+			if (ATwinAmrActor* Amr = Cast<ATwinAmrActor>(Visual))
+			{
+				Amr->SetCarrying(Robots[Index].bCarryingPayload);
+				Amr->SetBatteryVisual(Robots[Index].BatterySoc,
+					Robots[Index].Activity == ETwinRobotActivity::Charge,
+					Robots[Index].bFaulted || Robots[Index].bPaused);
+			}
 		}
 	}
 	const TArray<FTwinWorker>& Workers = Sim.GetWorkers().GetWorkers();
@@ -302,6 +315,82 @@ void UTwinFleetSubsystem::DrawDebug() const
 			const bool bSlowed = Robot.Safety.State == ETwinSafetyState::Warning;
 			DrawBox(Field.Warning, bSlowed ? FColor(255, 200, 0) : FColor(200, 170, 60), bSlowed ? 4.0f : 1.5f);
 			DrawBox(Field.Protective, bStopped ? FColor(255, 30, 30) : FColor(200, 90, 90), bStopped ? 5.0f : 1.5f);
+		}
+		if (bShowAvoidance && Robot.bAvoiding)
+		{
+			const FVector Start = LayoutToWorld(FVector2D(Robot.State.X, Robot.State.Y), 0.45);
+			const FVector End = LayoutToWorld(FVector2D(Robot.State.X, Robot.State.Y) + Robot.AvoidVector * 1.6, 0.45);
+			DrawDebugDirectionalArrow(World, Start, End, 28.0f, FColor(0, 235, 255), false, -1.0f, 0, 5.0f);
+			DrawDebugCircle(World, LayoutToWorld(FVector2D(Robot.State.X, Robot.State.Y), 0.12), 48.0f, 20, FColor(0, 235, 255), false, -1.0f, 0, 4.0f,
+				FVector(1, 0, 0), FVector(0, 1, 0), false);
+		}
+	}
+	if (bDrawZones)
+	{
+		const FTwinLayout& Layout = Sim.GetLayout();
+		for (int32 ObsIdx = 0; ObsIdx < Layout.DynamicObstacles.Num(); ++ObsIdx)
+		{
+			if (!Sim.IsDynamicObstacleActive(ObsIdx))
+			{
+				continue;
+			}
+			const FTwinLayoutDynamicObstacle& Obs = Layout.DynamicObstacles[ObsIdx];
+			const FVector Center = LayoutToWorld(Obs.Center, Obs.Height * 0.5);
+			const FVector Extent(Obs.Size.X * 50.0, Obs.Size.Y * 50.0, Obs.Height * 50.0);
+			DrawDebugSolidBox(World, Center, Extent, FQuat::Identity, FColor(205, 130, 55, 210), false, -1.0f);
+			DrawDebugBox(World, Center, Extent + FVector(2.0), FColor(255, 190, 60), false, -1.0f, 0, 3.0f);
+		}
+		for (const FTwinDoorRuntime& Door : Sim.GetDoors())
+		{
+			const bool bOpen = Door.State == ETwinDoorState::Open;
+			const double ClosedFrac = 1.0 - Door.Progress;
+			const FVector FrameCenter = LayoutToWorld(Door.Center, 1.4);
+			const FVector FrameExtent(Door.Size.X * 50.0, Door.Size.Y * 50.0, 140.0);
+			DrawDebugBox(World, FrameCenter, FrameExtent, bOpen ? FColor(60, 220, 110) : FColor(245, 165, 35), false, -1.0f, 0, 3.5f);
+			if (ClosedFrac > 0.05)
+			{
+				const double PanelHeightM = 2.6 * ClosedFrac;
+				const FVector PanelCenter = LayoutToWorld(Door.Center, 0.5 * PanelHeightM + 2.6 * Door.Progress);
+				const FVector PanelExtent(Door.Size.X * 45.0, Door.Size.Y * 45.0, PanelHeightM * 50.0);
+				DrawDebugSolidBox(World, PanelCenter, PanelExtent, FQuat::Identity, FColor(225, 140, 30, 255), false, -1.0f);
+			}
+		}
+		for (const FTwinLayoutSector& Sector : Layout.Sectors)
+		{
+			if (Sim.IsMaintenanceZoneActive(Sector.Id))
+			{
+				const FBox2D B = Sector.Bounds();
+				const FVector Center = LayoutToWorld(B.GetCenter(), 0.25);
+				const FVector Extent(B.GetSize().X * 50.0, B.GetSize().Y * 50.0, 25.0);
+				DrawDebugBox(World, Center, Extent, FColor(235, 50, 50), false, -1.0f, 0, 5.0f);
+			}
+		}
+		if (Sim.IsMaintenanceZoneActive(TEXT("maint_north")))
+		{
+			const FVector Center = LayoutToWorld(FVector2D(0.0, 6.0), 0.25);
+			DrawDebugBox(World, Center, FVector(450.0, 450.0, 25.0), FColor(235, 50, 50), false, -1.0f, 0, 5.0f);
+		}
+	}
+	if (bShowHeatmap)
+	{
+		const TArray<double>& WaitVec = Sim.GetKpi().NodeWaitSeconds;
+		double MaxWait = 1.0;
+		for (const double W : WaitVec)
+		{
+			MaxWait = FMath::Max(MaxWait, W);
+		}
+		for (int32 NodeIdx = 0; NodeIdx < WaitVec.Num() && NodeIdx < Positions.Num(); ++NodeIdx)
+		{
+			if (WaitVec[NodeIdx] < 0.2)
+			{
+				continue;
+			}
+			const double Alpha = FMath::Clamp(WaitVec[NodeIdx] / MaxWait, 0.0, 1.0);
+			const uint8 Green = static_cast<uint8>(FMath::Lerp(220.0, 30.0, Alpha));
+			const FColor HeatColor(245, Green, 20, 255);
+			const FVector Center = LayoutToWorld(Positions[NodeIdx], 0.03);
+			DrawDebugSolidBox(World, Center, FVector(55.0, 55.0, 1.5), FQuat::Identity, HeatColor, false, -1.0f);
+			DrawDebugBox(World, Center, FVector(58.0, 58.0, 2.0), FColor(255, Green, 40), false, -1.0f, 0, 2.5f);
 		}
 	}
 }

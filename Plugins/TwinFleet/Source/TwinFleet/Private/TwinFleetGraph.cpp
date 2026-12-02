@@ -100,7 +100,8 @@ double FTwinFleetGraph::TurnSeconds(int32 InArc, int32 OutArc) const
 	return Turn * Settings.TurnSecondsPerRad;
 }
 
-bool FTwinFleetGraph::FindPath(int32 From, int32 To, TArray<int32>& OutNodes, double* OutSeconds, const TSet<int32>* BlockedNodes) const
+bool FTwinFleetGraph::FindPath(int32 From, int32 To, TArray<int32>& OutNodes, double* OutSeconds, const TSet<int32>* BlockedNodes,
+	const TMap<int32, double>* EdgePenalties, const TSet<int32>* BlockedEdges) const
 {
 	OutNodes.Reset();
 	if (!Positions.IsValidIndex(From) || !Positions.IsValidIndex(To))
@@ -159,11 +160,12 @@ bool FTwinFleetGraph::FindPath(int32 From, int32 To, TArray<int32>& OutNodes, do
 		for (const int32 ArcIndex : OutArcs[Node])
 		{
 			const FTwinGraphArc& Arc = Arcs[ArcIndex];
-			if (BlockedNodes && Arc.To != To && BlockedNodes->Contains(Arc.To))
+			if ((BlockedNodes && Arc.To != To && BlockedNodes->Contains(Arc.To)) || (BlockedEdges && BlockedEdges->Contains(Arc.Edge)))
 			{
 				continue;
 			}
-			const double NewCost = Cost[Top.State] + Arc.Length / Arc.SpeedLimit + TurnSeconds(InArc, ArcIndex);
+			const double* Extra = EdgePenalties ? EdgePenalties->Find(Arc.Edge) : nullptr;
+			const double NewCost = Cost[Top.State] + Arc.Length / Arc.SpeedLimit + TurnSeconds(InArc, ArcIndex) + (Extra ? *Extra : 0.0);
 			if (NewCost < Cost[ArcIndex])
 			{
 				Cost[ArcIndex] = NewCost;

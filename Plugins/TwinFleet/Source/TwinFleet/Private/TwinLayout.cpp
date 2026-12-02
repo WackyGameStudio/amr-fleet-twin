@@ -95,6 +95,18 @@ TArray<int32> FTwinLayout::NodesOfKind(const FString& Kind) const
 	return Out;
 }
 
+bool FTwinLayout::IsInFreeSpace(const FVector2D& Point) const
+{
+	for (const FTwinLayoutSector& Sector : Sectors)
+	{
+		if (Sector.Kind == TEXT("free_space") && Sector.Contains(Point))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 bool FTwinLayout::LoadFile(const FString& Path, FTwinLayout& Out, FString& OutErrors)
 {
 	FString Text;
@@ -191,6 +203,7 @@ bool FTwinLayout::Parse(const FString& Text, const FString& SourceName, FTwinLay
 		Edge.Width = R.Number(Obj, TEXT("width"), Where, 3.0);
 		Edge.SpeedLimit = R.Number(Obj, TEXT("speed_limit"), Where, 0.0);
 		Edge.Corridor = R.String(Obj, TEXT("corridor"), Where, TEXT(""));
+		Edge.CorridorTolerance = FMath::Max(R.Number(Obj, TEXT("corridor_tolerance"), Where, 0.0), 0.0);
 		if (Edge.A != INDEX_NONE && Edge.A == Edge.B)
 		{
 			R.Error(Where, TEXT("self loop"));
@@ -252,6 +265,62 @@ bool FTwinLayout::Parse(const FString& Text, const FString& SourceName, FTwinLay
 		}
 		Route.bPauseAtPoints = PauseAt == TEXT("points");
 		L.Workers.Add(MoveTemp(Route));
+	}
+
+	const TArray<TSharedPtr<FJsonValue>> Doors = R.Array(Root, TEXT("doors"), TEXT("$"), false);
+	for (int32 Index = 0; Index < Doors.Num(); ++Index)
+	{
+		const FString Where = FString::Printf(TEXT("$.doors[%d]"), Index);
+		const TSharedPtr<FJsonObject> Obj = R.AsObject(Doors[Index], Where);
+		FTwinLayoutDoor Door;
+		Door.Id = R.String(Obj, TEXT("id"), Where);
+		Door.Node = NodeRef(Obj, TEXT("node"), Where);
+		const TArray<double> Center = R.Numbers(Obj, TEXT("center"), Where, 2);
+		const TArray<double> Size = R.Numbers(Obj, TEXT("size"), Where, 2);
+		if (Center.Num() == 2)
+		{
+			Door.Center = FVector2D(Center[0], Center[1]);
+		}
+		if (Size.Num() == 2)
+		{
+			Door.Size = FVector2D(Size[0], Size[1]);
+		}
+		Door.OpenSeconds = R.Positive(Obj, TEXT("open_s"), Where, 1.5);
+		Door.HoldSeconds = R.Positive(Obj, TEXT("hold_s"), Where, 4.0);
+		L.Doors.Add(MoveTemp(Door));
+	}
+
+	const TArray<TSharedPtr<FJsonValue>> Cells = R.Array(Root, TEXT("cells"), TEXT("$"), false);
+	for (int32 Index = 0; Index < Cells.Num(); ++Index)
+	{
+		const FString Where = FString::Printf(TEXT("$.cells[%d]"), Index);
+		const TSharedPtr<FJsonObject> Obj = R.AsObject(Cells[Index], Where);
+		FTwinLayoutCell Cell;
+		Cell.Id = R.String(Obj, TEXT("id"), Where);
+		Cell.Kind = R.String(Obj, TEXT("kind"), Where, TEXT("assembly"));
+		Cell.InputNode = NodeRef(Obj, TEXT("input_node"), Where);
+		Cell.OutputNode = R.Has(Obj, TEXT("output_node")) ? NodeRef(Obj, TEXT("output_node"), Where) : Cell.InputNode;
+		Cell.BufferCapacity = FMath::Max(static_cast<int32>(FMath::RoundToInt(R.Number(Obj, TEXT("buffer_capacity"), Where, 6.0))), 1);
+		Cell.InitialBuffer = FMath::Clamp(static_cast<int32>(FMath::RoundToInt(R.Number(Obj, TEXT("initial_buffer"), Where, 4.0))), 0, Cell.BufferCapacity);
+		Cell.ConsumePeriodSeconds = R.Positive(Obj, TEXT("consume_period_s"), Where, 45.0);
+		Cell.LowThreshold = FMath::Max(static_cast<int32>(FMath::RoundToInt(R.Number(Obj, TEXT("low_threshold"), Where, 2.0))), 0);
+		L.Cells.Add(MoveTemp(Cell));
+	}
+
+	const TArray<TSharedPtr<FJsonValue>> DynObs = R.Array(Root, TEXT("dynamic_obstacles"), TEXT("$"), false);
+	for (int32 Index = 0; Index < DynObs.Num(); ++Index)
+	{
+		const FString Where = FString::Printf(TEXT("$.dynamic_obstacles[%d]"), Index);
+		const FTwinLayoutBox Box = ReadBox(R, R.AsObject(DynObs[Index], Where), Where, TEXT("temp_pallet"), 1.0);
+		const TSharedPtr<FJsonObject> Obj = R.AsObject(DynObs[Index], Where);
+		FTwinLayoutDynamicObstacle Obs;
+		Obs.Id = Box.Id;
+		Obs.Center = Box.Center;
+		Obs.Size = Box.Size;
+		Obs.Height = Box.Height;
+		Obs.ActiveFromSeconds = R.Number(Obj, TEXT("active_from_s"), Where, -1.0);
+		Obs.ActiveToSeconds = R.Number(Obj, TEXT("active_to_s"), Where, -1.0);
+		L.DynamicObstacles.Add(MoveTemp(Obs));
 	}
 
 	if (R.HasErrors())
