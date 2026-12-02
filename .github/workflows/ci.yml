@@ -35,7 +35,7 @@ jobs:
   ros2-jazzy:
     runs-on: ubuntu-24.04
     container:
-      image: osrf/ros:jazzy-ros-base
+      image: ros:jazzy-ros-base
     steps:
       - uses: actions/checkout@v7
         with:
@@ -43,8 +43,9 @@ jobs:
       - name: Install system dependencies
         run: |
           apt-get update -qq
-          apt-get install -y -qq libmosquitto-dev nlohmann-json3-dev
+          apt-get install -y -qq libmosquitto-dev nlohmann-json3-dev python3-colcon-common-extensions ros-jazzy-ament-cmake-gtest ros-jazzy-tf2-ros ros-jazzy-tf2-geometry-msgs ros-jazzy-diagnostic-msgs ros-jazzy-diagnostic-updater ros-jazzy-nav-msgs ros-jazzy-sensor-msgs
       - name: Build and test ROS 2 packages
+        shell: bash
         run: |
           source /opt/ros/jazzy/setup.bash
           mkdir -p /tmp/ros2_ws
